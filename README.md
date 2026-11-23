@@ -1,0 +1,40 @@
+# granular-convection
+
+An attempt (23 November 2026) to explain granular convection quantitatively: why a shaken box
+of grains circulates (up in the middle, down at the walls), what sets the speed, and what
+happens to a big intruder (Brazil-nut effect). Method: an independent 2D grain simulator,
+causal experiments that are impossible in a lab (switching wall friction on and off within the
+cycle, changing grain stiffness, freezing rotation), then a reduced model tested against it.
+
+**Start with [FINDINGS.md](FINDINGS.md).**
+
+## Layout
+| path | what |
+|---|---|
+| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction, intruder; phase × height accumulators |
+| `sim/batch.py` | runs many configurations in parallel (resumable) |
+| `analysis/lib.py` | loaders; roll flux Ψ; wall-layer drift; stroboscopic velocity fields |
+| `analysis/field.py`, `phase.py`, `phasemap.py` | field plots, phase-resolved wall forces and slip |
+| `analysis/summary.py` | table of Ψ, upwelling, layer width, mean wall traction, wall drift |
+| `analysis/memory_model.py` | first (soft-regime) memory model, rejected |
+| `analysis/flight_budget.py` | zero-parameter check of the flight friction budget |
+| `analysis/bball.py` | rigid bouncing-ball kinematics, flight memory integrals I_C(Γ), I_V(Γ) |
+| `analysis/slip_model.py` | stiff-regime slip model vs simulations |
+| `analysis/intruder.py` | intruder trajectories vs "rides the convection" prediction |
+| `analysis/scaling.py` | law v1 (straight-line N_f fit), kept for comparison |
+| `analysis/stress.py` | stress tensor, temperature, contacts by phase × height (needs `.stress`) |
+| `analysis/breathing.py` | in-flight stress vs the bed's re-expansion: momentum identity, R (note 06) |
+| `analysis/scaling2.py`, `scaling2_core.py` | law v2: derived N_f(H, Γ), drift law vs the sweep |
+| `notes/01`–`0x` | problem statement and step-by-step results |
+| `runs/` | raw simulation outputs per batch (not in git, 220 MB: regenerate with `sim/batch.py`; batch logs are kept) |
+| `results/` | figures and JSON summaries |
+
+## Reproduce
+```bash
+cd sim && cc -O3 -march=native -ffast-math -o dem dem.c -lm && cd ..
+python3 -m venv .venv && .venv/bin/pip install numpy scipy matplotlib
+.venv/bin/python sim/batch.py runs/sweep --common "N=600 W=20 cycles=200 avg_from=40 kn=5e5 tcdiv=20 muw=0.5 muf=0.5" "s_ref" "s_G2 Gamma=2"
+.venv/bin/python analysis/slip_model.py runs/sweep/s_ref runs/sweep/s_G2 --ref s_ref
+```
+Units: grain diameter d = 1, g = 1, grain mass 1, time sqrt(d/g). kn ≥ 5e5 is the realistic
+(stiff) regime; softer grains give an over-fluidised bed (note 04).

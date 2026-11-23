@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+# raw simulation outputs (220 MB, regenerate with sim/batch.py); batch logs are kept
+runs/*/
+# compiled simulator and local backups
+sim/dem
+sim/dem_v1
+sim/dem_v2_backup.c
+results/stress_tmp.png

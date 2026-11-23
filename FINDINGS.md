@@ -1,0 +1,108 @@
+# Granular convection: findings from one serious attempt (23 November 2026)
+
+I did not "solve" granular convection in the sense of a closed theory from first principles
+for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
+causally in an independent grain simulator, and each fails in places that I list below.
+
+![summary](results/summary_figure.png)
+
+## 1. The mechanism (realistic stiff grains): a friction ratchet that runs in free flight
+Once Γ > 1 the bed leaves the floor every cycle and flies as an almost solid block. Then:
+
+1. **The flying block stays squeezed sideways.** The impact compacts the bed (the floor stops
+   the bottom, the top keeps falling). In flight the compressed bed rebounds into a slow
+   re-expansion, and the stress that drives that rebound (≈ 2 grain weights per wall grain at
+   Γ = 3, depth 29 d, nearly isotropic) presses the bed on the walls. So the walls keep rubbing
+   during flight. Its size follows from an exact momentum identity (note 06):
+   N_f ≈ 0.08·H·exp(−J_qs(Γ)/0.25) mg/d, where J_qs is the share of the weight carried by the floor
+   after the impact.
+2. **The walls slide past the block.** While the block rises relative to the box, friction
+   pulls the wall layer **down**. While it falls back, friction pushes it **up**. Friction is
+   fully mobilised (|F_t/F_n| = μw).
+3. **Free fall keeps velocity differences; landing erases them.** The down-pull comes first,
+   so the wall layer lags the bulk for the whole flight and ends each cycle lower. The measured
+   lag has the exact shape of the time-integral of the measured wall friction
+   (panel c, no fitting except a layer width of ~3 grains). The landing impact gives back about
+   half of it.
+4. **Continuity closes the roll.** A 1–3-grain layer slides down each wall (~0.26 d/cycle
+   at Γ = 3, ω = 2), and a slow broad upflow rises in the middle.
+
+Causal checks:
+- Switching wall friction off during lift-off cuts the rolls the most; switching it off during
+  landing makes them stronger (panel b).
+- Frictionless walls give zero drift (panel a), and so does a box without walls.
+- Tilting the walls outward weakens the rolls and **reverses them above ~15°**, inward
+  strengthens them (panel g). That is the known experimental signature, recovered here from
+  the mechanism.
+
+## 2. The scaling law
+u_wall ≈ −c · N_f · I_C(Γ) · g/(ω²d) grain diameters per cycle, with
+
+N_f = κ ρ g H · F∞ · exp(−J_qs(Γ)/j) ≈ 0.08 · (H/d) · exp(−J_qs(Γ)/0.25) mg/d.
+
+I_C(Γ) (flight memory) and J_qs(Γ) = 1 − u_land/2π (share of the weight impulse the floor
+delivers quasi-statically after the impact; 0 above Γ ≈ 3.3) both come from a rigid inelastic
+bouncing ball with no parameters (`analysis/bball.py`). The depth factor and the absence of ω in
+N_f follow from the momentum identity and rate independence (note 06). F∞ = 0.068 and j = 0.25 are
+fitted on five stress runs (Γ = 2–4), κ = 1.13 is measured, and c = 0.035 comes from one reference
+run. None of these use the test sweep. Result (`analysis/scaling2.py`, `results/scaling_law_v2.png`):
+- sweep N_f within a factor 1.33 rms (the old straight-line fit, made on the sweep itself, gave 1.38);
+- Γ = 1.5 predicted before the run (0.13 vs 0.12 mg);
+- drift within a factor 1.44 (mostly 20%) for ω = 1.4–2, depth 15–59 d, restitution 0.6–0.95 and
+  wall friction 0.25–1; now also Γ = 4 (within 10%) and Γ = 5 (×0.74).
+
+The first version (u_wall ≈ −1.5×10⁻³·H·(Γ − 1.31)·I_C·g/ω², note 05) had a straight line in Γ.
+It overshot at Γ ≥ 4 and invented a threshold Γ₀ = 1.31 that the stress does not have.
+
+## 3. Predictions you could test on a real shaker
+- **No sharp onset**: the rolls fade smoothly as Γ falls (wall drift −0.26, −0.06, −0.03,
+  −0.012, −0.004 d/cycle at Γ = 3, 2, 1.5, 1.3, 1.2). The in-flight stress dies exponentially as
+  the floor carries the bed longer after each impact. An apparent onset near Γ ≈ 1.2–1.5 is what
+  a finite-length experiment would see.
+- **Above Γ ≈ 3.3 the wall stress saturates** (the bed relaunches as soon as it lands). Rolls still
+  grow up to Γ = 4 only through longer flights.
+- At fixed Γ, slip per cycle ∝ **1/ω²** (∝ shaking amplitude) while A ≳ 0.4 d. Below that it
+  drops faster (ω^−2.7 here).
+- Wall-layer speed **grows with bed depth** (∝ H, tested 15–59 d at width 20 d).
+- **Restitution hardly matters**: e = 0.6 to 0.95 changes the drift by < 20%.
+- **Wall friction has a threshold** near the packing's own friction (~0.2 for these disks).
+  Below it there are no rolls, even though the walls rub.
+- **Outward walls reverse the rolls** above ~15°; even 3° inward speeds them up by ~50%.
+- **Brazil nut**: a 4-grain intruder rises at exactly the roll speed (cycle 689 vs 694
+  predicted). Bigger intruders (6 grains) rise faster, even without walls: a second mechanism
+  adds to convection for them.
+
+## 4. A warning for simulations (including mine)
+With soft contacts (stiffness ≲ 2×10⁵ mg/d, common in DEM for speed) the bed rings after each
+impact and fully fluidises. Rolls become 4–7× faster, frictionless walls convect, and the knock-out
+pattern changes. Results converge only for stiffness ≥ 5×10⁵ mg/d (glass beads ≈ 10⁶–10⁷).
+The first half of this project (notes 02–03) was done in the soft regime; its conclusions are
+superseded where note 04 says so.
+
+## 5. What is not solved
+- **The locked stress is only half derived** (note 06). Its origin (the bed's rebound after the
+  impact), its ∝ depth scaling and its independence from ω (for ω = 2–4) follow from momentum
+  balance. Its Γ dependence is a model with two constants measured in the simulation: the
+  breathing restitution R∞ ≈ 0.5 and the drain rate j = 0.25. It is not derived from grain
+  properties. It is 30% low at ω = 1.4 (large amplitude). Janssen arching is ruled out:
+  frictionless walls give nearly the same stress.
+- **Low Γ**: at Γ = 2 and 1.5 the drift is under-predicted (×1.9, ×5) even though N_f is right.
+  The rigid-block flight kinematics are what fail there.
+- The layer width (~3 grains), the half-recovery at landing, and **μw saturation** (rolling at
+  the wall) are measured, not derived. **Grain friction** enters non-monotonically (μ = 0.2 and
+  0.9 both slower than 0.5) and is outside the law.
+- **Small amplitude** (gap < 1 grain) is outside the law: the mechanism still holds when fed the
+  measured forces, but the rigid-block kinematics do not. With the v2 stress law Γ = 4 is within
+  10% and Γ = 5 (period doubling) within ×0.74, but that is outside the domain I claimed in advance.
+- **2D disks, one simulator, no air, flat walls**. 3D spheres, rough walls, interstitial
+  gas (known to matter for heaping) were not tested. Big-intruder rise without walls is
+  observed, not explained. One run per intruder setting.
+- The literature comparisons (thin wall layer, reversal with outward walls, intruders riding
+  the rolls) are from my memory of the papers, not re-read for this project.
+
+## Where things are
+Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.md),
+[03](notes/03_causal_tests.md) (soft regime, causal tests) → [04](notes/04_stiff_limit_mechanism.md)
+(stiffness, mechanism) → [05](notes/05_law_tilt_intruder.md) (sweep, law, tilt, intruders) →
+[06](notes/06_locked_stress.md) (origin of the in-flight wall stress, law v2).
+Code and reproduction: [README.md](README.md).
