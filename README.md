@@ -26,6 +26,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/breathing.py` | in-flight stress vs the bed's re-expansion: momentum identity, R (note 06) |
 | `analysis/scaling2.py`, `scaling2_core.py` | law v2: derived N_f(H, Γ), drift law vs the sweep |
 | `analysis/wall_layer.py` | wall-layer model (notes 07, 08), driven by measured or predicted bulk motion; vs law v2 |
+| `analysis/shear_band.py` | rows across the half-width with stick-slip at the wall; landing cap for measured inputs (note 10) |
+| `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
 | `sim/column.c`, `analysis/column_compare.py` | layered column model of the bed (note 07, does not reproduce the DEM; kept as a negative result) |
 | `notes/01`–`0x` | problem statement and step-by-step results |
 | `runs/` | raw simulation outputs per batch (not in git, 220 MB: regenerate with `sim/batch.py`; batch logs are kept) |

@@ -64,3 +64,7 @@ to the wall (a constraint), and must not act as a prescribed force. The impact i
 
 That needs the fraction of sliding contacts through the impact, measured here (20–50%) but not
 predicted. Not attempted.
+
+(Note 10 measures the contact states directly: at landing the non-sliding contacts are grains rolling
+down the wall or already at rest, holding nothing. A "no hold at landing" cap fixes the measured-input
+signs.)

@@ -64,6 +64,9 @@ static double accVW[NPH][NYB], accNW[NPH][NYB], accVC[NPH][NYB], accNC[NPH][NYB]
 static double accVyW1[NPH][NYB], accNW1[NPH][NYB];
 static double accFloor[NPH], accCom[NPH], accKE[NPH], accCnt[NPH];
 static double accSlipL[NPH][NYB], accSlipCnt[NPH][NYB]; /* wall-contact sliding fraction */
+/* wall contacts split by state (k = 0 stuck, 1 sliding): count, sum Fn, sum Fy (vertical force on grain),
+   sum grain vertical velocity relative to the box, sum spin*radius (.wallc output) */
+static double wcN[2][NPH][NYB], wcFn[2][NPH][NYB], wcFy[2][NPH][NYB], wcV[2][NPH][NYB], wcS[2][NPH][NYB];
 static int do_acc = 0;
 static int cur_ph;
 /* stress / temperature accumulators: [phase][height][region] region 0 = wall bands (<2 d), 1 = centre half, 2 = all */
@@ -185,6 +188,12 @@ static void pair_force(int i, int j) {
     }
 }
 
+static void wc_acc(int i, int hb, int slid, double Fn, double Fy, double side) {
+    int k = slid ? 1 : 0;
+    wcN[k][cur_ph][hb] += 1; wcFn[k][cur_ph][hb] += Fn; wcFy[k][cur_ph][hb] += Fy;
+    wcV[k][cur_ph][hb] += vy[i] - vbox; wcS[k][cur_ph][hb] += side * w[i] * r[i];
+}
+
 static void wall_forces(int i) {
     double Fx, Fy, Ft, Fn;
     int slid;
@@ -216,6 +225,7 @@ static void wall_forces(int i) {
             accFnW[cur_ph][hb] += Fn;
             accSlipL[cur_ph][hb] += slid;
             accSlipCnt[cur_ph][hb] += 1;
+            wc_acc(i, hb, slid, Fn, Fy, -1.0);
         }
     }
     /* right wall: x = W + yb*tan; inward normal (-ct, st) */
@@ -229,6 +239,7 @@ static void wall_forces(int i) {
             accFnW[cur_ph][hb] += Fn;
             accSlipL[cur_ph][hb] += slid;
             accSlipCnt[cur_ph][hb] += 1;
+            wc_acc(i, hb, slid, Fn, Fy, 1.0);
         }
     }
 }
@@ -498,6 +509,13 @@ int main(int argc, char **argv) {
                     accNW1[p][h], accVC[p][h], accNC[p][h], accSlipL[p][h], accSlipCnt[p][h],
                     accFloor[p], accCom[p], accKE[p]);
     fclose(fp);
+    snprintf(fn, sizeof fn, "%s.wallc", prefix);
+    FILE *fw = fopen(fn, "w");
+    fprintf(fw, "# ph hb cnt | stuck: n Fn Fy V spin | sliding: n Fn Fy V spin  (sums over samples; V = grain vy - box; spin = side*w*r, side -1 left wall, +1 right: = velocity of the grain surface at the wall contact relative to its centre, sign so that rolling without slip gives spin = -V)\n");
+    for (int p = 0; p < NPH; p++) for (int h = 0; h < NYB; h++)
+        fprintf(fw, "%d %d %g %g %g %g %g %g %g %g %g %g %g\n", p, h, accCnt[p], wcN[0][p][h], wcFn[0][p][h], wcFy[0][p][h],
+                wcV[0][p][h], wcS[0][p][h], wcN[1][p][h], wcFn[1][p][h], wcFy[1][p][h], wcV[1][p][h], wcS[1][p][h]);
+    fclose(fw);
     snprintf(fn, sizeof fn, "%s.stress", prefix);
     FILE *fq = fopen(fn, "w");
     fprintf(fq, "# ph hb region cnt Sxx Syy Sxy Ncontacts M Mvx Mvy Mvxx Mvyy Mvxy  (sums over samples; contact stress = sum f_a l_b, compression > 0)\n");

@@ -110,6 +110,13 @@ superseded where note 04 says so.
     friction carried by the jammed bed. Switching wall friction off in that window leaves the drift
     unchanged, although its impulse equals the whole flight's. The lag is taken back earlier, during
     the impact (290°–335°): switching friction off there raises the drift ×1.45.
+  - **Why measured forces misled the model** (note 10). A new simulator output separates stuck and
+    sliding wall contacts. At landing, 50–85% of the wall pressure sits on grains that roll down the
+    wall or have already landed and stopped. They hold back nothing. Each averaged moment mixes them
+    with grains still falling and sliding. Telling the model "the wall holds nothing at landing" gives
+    the measured-input version every sign right (37/37, mean ×1.10, scatter ×2.3). So the rigid-ball
+    version was right for the right reason, not by compensation. While the bed rises, 20–30% of wall
+    contacts roll (friction ~0.45 μw); while it falls, almost all slide.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -131,5 +138,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [06](notes/06_locked_stress.md) (origin of the in-flight wall stress, law v2) →
 [07](notes/07_bed_kinematics_wall_layer.md) (bed kinematics attempt, wall-layer model) →
 [08](notes/08_wall_friction_saturation.md) (wall friction saturation: rolling) →
-[09](notes/09_landing_kick.md) (the landing kick is static friction).
+[09](notes/09_landing_kick.md) (the landing kick is static friction) →
+[10](notes/10_wall_contacts_at_landing.md) (wall contacts: rolling in flight, no hold at landing).
 Code and reproduction: [README.md](README.md).
