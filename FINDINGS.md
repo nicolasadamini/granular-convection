@@ -135,8 +135,13 @@ superseded where note 04 says so.
   deep bed. That is the range of real experiments (0.1–0.3 d), where the 2D speeds are ×0.66–1.27
   of Yamada & Katsuragi's 3D fit (note 13). At A = 0.05 d it gives 0.47 of the simulated drift. Γ = 5
   (period doubling) is within ×0.74.
-- **2D disks, one simulator, no air, flat walls**. 3D spheres, rough walls, interstitial
-  gas (known to matter for heaping) were not tested. Big-intruder rise without walls is
+- **Rough walls** (note 14, grain-sized bumps glued to the walls) strengthen the rolls ×1.6–1.7 and
+  remove the friction onset (μw = 0.15: −0.28 vs −0.03 flat). Frictionless bumps give almost
+  nothing (−0.05): they hold the wall layer back in flight, but the landing gives it all back. The
+  ratchet needs dissipative wall friction; roughness only amplifies it. Law v2 has no wall
+  property and misses rough walls by up to ×2.2.
+- **2D disks, one simulator, no air**. 3D spheres and interstitial gas (known to matter for heaping)
+  were not tested. Big-intruder rise without walls is
   observed, not explained. One run per intruder setting.
 - **Checked against three experiments** (note 12, text only, no figures):
   - Pastor et al. 2007 tracked grains next to the wall. These grains land lower than free flight,
@@ -159,5 +164,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [10](notes/10_wall_contacts_at_landing.md) (wall contacts: rolling in flight, no hold at landing) →
 [11](notes/11_spin_and_landing_giveback.md) (grain spin; the landing's give-back carries the depth and Γ dependence) →
 [12](notes/12_experiments.md) (checked against three experiments) →
-[13](notes/13_small_amplitude.md) (small amplitude: the law holds in the experimental regime).
+[13](notes/13_small_amplitude.md) (small amplitude: the law holds in the experimental regime) →
+[14](notes/14_rough_walls.md) (rough walls: stronger rolls; friction, not roughness, drives them).
 Code and reproduction: [README.md](README.md).

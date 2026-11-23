@@ -11,7 +11,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 ## Layout
 | path | what |
 |---|---|
-| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction, intruder; phase × height accumulators |
+| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder; phase × height accumulators; `.wallc` stuck/sliding wall contacts |
 | `sim/batch.py` | runs many configurations in parallel (resumable) |
 | `analysis/lib.py` | loaders; roll flux Ψ; wall-layer drift; stroboscopic velocity fields |
 | `analysis/field.py`, `phase.py`, `phasemap.py` | field plots, phase-resolved wall forces and slip |

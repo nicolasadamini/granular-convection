@@ -43,6 +43,7 @@ static double D_intr = 0, rho_intr = 1.0, y_intr0 = -1;
 static double wall_tilt = 0.0; /* walls lean outward by angle (rad) if >0: x_left = -tan*y */
 static double Hbin = 1.0;      /* height bin size */
 static double rough_floor = 0; /* unused placeholder */
+static double rwall = 0;       /* rough walls: radius of fixed half-grains centred on each wall line, touching (0 = flat) */
 static double e_floor = -1; /* floor restitution (default = ew) */
 static double mu_floor = -1; /* floor friction (default = muw) */
 static double Ifac = 1.0; /* multiplies moment of inertia (large = no spin) */
@@ -242,6 +243,33 @@ static void wall_forces(int i) {
             wc_acc(i, hb, slid, Fn, Fy, 1.0);
         }
     }
+    if (rwall > 0 && wall_tilt == 0) {
+        /* rough walls: fixed disks of radius rwall at (0, (k+1/2)*2rwall) and (W, same), box frame */
+        double sp = 2.0 * rwall;
+        int k0 = (int)floor(yb / sp - 0.5);
+        for (int side = 0; side < 2; side++) {
+            double xw = side ? W : 0.0;
+            if (fabs(x[i] - xw) > r[i] + rwall) continue;
+            for (int k = k0 - 1; k <= k0 + 2; k++) {
+                if (k < 0) continue;
+                double dx = x[i] - xw, dy = yb - (k + 0.5) * sp;
+                double d2 = dx * dx + dy * dy, rs = r[i] + rwall;
+                if (d2 >= rs * rs) continue;
+                double dist = sqrt(d2);
+                int jid = -10 - 2 * k - side;
+                contact(i, jid, dx / dist, dy / dist, rs - dist, rwall, 0.0, vbox, 0.0, m[i], muw_eff, e_w,
+                        &Fx, &Fy, &Ft, &Fn, &slid);
+                fx[i] += Fx; fy[i] += Fy; tq[i] += -r[i] * Ft;
+                if (do_acc) {
+                    if (side) accFtR[cur_ph][hb] += Fy; else accFtL[cur_ph][hb] += Fy;
+                    accFnW[cur_ph][hb] += fabs(Fx);
+                    accSlipL[cur_ph][hb] += slid;
+                    accSlipCnt[cur_ph][hb] += 1;
+                    wc_acc(i, hb, slid, fabs(Fx), Fy, side ? 1.0 : -1.0);
+                }
+            }
+        }
+    }
 }
 
 static void compute_forces(void) {
@@ -321,7 +349,7 @@ static void usage_set(const char *kv) {
 #define P(name, var) if (!strcmp(k, name)) { var = v; return; }
     P("W", W) P("Gamma", Gam) P("omega", om) P("mu", mu) P("muw", muw) P("e", e_pp) P("ew", e_w)
     P("kn", kn) P("polyd", polyd) P("D", D_intr) P("rhoI", rho_intr) P("yI", y_intr0)
-    P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac)
+    P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac) P("rwall", rwall)
 #undef P
     if (!strcmp(k, "periodic")) { periodic = (int)v; return; }
     if (!strcmp(k, "rough")) { rough_floor = v; return; }
@@ -421,9 +449,9 @@ int main(int argc, char **argv) {
     FILE *fm = fopen(fn, "w");
     fprintf(fm, "N %d\nNsmall %d\nW %g\nGamma %g\nomega %g\nA %g\nT %g\nmu %g\nmuw %g\ne %g\new %g\n"
                 "kn %g\nktr %g\npolyd %g\nD %g\nrhoI %g\nperiodic %d\ntilt %g\ndt %g\nspc %d\n"
-                "cycles %d\navg_from %d\nseed %d\nHbin %g\nNPH %d\nNYB %d\nwph1 %g\nwph2 %g\nmuf %g\nef %g\n",
+                "cycles %d\navg_from %d\nseed %d\nHbin %g\nNPH %d\nNYB %d\nwph1 %g\nwph2 %g\nmuf %g\nef %g\nrwall %g\nIfac %g\n",
             N, Nsmall, W, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, D_intr, rho_intr,
-            periodic, wall_tilt, dt, spc, ncyc, avg_from, seed, Hbin, NPH, NYB, wph1, wph2, mu_floor, e_floor);
+            periodic, wall_tilt, dt, spc, ncyc, avg_from, seed, Hbin, NPH, NYB, wph1, wph2, mu_floor, e_floor, rwall, Ifac);
     fprintf(fm, "radii");
     for (int i = 0; i < N; i++) fprintf(fm, " %.6f", r[i]);
     fprintf(fm, "\n");
