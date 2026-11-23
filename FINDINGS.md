@@ -87,12 +87,18 @@ superseded where note 04 says so.
   breathing restitution R∞ ≈ 0.5 and the drain rate j = 0.25. It is not derived from grain
   properties. It is 30% low at ω = 1.4 (large amplitude). Janssen arching is ruled out:
   frictionless walls give nearly the same stress.
-- **Low Γ, high Γ, small amplitude**: the drift is under-predicted ×1.9 at Γ = 2 and ×5 at Γ = 1.5,
-  although N_f is right. The friction memory itself holds, but the bed is not a rigid block: it
-  breathes, leaves the floor late and touches down early. Its memory window is 2.4× the rigid
-  ball's (relative to Γ = 3) at Γ = 1.5 and 0.2–0.4× at Γ ≥ 4, and what landing gives back ranges
-  from 60% to −130%. A kinematic model of the extended bed would replace the rigid bouncing ball
-  (note 06 §8).
+- **Low Γ: explained, but no better overall** (note 07). Law v2 under-predicts the drift ×1.9 at
+  Γ = 2 and ×5 at Γ = 1.5, although N_f is right. The cause is not the bed's motion (a layered model
+  of the breathing bed failed to reproduce it). It is the wall layer's memory.
+  - In a small dynamic model, the ~3-grain wall layer is held to the bulk by the packing's friction
+    (0.2) and a drag ∝ √pressure. Its lag fades fast when the bed is heavily loaded and slowly when it
+    is lightly loaded, at low Γ.
+  - Fed only with the rigid bouncing ball and the stress law, it predicts the drift of all 31 runs
+    within ×1.7 rms, with every sign right. It gets Γ = 1.2–2 within ×1.6, where law v2 is off ×3.8.
+  - Overall it is no better than law v2 (×1.75): it gets the dependence on wall friction wrong (no
+    saturation) and over-predicts the shallow bed and ω = 4 about ×2.
+  - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
+    ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the half-recovery at landing, and **μw saturation** (rolling at
   the wall) are measured, not derived. **Grain friction** enters non-monotonically (μ = 0.2 and
   0.9 both slower than 0.5) and is outside the law.
@@ -109,5 +115,6 @@ superseded where note 04 says so.
 Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.md),
 [03](notes/03_causal_tests.md) (soft regime, causal tests) → [04](notes/04_stiff_limit_mechanism.md)
 (stiffness, mechanism) → [05](notes/05_law_tilt_intruder.md) (sweep, law, tilt, intruders) →
-[06](notes/06_locked_stress.md) (origin of the in-flight wall stress, law v2).
+[06](notes/06_locked_stress.md) (origin of the in-flight wall stress, law v2) →
+[07](notes/07_bed_kinematics_wall_layer.md) (bed kinematics attempt, wall-layer model).
 Code and reproduction: [README.md](README.md).

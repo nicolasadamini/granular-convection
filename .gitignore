@@ -6,5 +6,6 @@ runs/*/
 # compiled simulator and local backups
 sim/dem
 sim/dem_v1
+sim/column
 sim/dem_v2_backup.c
 results/stress_tmp.png
