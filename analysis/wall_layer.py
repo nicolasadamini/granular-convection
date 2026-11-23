@@ -24,6 +24,7 @@ on the two Γ = 3 reference runs); k = 200, v0 = 0.02 (numerical, results insens
 Note 07 used mu_c = 0.2, eta_S = 1 and no rolling cap.
 usage: wall_layer.py   (all runs in runs/stress and runs/sweep; writes results/wall_layer.{json,png})
 """
+import math
 import glob, json, os, sys
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -91,7 +92,22 @@ def mu_eff(muw):
     return r * np.tanh(muw / r) if r > 0 else muw
 
 
-def drift(x, mL, muc, etaS, k, v0, sub=50, cycles=6, **_):
+def spin_step(q0, Vl, At, R, ms, v0, dt):
+    """Implicit step of the wall grains' spin, as a rolling velocity q (q = V: rolling without slip).
+    ms dq/dt = At tanh((Vl - q)/v0) - R tanh(q/v0): wall friction spins the grain toward rolling,
+    its neighbours resist the spin with up to R. The left side is increasing in q: bisection."""
+    lo, hi = min(q0, Vl, 0.0) - 1.0, max(q0, Vl, 0.0) + 1.0
+    g = lambda q: ms * (q - q0) / dt - At * math.tanh((Vl - q) / v0) + R * math.tanh(q / v0)
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        if g(mid) > 0: hi = mid
+        else: lo = mid
+    return 0.5 * (lo + hi)
+
+
+def drift(x, mL, muc, etaS, k, v0, ms=0.0, mur=0.45, sub=50, cycles=6, **_):
+    """ms > 0 adds the spin of the wall grains (note 11): ms = I/r^2 per wall grain (0.5 for a disk),
+    neighbours resist the spin with up to mur*F_n. Use it with mus=0 (no fitted rolling cap)."""
     NPH = len(x["Fn"]); n = NPH * sub; dt = x["T"] / n
     f = (np.arange(n) + 0.5) / n; ph = (np.arange(NPH) + 0.5) / NPH
     it = lambda y: np.interp(f, np.r_[ph - 1, ph, ph + 1], np.r_[y, y, y])
@@ -100,11 +116,14 @@ def drift(x, mL, muc, etaS, k, v0, sub=50, cycles=6, **_):
     sq = np.sqrt(np.maximum(Fn, 0))
     capf = muc * Fn
     eta = etaS * sq
-    w = s = 0.0
+    R = mur * np.maximum(Fn, 0)
+    w = s = q = 0.0
     for c in range(cycles):
         disp = 0.0
         for j in range(n):
-            Ft = Fs[j] if Fs[j] == Fs[j] else -At[j] * np.tanh((VC[j] + w) / v0)
+            if ms > 0:
+                q = spin_step(q, VC[j] + w, At[j], R[j], ms, v0, dt)
+            Ft = Fs[j] if Fs[j] == Fs[j] else -At[j] * np.tanh((VC[j] + w - q) / v0)
             Fc = -k * s; cap = capf[j]
             if abs(Fc) > cap:
                 Fc = np.copysign(cap, Fc); s = -Fc / k

@@ -117,6 +117,14 @@ superseded where note 04 says so.
     the measured-input version every sign right (37/37, mean ×1.10, scatter ×2.3). So the rigid-ball
     version was right for the right reason, not by compensation. While the bed rises, 20–30% of wall
     contacts roll (friction ~0.45 μw); while it falls, almost all slide.
+  - **Where depth and strong shaking act** (note 11). Splitting each run's drift, without a cut, into
+    the lag built in flight and the share the landing gives back: the lag hardly grows with depth
+    (−0.38 / −0.47 / −0.51 d at H = 15 / 29 / 59) or with Γ above 3. The landing gives back 77% of it
+    in a shallow bed, ~50% at the reference, 5% in a deep bed and 0–20% at Γ ≥ 3.5, where the bed
+    lands spread out and is relaunched before it settles. So the drift's growth with depth comes from
+    the landing, not from more wall pressure in flight. This is also where the wall-layer model fails
+    (its landing gives back the same share everywhere). Grain spin (rolling) changes the friction
+    used by 10–20% but the drift only within noise.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -139,5 +147,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [07](notes/07_bed_kinematics_wall_layer.md) (bed kinematics attempt, wall-layer model) →
 [08](notes/08_wall_friction_saturation.md) (wall friction saturation: rolling) →
 [09](notes/09_landing_kick.md) (the landing kick is static friction) →
-[10](notes/10_wall_contacts_at_landing.md) (wall contacts: rolling in flight, no hold at landing).
+[10](notes/10_wall_contacts_at_landing.md) (wall contacts: rolling in flight, no hold at landing) →
+[11](notes/11_spin_and_landing_giveback.md) (grain spin; the landing's give-back carries the depth and Γ dependence).
 Code and reproduction: [README.md](README.md).
