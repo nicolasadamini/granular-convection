@@ -31,6 +31,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/drift_budget.py` | cut-free split of the drift: lag built in flight vs share given back at landing (note 11) |
 | `analysis/compare3d.py` | 3D runs against their 2D twins: drift, lag, give-back, law v2 (note 16) |
 | `analysis/cylinder.py` | cylinder runs against Yamada & Katsuragi, Garcimartín, law v2 and the two-length rule (note 17) |
+| `analysis/flight_lag.py` | flight lag against the inelastic bouncing gap: κ(μw), law v4 against law v2 on all runs (note 18) |
+| `analysis/width.py` | 2D box-width series: drift, lag, give-back by height, two-length rule (note 18) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
 | `sim/column.c`, `analysis/column_compare.py` | layered column model of the bed (note 07, does not reproduce the DEM; kept as a negative result) |

@@ -37,6 +37,24 @@ Causal checks:
   the mechanism.
 
 ## 2. The scaling law
+**Law v4 (note 18), simpler and better than law v2 below.** In flight the box falls away from the
+bed. The largest gap is pure kinematics of a completely inelastic bouncing bed, g(Γ)·A, with g = 0.13,
+0.54, 1.27, 2.37 and 2.71 at Γ = 1.2, 1.5, 2, 3 and 3.5. The side walls slide down past the bed by that
+gap, and wall friction drags the wall layer along by a share κ(μw). So the flight lag is
+
+lag = κ(μw) · g(Γ) · A, with κ ≈ μw/2 at low friction, levelling off near 0.4 (κ = 0.25 at μw = 0.5).
+
+- κ = 0.16–0.36 in 57 of 61 runs at μw = 0.5: Γ = 1.2–4, ω = 1.4–8, depth 13–59 d, 2D, 3D slab and
+  cylinder. The predicted lag is within rms ×1.26 over all runs with Γ ≤ 4.
+- With the two-length landing rule (note 15), the drift is within rms ×1.41 over all runs with Γ ≤ 4,
+  against ×1.84 for law v2.
+- It fixes law v2's misses at low Γ (Γ = 1.5: −0.036 against −0.033 measured; law v2: −0.006) and at
+  low wall friction.
+- It gives v ∝ Aω at fixed Γ (Yamada & Katsuragi's S^0.47), and a Γ factor that vanishes near
+  Γ ≈ 1.2 and levels off above Γ ≈ 3.
+- It is weaker at small amplitude (A < 0.3 d, rms ×1.6). There the lag stays near 0.5 A for Γ = 2–4.
+
+Law v2, kept for the record:
 u_wall ≈ −c · N_f · I_C(Γ) · g/(ω²d) grain diameters per cycle, with
 
 N_f = κ ρ g H · F∞ · exp(−J_qs(Γ)/j) ≈ 0.08 · (H/d) · exp(−J_qs(Γ)/0.25) mg/d.
@@ -133,6 +151,12 @@ superseded where note 04 says so.
     4–12 d for spread or relaunched ones (deep beds, Γ ≥ 3.5, ω ≥ 3). With the measured lag, a
     two-length rule (ℓ = 23 or 10 d) gives the drift of 33 runs within rms ×1.26 (range ×0.58–1.59).
     The open part is ℓ: the bed's flow while it lands.
+  - **The flight half is now closed** (note 18). The lag is the wall's kinematic slide past the
+    bouncing bed times a friction share: lag = κ(μw)·g(Γ)·A. All the remaining dependence on depth
+    and container size is in the landing give-back. In 2D at H ≈ 30 the give-back does not depend on
+    the box width (W = 6–40). In deep beds it falls with width: E = 0.43, 0.14, 0.05 and 0.00 at
+    W = 10, 14, 20 and 30 for H = 58. So the speed stops depending on width only above W ≈ 16 at
+    H = 30, and above W > 30 at H = 58.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -189,5 +213,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [14](notes/14_rough_walls.md) (rough walls: stronger rolls; friction, not roughness, drives them) →
 [15](notes/15_giveback_by_height.md) (the landing gives the lag back from the floor up, over a length ℓ) →
 [16](notes/16_3d_spheres.md) (3D spheres: same flight, less give-back, no friction onset) →
-[17](notes/17_cylinder.md) (cylinder: experimental speed with no tuning; Aω not Γ; ℓ grows in small containers).
+[17](notes/17_cylinder.md) (cylinder: experimental speed with no tuning; Aω not Γ; ℓ grows in small containers) →
+[18](notes/18_flight_lag_law.md) (flight lag = friction share × kinematic gap; law v4; box width).
 Code and reproduction: [README.md](README.md).
