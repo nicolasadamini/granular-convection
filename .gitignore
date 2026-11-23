@@ -5,6 +5,8 @@ __pycache__/
 runs/*/
 # compiled simulator and local backups
 sim/dem
+sim/dem3d
+sim/dem3d_c
 sim/dem_v1
 sim/column
 sim/dem_v2_backup.c

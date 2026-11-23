@@ -12,7 +12,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | path | what |
 |---|---|
 | `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder; phase × height accumulators; `.wallc` stuck/sliding wall contacts |
-| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16) |
+| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17) |
 | `sim/batch.py` | runs many configurations in parallel (resumable); `--sim dem3d` for 3D |
 | `analysis/lib.py` | loaders; roll flux Ψ; wall-layer drift; stroboscopic velocity fields |
 | `analysis/field.py`, `phase.py`, `phasemap.py` | field plots, phase-resolved wall forces and slip |
@@ -30,6 +30,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/shear_band.py` | rows across the half-width with stick-slip at the wall; landing cap for measured inputs (note 10) |
 | `analysis/drift_budget.py` | cut-free split of the drift: lag built in flight vs share given back at landing (note 11) |
 | `analysis/compare3d.py` | 3D runs against their 2D twins: drift, lag, give-back, law v2 (note 16) |
+| `analysis/cylinder.py` | cylinder runs against Yamada & Katsuragi, Garcimartín, law v2 and the two-length rule (note 17) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
 | `sim/column.c`, `analysis/column_compare.py` | layered column model of the bed (note 07, does not reproduce the DEM; kept as a negative result) |

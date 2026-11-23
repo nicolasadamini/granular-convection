@@ -10,7 +10,10 @@
  * tangential spring (3-vector, projected onto the tangent plane each step) with Coulomb cap,
  * full rotation (moment of inertia 0.4 m r^2).
  *
- * Usage: dem3d key=value ...  (W Ly N Gamma omega mu muw e ew kn polyd cycles avg_from seed settle
+ * Cylinder option R=Rc: a cylindrical side wall of radius Rc replaces the slab (no periodic depth);
+ * then "wall layer" = within 1 d of the cylinder wall, "centre" = within Rc/2 of the axis, and the
+ * strobe's x is the distance from the wall (so lib.wall_drift's left-wall band is the cylinder wall).
+ * Usage: dem3d key=value ...  (W Ly R N Gamma omega mu muw e ew kn polyd cycles avg_from seed settle
  *                              Hbin tcdiv muf ef out)
  * Outputs (prefix), in the same formats as dem.c so the analysis scripts read them unchanged:
  *   .strobe  float32 frames at phase 0: [cycle, x0,z0, x1,z1, ...] (box frame; depth y dropped)
@@ -38,6 +41,7 @@ static CList *cold, *cnew;
 static double W = 20, Ly = 5, Gam = 3.0, om = 2.0, mu = 0.5, muw = 0.5, e_pp = 0.8, e_w = 0.8;
 static double kn = 5e5, ktr = 2.0 / 7.0, polyd = 0.1, g = 1.0, Hbin = 1.0, tcdiv = 30.0;
 static double e_floor = -1, mu_floor = -1;
+static double Rc = 0;   /* > 0: cylinder of radius Rc (axis at x = y = Rc) instead of the slab; no periodic depth */
 
 static int ncx, ncy, ncz, *head, *nxt;
 static double csz, cszy;
@@ -119,7 +123,7 @@ static int cell_of(int i, int *cx, int *cy, int *cz) {
 
 static void pair_force(int i, int j) {
     double dx = x[i] - x[j], dy = y[i] - y[j], dz = z[i] - z[j];
-    if (dy > 0.5 * Ly) dy -= Ly; else if (dy < -0.5 * Ly) dy += Ly;
+    if (Rc == 0) { if (dy > 0.5 * Ly) dy -= Ly; else if (dy < -0.5 * Ly) dy += Ly; }
     double rs = r[i] + r[j], d2 = dx * dx + dy * dy + dz * dz;
     if (d2 >= rs * rs) return;
     double dist = sqrt(d2), n[3] = {dx / dist, dy / dist, dz / dist};
@@ -141,6 +145,17 @@ static void wall_forces(int i) {
                 F, &Fn, &Ftz, &slid);
         fx[i] += F[0]; fy[i] += F[1]; fz[i] += F[2];
         if (do_acc) accFloor[cur_ph] += Fn;
+    }
+    if (Rc > 0) {   /* cylinder wall */
+        double rx = x[i] - Rc, ry = y[i] - Rc, rr = sqrt(rx * rx + ry * ry);
+        ov = rr + r[i] - Rc;
+        if (ov > 0 && rr > 1e-12) {
+            double n[3] = {-rx / rr, -ry / rr, 0};
+            contact(i, -1, n, ov, 0.0, vw, w0, m[i], muw, e_w, F, &Fn, &Ftz, &slid);
+            fx[i] += F[0]; fy[i] += F[1]; fz[i] += F[2];
+            if (do_acc) { accFtL[cur_ph][hb] += F[2]; accFnW[cur_ph][hb] += Fn; accSlip[cur_ph][hb] += slid; accSlipCnt[cur_ph][hb] += 1; }
+        }
+        return;
     }
     for (int side = 0; side < 2; side++) {
         double dw = side ? W - x[i] : x[i];
@@ -171,13 +186,14 @@ static void build_nbrs(void) {
         for (int dc = -1; dc <= 1; dc++) {
             int cc = c + dc; if (cc < 0 || cc >= ncz) continue;
             for (int db = -1; db <= 1; db++) {
-                int bb = (b + db + ncy) % ncy;
+                int bb = b + db;
+                if (Rc == 0) bb = (bb + ncy) % ncy; else if (bb < 0 || bb >= ncy) continue;
                 for (int da = -1; da <= 1; da++) {
                     int aa = a + da; if (aa < 0 || aa >= ncx) continue;
                     for (int j = head[(cc * ncy + bb) * ncx + aa]; j >= 0; j = nxt[j]) {
                         if (j <= i) continue;
                         double dx = x[i] - x[j], dy = y[i] - y[j], dz = z[i] - z[j];
-                        if (dy > 0.5 * Ly) dy -= Ly; else if (dy < -0.5 * Ly) dy += Ly;
+                        if (Rc == 0) { if (dy > 0.5 * Ly) dy -= Ly; else if (dy < -0.5 * Ly) dy += Ly; }
                         double rc = r[i] + r[j] + skin;
                         if (dx * dx + dy * dy + dz * dz < rc * rc) {
                             if (n >= nb_cap) { nb_cap *= 2; nb_list = realloc(nb_list, sizeof(int) * nb_cap); }
@@ -197,7 +213,7 @@ static int need_rebuild(void) {
     double lim = 0.25 * skin * skin;
     for (int i = 0; i < N; i++) {
         double dx = x[i] - xb0[i], dy = y[i] - yb0[i], dz = z[i] - zb0[i];
-        if (dy > 0.5 * Ly) dy -= Ly; else if (dy < -0.5 * Ly) dy += Ly;
+        if (Rc == 0) { if (dy > 0.5 * Ly) dy -= Ly; else if (dy < -0.5 * Ly) dy += Ly; }
         if (dx * dx + dy * dy + dz * dz > lim) return 1;
     }
     return 0;
@@ -222,10 +238,11 @@ static void accumulate(void) {
         com += m[i] * zb; mt += m[i];
         ke += 0.5 * m[i] * (vx[i] * vx[i] + vy[i] * vy[i] + vr * vr);
         int hb = (int)(zb / Hbin); if (hb < 0) hb = 0; if (hb >= NYB) hb = NYB - 1;
-        double dw = x[i] < W - x[i] ? x[i] : W - x[i];
+        double dw = x[i] < W - x[i] ? x[i] : W - x[i], rr = 0;
+        if (Rc > 0) { rr = sqrt((x[i] - Rc) * (x[i] - Rc) + (y[i] - Rc) * (y[i] - Rc)); dw = Rc - rr; }
         if (dw < 1.0) { accVW[cur_ph][hb] += vr; accNW[cur_ph][hb] += 1; }
         else if (dw < 2.0) { accVW1[cur_ph][hb] += vr; accNW1[cur_ph][hb] += 1; }
-        if (fabs(x[i] - 0.5 * W) < 0.25 * W) { accVC[cur_ph][hb] += vr; accNC[cur_ph][hb] += 1; }
+        if (Rc > 0 ? rr < 0.5 * Rc : fabs(x[i] - 0.5 * W) < 0.25 * W) { accVC[cur_ph][hb] += vr; accNC[cur_ph][hb] += 1; }
     }
     accCom[cur_ph] += com / mt; accKE[cur_ph] += ke; accCnt[cur_ph] += 1;
 }
@@ -235,7 +252,7 @@ static void step(void) {
         vx[i] += fx[i] / m[i] * dt; vy[i] += fy[i] / m[i] * dt; vz[i] += fz[i] / m[i] * dt;
         wx[i] += tx[i] / I[i] * dt; wy[i] += ty[i] / I[i] * dt; wz[i] += tz[i] / I[i] * dt;
         x[i] += vx[i] * dt; y[i] += vy[i] * dt; z[i] += vz[i] * dt;
-        if (y[i] < 0) y[i] += Ly; else if (y[i] >= Ly) y[i] -= Ly;
+        if (Rc == 0) { if (y[i] < 0) y[i] += Ly; else if (y[i] >= Ly) y[i] -= Ly; }
     }
 }
 
@@ -244,7 +261,7 @@ static void set_param(const char *kv) {
     if (sscanf(kv, "%63[^=]=%lf", k, &v) != 2) return;
 #define P(name, var) if (!strcmp(k, name)) { var = v; return; }
     P("W", W) P("Ly", Ly) P("Gamma", Gam) P("omega", om) P("mu", mu) P("muw", muw) P("e", e_pp) P("ew", e_w)
-    P("kn", kn) P("polyd", polyd) P("Hbin", Hbin) P("tcdiv", tcdiv) P("muf", mu_floor) P("ef", e_floor)
+    P("R", Rc) P("kn", kn) P("polyd", polyd) P("Hbin", Hbin) P("tcdiv", tcdiv) P("muf", mu_floor) P("ef", e_floor)
 #undef P
 }
 
@@ -275,14 +292,17 @@ int main(int argc, char **argv) {
         m[i] = rho * 4.0 / 3.0 * M_PI * r[i] * r[i] * r[i];
         I[i] = 0.4 * m[i] * r[i] * r[i];
     }
-    /* placement: square layers, spacing 1.12, jittered */
+    if (Rc > 0) { W = Ly = 2 * Rc; }
+    /* placement: square layers, spacing 1.12, jittered (inside the cylinder if Rc > 0) */
     int nxp = (int)floor((W - 1.2) / 1.12) + 1, nyp = (int)floor(Ly / 1.12);
-    for (int i = 0; i < N; i++) {
-        int layer = i / (nxp * nyp), k = i % (nxp * nyp);
-        x[i] = 0.6 + (k % nxp) * 1.12 + 0.02 * (urand() - 0.5);
-        y[i] = (k / nxp + 0.5) * (Ly / nyp) + 0.02 * (urand() - 0.5);
+    for (int i = 0, k = 0, layer = 0; i < N; k++) {
+        if (k == nxp * nyp) { k = 0; layer++; }
+        double px = 0.6 + (k % nxp) * 1.12, py = Rc > 0 ? 0.6 + (k / nxp) * 1.12 : (k / nxp + 0.5) * (Ly / nyp);
+        if (Rc > 0 && (px - Rc) * (px - Rc) + (py - Rc) * (py - Rc) > (Rc - 0.6) * (Rc - 0.6)) continue;
+        x[i] = px + 0.02 * (urand() - 0.5); y[i] = py + 0.02 * (urand() - 0.5);
         z[i] = 0.6 + layer * 1.12 + 0.05 * urand();
         vx[i] = 0.1 * (urand() - 0.5); vy[i] = 0.1 * (urand() - 0.5); vz[i] = 0.1 * (urand() - 0.5);
+        i++;
     }
     A = Gam * g / (om * om); T = 2 * M_PI / om;
     double mmin = 1e9;
@@ -298,7 +318,7 @@ int main(int argc, char **argv) {
     ncy = (int)floor(Ly / csz); cszy = Ly / ncy;
     ncz = (int)((double)N / (W * Ly) * 1.6 + 40) + 1;
     head = malloc(sizeof(int) * ncx * ncy * ncz); nxt = malloc(sizeof(int) * N);
-    if (ncy < 3) { fprintf(stderr, "Ly too small for the cell grid (need >= %.2f)\n", 3 * csz); return 1; }
+    if (Rc == 0 && ncy < 3) { fprintf(stderr, "Ly too small for the cell grid (need >= %.2f)\n", 3 * csz); return 1; }
     xb0 = calloc(N, 8); yb0 = calloc(N, 8); zb0 = calloc(N, 8); nb_start = calloc(N + 1, sizeof(int));
     nb_cap = 16 * N; nb_list = malloc(sizeof(int) * nb_cap);
 
@@ -308,9 +328,9 @@ int main(int argc, char **argv) {
     FILE *fm = fopen(fn, "w");
     fprintf(fm, "dim 3\nN %d\nNsmall %d\nW %g\nLy %g\nGamma %g\nomega %g\nA %g\nT %g\nmu %g\nmuw %g\ne %g\new %g\n"
                 "kn %g\nktr %g\npolyd %g\nD 0\nperiodic 0\ntilt 0\ndt %g\nspc %d\ncycles %d\navg_from %d\nseed %d\n"
-                "Hbin %g\nNPH %d\nNYB %d\nmuf %g\nef %g\nmass %g\n",
+                "Hbin %g\nNPH %d\nNYB %d\nmuf %g\nef %g\nmass %g\nR %g\n",
             N, N, W, Ly, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, dt, spc, ncyc, avg_from, seed, Hbin,
-            NPH, NYB, mu_floor, e_floor, mass);
+            NPH, NYB, mu_floor, e_floor, mass, Rc);
     fprintf(fm, "radii");
     for (int i = 0; i < N; i++) fprintf(fm, " %.6f", r[i]);
     fprintf(fm, "\n"); fclose(fm);
@@ -332,7 +352,7 @@ int main(int argc, char **argv) {
         buf[0] = (float)cyc;
         double com = 0, ke = 0;
         for (int i = 0; i < N; i++) {
-            buf[1 + 2 * i] = (float)x[i]; buf[2 + 2 * i] = (float)(z[i] - zbox);
+            buf[1 + 2 * i] = (float)(Rc > 0 ? Rc - sqrt((x[i] - Rc) * (x[i] - Rc) + (y[i] - Rc) * (y[i] - Rc)) : x[i]); buf[2 + 2 * i] = (float)(z[i] - zbox);
             com += m[i] * (z[i] - zbox); ke += 0.5 * m[i] * (vx[i] * vx[i] + vy[i] * vy[i] + (vz[i] - vbox) * (vz[i] - vbox));
         }
         fwrite(buf, sizeof(float), 2 * N + 1, fs); fflush(fs);

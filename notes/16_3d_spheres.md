@@ -76,5 +76,5 @@ averaged from cycle 40. Comparison: `analysis/compare3d.py` → `results/compare
 - The part that depends on the grains is the landing give-back. It is the same open quantity as in
   note 15 (ℓ), and the 2D-vs-3D comparison shows it is not a detail: it decides whether low wall
   friction convects at all.
-- Not tested: a full 3D box (four walls, or a cylinder as in experiments); the periodic depth keeps
+- Not tested here: a full 3D box (four walls, or a cylinder as in experiments: see note 17); the periodic depth keeps
   the rolls 2D.

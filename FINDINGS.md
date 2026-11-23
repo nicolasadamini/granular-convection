@@ -154,8 +154,15 @@ superseded where note 04 says so.
   Spheres give back less at landing (often nothing when the landing is spread out). So they convect
   as fast as or faster than disks (×0.8–1.9), and convect at low wall friction (×5 at μw = 0.15).
   Law v2 misses low Γ more in 3D (×0.25–0.31).
-- **One simulator per dimension, no air, no full 3D box**. A cylinder or four-walled box, and
-  interstitial gas (known to matter for heaping), were not tested. Big-intruder rise without walls is
+- **Cylinder** (note 17; 3D spheres in a vertical cylinder of radius R, one toroidal roll as in
+  experiments). With no fitted parameter the speed is ×0.93–1.18 of Yamada & Katsuragi's fit for
+  R = 5–11 d, H ≈ 26 d, S ≤ 0.6, and the per-wall speed v/(Aω·H) equals the slab's. The speed
+  follows Aω, not Γ: Γ = 2 and 3 at the same Aω give the same speed, which law v2 misses (×2.95).
+  The depth law is not one power: shallow (H = 13) and narrow (R = 5) beds give back nearly all the
+  lag at landing and almost stop, while v ∝ H above H ≈ 26. The two-length rule carries over
+  (×0.98–1.21 in five of eight runs) but fails in small containers, so ℓ also depends on the
+  container's size.
+- **No air, no four-walled box**. Interstitial gas (known to matter for heaping) was not tested. Big-intruder rise without walls is
   observed, not explained. One run per intruder setting.
 - **Checked against three experiments** (note 12, text only, no figures):
   - Pastor et al. 2007 tracked grains next to the wall. These grains land lower than free flight,
@@ -181,5 +188,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [13](notes/13_small_amplitude.md) (small amplitude: the law holds in the experimental regime) →
 [14](notes/14_rough_walls.md) (rough walls: stronger rolls; friction, not roughness, drives them) →
 [15](notes/15_giveback_by_height.md) (the landing gives the lag back from the floor up, over a length ℓ) →
-[16](notes/16_3d_spheres.md) (3D spheres: same flight, less give-back, no friction onset).
+[16](notes/16_3d_spheres.md) (3D spheres: same flight, less give-back, no friction onset) →
+[17](notes/17_cylinder.md) (cylinder: experimental speed with no tuning; Aω not Γ; ℓ grows in small containers).
 Code and reproduction: [README.md](README.md).
