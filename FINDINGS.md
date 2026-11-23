@@ -126,6 +126,13 @@ superseded where note 04 says so.
     the landing, not from more wall pressure in flight. This is also where the wall-layer model fails
     (its landing gives back the same share everywhere). Grain spin (rolling) changes the friction
     used by 10–20% but the drift only within noise.
+  - **The give-back is anchored at the floor** (note 15). Split by height, the landing gives back
+    60–95% of the lag next to the floor, in every run, and less and less higher up:
+    E(z) ≈ exp(−z/ℓ). The drift must vanish at the floor (no flux into it), so the lag survives only
+    as high as the roll can turn the wall material inward. ℓ ≈ 15–40 d for sharp landings and
+    4–12 d for spread or relaunched ones (deep beds, Γ ≥ 3.5, ω ≥ 3). With the measured lag, a
+    two-length rule (ℓ = 23 or 10 d) gives the drift of 33 runs within rms ×1.26 (range ×0.58–1.59).
+    The open part is ℓ: the bed's flow while it lands.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -165,5 +172,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [11](notes/11_spin_and_landing_giveback.md) (grain spin; the landing's give-back carries the depth and Γ dependence) →
 [12](notes/12_experiments.md) (checked against three experiments) →
 [13](notes/13_small_amplitude.md) (small amplitude: the law holds in the experimental regime) →
-[14](notes/14_rough_walls.md) (rough walls: stronger rolls; friction, not roughness, drives them).
+[14](notes/14_rough_walls.md) (rough walls: stronger rolls; friction, not roughness, drives them) →
+[15](notes/15_giveback_by_height.md) (the landing gives the lag back from the floor up, over a length ℓ).
 Code and reproduction: [README.md](README.md).
