@@ -23,7 +23,7 @@ def measure(p, hlo=0.2, hhi=0.8):
     m = load_meta(p); ph = load_phase(p, m)
     NPH = m["NPH"]; om = m["omega"]
     cnt = ph["cnt"][:, :1]
-    mass = np.sum(m["radii"] ** 2 * 4)
+    mass = m["mass"]
     floor = ph["floor"][:, 0] / cnt[:, 0] / mass
     com = roll_flux(p)["com"]; h = 2 * com
     hs = slice(int(hlo * h), int(hhi * h))

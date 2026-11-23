@@ -15,7 +15,7 @@ from breathing import flight_bins
 from bball import flight
 def split(r):
     m=load_meta(r); ph=load_phase(r,m); NPH=m['NPH']; dt=m['T']/NPH; om=m['omega']
-    cnt=ph['cnt'][:,:1]; mass=np.sum(m['radii']**2*4); floor=ph['floor'][:,0]/cnt[:,0]/mass
+    cnt=ph['cnt'][:,:1]; mass=m['mass']; floor=ph['floor'][:,0]/cnt[:,0]/mass
     h=2*roll_flux(r)['com']; hs=slice(int(.2*h),int(.8*h))
     with np.errstate(invalid='ignore',divide='ignore'):
         VW=np.nansum(ph['VW'][:,hs],1)/np.nansum(ph['NW'][:,hs],1)

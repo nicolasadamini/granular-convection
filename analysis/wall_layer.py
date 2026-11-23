@@ -49,7 +49,7 @@ def measured_inputs(r):
     Ft = ((ph["FtL"] + ph["FtR"]) / cnt)[:, hs].sum(1) / nw
     Fn = (ph["FnW"] / cnt)[:, hs].sum(1) / nw
     rel = np.nan_to_num(VW - VC)
-    mass = np.sum(m["radii"] ** 2 * 4); fly = ph["floor"][:, 0] / cnt[:, 0] / mass < 0.05
+    mass = m["mass"]; fly = ph["floor"][:, 0] / cnt[:, 0] / mass < 0.05
     return dict(name=os.path.basename(r), G=m["Gamma"], om=m["omega"], muw=m["muw"], mu=m["mu"], T=m["T"], H=h,
                 VC=np.nan_to_num(VC), Fn=Fn, At=np.abs(Ft), Ft=Ft, fly=fly, u=float(np.mean(rel) * m["T"]))
 

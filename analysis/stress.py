@@ -39,7 +39,7 @@ def load_stress(p, m=None):
 def flight_mask(p, m):
     ph = load_phase(p, m)
     cnt = ph["cnt"][:, 0]
-    mass = np.sum(m["radii"] ** 2 * 4)
+    mass = m["mass"]
     floor = ph["floor"][:, 0] / cnt / mass
     return floor < 0.05, floor
 

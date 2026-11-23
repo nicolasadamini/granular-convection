@@ -17,6 +17,8 @@ def load_meta(prefix):
     for k in ("N", "Nsmall", "spc", "cycles", "avg_from", "NPH", "NYB", "periodic"):
         if k in meta:
             meta[k] = int(meta[k])
+    if "mass" not in meta and "radii" in meta:   # 2D disks (dem.c): m = 4 r^2; dem3d.c writes its own
+        meta["mass"] = float(np.sum(meta["radii"] ** 2 * 4))
     return meta
 
 

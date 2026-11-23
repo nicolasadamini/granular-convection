@@ -23,7 +23,7 @@ def budget(r):
     D = np.r_[0, np.cumsum(np.r_[rel, rel]) * dt]
     L = min(D[j] - D[i] for i in range(48) for j in range(i, i + 49))
     drift = D[48]
-    floor = ph["floor"][:, 0] / ph["cnt"][:, 0] / np.sum(m["radii"] ** 2 * 4)
+    floor = ph["floor"][:, 0] / ph["cnt"][:, 0] / m["mass"]
     return dict(name=x["name"], G=x["G"], om=x["om"], muw=x["muw"], H=h, drift=drift, lag=L,
                 E=(drift - L) / -L, rest=float(np.mean(floor > 0.5)), P=float(floor.max()))
 

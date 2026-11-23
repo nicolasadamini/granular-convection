@@ -44,7 +44,7 @@ def main():
         m = q["m"]
         phi = q["phi"]
         A, om = m["A"], m["omega"]
-        Mtot = np.sum(np.pi * m["radii"] ** 2 * 4 / np.pi)
+        Mtot = m["mass"]
         ax = axes[0, k]
         ax.plot(phi, q["floor"] / Mtot, label="floor force / Mg")
         ax.plot(phi, q["Fwall"].sum(1) / Mtot, label="wall vertical force / Mg")
