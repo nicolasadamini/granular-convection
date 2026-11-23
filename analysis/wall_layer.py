@@ -10,7 +10,11 @@ The layer (mass m_L per wall grain, ~3 grains) moves with the bulk except for a 
 The drift per cycle is the integral of w over one (periodic) cycle.
 
 Two ways to drive it:
-  measured  : V_bulk(phase), F_n(phase), |F_t|(phase) from the DEM (mid-bed, 20-80% of the depth)
+  measured  : V_bulk(phase), F_n(phase) and the wall force from the DEM (mid-bed, 20-80% of the depth),
+              three variants (note 09): meas_raw (|F_t| with the layer's sliding direction everywhere),
+              meas_in (that in flight, the signed measured force on the floor), meas_coul (Coulomb
+              mu_eff F_n everywhere, no measured F_t). None is consistent across runs: the measured wall
+              force on the floor is mostly static.
   predicted : rigid inelastic bouncing ball for V_bulk (flight) and contact, law v2 for F_n in flight,
               lithostatic F_n in contact, |F_t| = mu_eff(mu_w) F_n (rolling cap, note 08). No DEM input
               except the depth H.
@@ -46,7 +50,19 @@ def measured_inputs(r):
     rel = np.nan_to_num(VW - VC)
     mass = np.sum(m["radii"] ** 2 * 4); fly = ph["floor"][:, 0] / cnt[:, 0] / mass < 0.05
     return dict(name=os.path.basename(r), G=m["Gamma"], om=m["omega"], muw=m["muw"], mu=m["mu"], T=m["T"], H=h,
-                VC=np.nan_to_num(VC), Fn=Fn, At=np.abs(Ft), fly=fly, u=float(np.mean(rel) * m["T"]))
+                VC=np.nan_to_num(VC), Fn=Fn, At=np.abs(Ft), Ft=Ft, fly=fly, u=float(np.mean(rel) * m["T"]))
+
+
+def coulomb_measured(x):
+    """Measured bulk motion and wall pressure; friction from Coulomb with the rolling cap (no measured F_t)."""
+    return dict(x, At=mu_eff(x["muw"]) * x["Fn"])
+
+
+def flight_only(x):
+    """Measured inputs, with the wall force on the floor applied as measured (signed). On the floor the
+    wall contacts mostly stick: the force there is static friction carried by the jammed bed (the
+    landing kick, note 09), and its direction is not that of the layer's sliding."""
+    return dict(x, Fs=np.where(x["fly"], np.nan, x["Ft"]))
 
 
 def predicted_inputs(x, NPH=48):
@@ -80,6 +96,7 @@ def drift(x, mL, muc, etaS, k, v0, sub=50, cycles=6, **_):
     f = (np.arange(n) + 0.5) / n; ph = (np.arange(NPH) + 0.5) / NPH
     it = lambda y: np.interp(f, np.r_[ph - 1, ph, ph + 1], np.r_[y, y, y])
     Fn, At, VC = it(x["Fn"]), it(x["At"]), it(x["VC"])
+    Fs = it(x["Fs"]) if "Fs" in x else np.full(n, np.nan)   # prescribed signed force (nan: Coulomb)
     sq = np.sqrt(np.maximum(Fn, 0))
     capf = muc * Fn
     eta = etaS * sq
@@ -87,7 +104,7 @@ def drift(x, mL, muc, etaS, k, v0, sub=50, cycles=6, **_):
     for c in range(cycles):
         disp = 0.0
         for j in range(n):
-            Ft = -At[j] * np.tanh((VC[j] + w) / v0)
+            Ft = Fs[j] if Fs[j] == Fs[j] else -At[j] * np.tanh((VC[j] + w) / v0)
             Fc = -k * s; cap = capf[j]
             if abs(Fc) > cap:
                 Fc = np.copysign(cap, Fc); s = -Fc / k
@@ -107,7 +124,7 @@ def _set_par(p):
 def one(r):
     x = measured_inputs(r)
     return dict(name=x["name"], G=x["G"], om=x["om"], muw=x["muw"], H=x["H"], u=x["u"],
-                meas_in=drift(x, **PAR), pred_in=drift(predicted_inputs(x), **PAR), law=law_v2(x))
+                meas_in=drift(flight_only(x), **PAR), meas_raw=drift(x, **PAR), meas_coul=drift(coulomb_measured(x), **PAR), pred_in=drift(predicted_inputs(x), **PAR), law=law_v2(x))
 
 
 def score(rows, key, sel=lambda d: True):
@@ -134,7 +151,7 @@ def main():
     subsets = [("all", lambda d: True), ("Γ ≤ 2", lambda d: d["G"] <= 2), ("Γ ≥ 3.5", lambda d: d["G"] >= 3.5),
                ("Γ = 3 other", lambda d: d["G"] == 3)]
     summary = {}
-    for key in ("meas_in", "pred_in", "law"):
+    for key in ("meas_raw", "meas_in", "meas_coul", "pred_in", "law"):
         for nm, sel in subsets:
             a, b, g, n = score(rows, key, sel)
             summary[f"{key} {nm}"] = dict(rms=a, mean=b, sign=g, n=n)

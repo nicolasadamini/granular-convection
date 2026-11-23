@@ -71,7 +71,8 @@ scored, since the model has no input for them).
 - The model fed with the **measured** motion and forces is worse (×2.3) than when fed with the rigid
   ball. It flips the landing kick, because it takes the friction's direction from the layer's sliding
   and the kick goes against it. So at low μw it gives no drift. A model that fits only with predicted
-  inputs is partly compensating its own errors. The landing kick is the next thing to explain.
+  inputs is partly compensating its own errors. The landing kick is the next thing to explain (done in note 09: it is static friction and does not
+  drive the drift).
 - The rolling cap (0.744) and the bond (0.1) are measured in these runs, not derived from grain
   properties. A torque balance on a wall grain should give the cap. It was not attempted.
 - The μw dependence of the in-flight wall force (×0.7 below μw ≈ 0.25) is not in law v2.

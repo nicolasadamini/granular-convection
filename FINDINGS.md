@@ -103,8 +103,13 @@ superseded where note 04 says so.
     model predicts 37 runs within ×1.6 rms (law v2: ×1.9). That covers Γ = 1.2–2 (×1.7, law ×3.8)
     and μw = 0.35–1.5 (within 20%).
   - **Still wrong.** It under-predicts Γ ≥ 3.5 and deep beds (×0.6–0.7) and is ~2× low at the onset
-    (μw = 0.15–0.25). It does worse when fed the measured forces (×2.3), so part of its fit is
-    compensation. A strong downward wall kick at each landing is not understood.
+    (μw = 0.15–0.25). It does worse when fed the measured forces (×2.3–2.6), so part of its fit is
+    compensation: its contact pressure is the resting one, while the real impact presses the walls
+    10× harder but with mostly static (sticking) contacts.
+  - **What landing does** (note 09). A strong downward wall force at each landing (335°–15°) is static
+    friction carried by the jammed bed. Switching wall friction off in that window leaves the drift
+    unchanged, although its impulse equals the whole flight's. The lag is taken back earlier, during
+    the impact (290°–335°): switching friction off there raises the drift ×1.45.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -125,5 +130,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 (stiffness, mechanism) → [05](notes/05_law_tilt_intruder.md) (sweep, law, tilt, intruders) →
 [06](notes/06_locked_stress.md) (origin of the in-flight wall stress, law v2) →
 [07](notes/07_bed_kinematics_wall_layer.md) (bed kinematics attempt, wall-layer model) →
-[08](notes/08_wall_friction_saturation.md) (wall friction saturation: rolling).
+[08](notes/08_wall_friction_saturation.md) (wall friction saturation: rolling) →
+[09](notes/09_landing_kick.md) (the landing kick is static friction).
 Code and reproduction: [README.md](README.md).
