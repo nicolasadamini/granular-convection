@@ -33,13 +33,17 @@ averaged from cycle 40. Comparison: `analysis/compare3d.py` → `results/compare
 | d_w4 | 3 | 0.5 | 4 | 28 | −0.077 | s_w4 | −0.040 | 1.89 | −0.09 / −0.10 | **0.02 / 0.60** | −0.063 |
 | d_mw0.15 | 3 | 0.15 | 2 | 30 | **−0.138** ± 0.023 | m_0.15 | −0.026 | 5.4 | −0.18 / −0.12 | **0.00 / 0.41** | −0.267 |
 | d_mw0 | 3 | 0 | 2 | 29 | +0.002 ± 0.008 | q_mw0 | +0.067 | | −0.03 / −0.04 | | |
+| d_N6400 | 3 | 0.5 | 2 | 57 | −0.429 ± 0.005 | s_N1200 | −0.446 | 0.96 | −0.47 / −0.51 | 0.00 / 0.05 | −0.507 |
+| d_Ly10 (Ly = 10, N = 6400) | 3 | 0.5 | 2 | 28 | −0.232 ± 0.004 | s_ref | −0.262 | 0.89 | −0.40 / −0.47 | 0.35 / 0.42 | −0.250 |
 
-Still running when this was written: a deep bed (N = 6400, H ≈ 56) and a slab twice as deep
-(Ly = 10).
+- **The periodic depth does not matter.** Doubling it (Ly = 5 → 10) changes the drift from −0.240 to
+  −0.232, and the give-back profile by height is the same within 0.02.
+- **Deep beds agree too.** At H = 57, 3D gives ×0.96 of 2D and the give-back by height is nearly
+  identical (0.70 / 0.25 / 0.01 at z = 4 / 14 / 23 d, against 0.59 / 0.24 / 0.08). Law v2: ×1.18.
 
-- **The mechanism and the law carry over.** At the reference, with high friction and in a shallow
-  bed, 3D spheres move at 0.88–1.02 of the 2D disks. Law v2 (2D constants, no refit) gives 0.98–1.05
-  for d_ref and d_N1600.
+- **The mechanism and the law carry over.** At the reference, with high friction, in a shallow bed
+  and in a deep one, 3D spheres move at 0.88–1.02 of the 2D disks. Law v2 (2D constants, no refit)
+  gives 0.98–1.18 for d_ref, d_N1600, d_N6400 and d_Ly10.
 - **The flight is the same.** The lag built in flight matches 2D within ~15% in every run. So do the
   wall pressure per wall grain in flight and the share of the friction used:
 

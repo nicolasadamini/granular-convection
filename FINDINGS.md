@@ -149,7 +149,8 @@ superseded where note 04 says so.
   property and misses rough walls by up to ×2.2.
 - **3D spheres** (note 16; slab with periodic depth, so the rolls stay 2D). The flight is the same as
   with disks: the same lag, wall pressure per wall grain and friction used. Speeds are ×0.88–1.02 of
-  2D at the reference, with high friction and in a shallow bed, and law v2 holds there (×0.98–1.05).
+  2D at the reference, with high friction, in shallow (H = 14) and deep (H = 57) beds, and law v2 holds
+  there (×0.98–1.18). Doubling the periodic depth changes nothing (−0.240 vs −0.232).
   Spheres give back less at landing (often nothing when the landing is spread out). So they convect
   as fast as or faster than disks (×0.8–1.9), and convect at low wall friction (×5 at μw = 0.15).
   Law v2 misses low Γ more in 3D (×0.25–0.31).
