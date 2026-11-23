@@ -115,3 +115,37 @@ of the breathing) is not derived.
   0.041 instead of 0.063): the impact transient and the definition of "flight" (floor force < 5%
   of the weight; moving the threshold from 1% to 20% changes N_f by up to 30%).
 - Everything is 2D, one packing, μ = 0.5.
+
+## 8. Why the drift law still misses at low Γ (and what is left to derive)
+With N_f now right at every Γ, the drift law still misses by ×1.85 at Γ = 2 and ×5 at Γ = 1.5, and by
+0.74 at Γ = 5. Splitting each run's drift into the lag built in flight and what the landing does to
+it (`analysis/drift_split.py`, mid-bed wall layer vs centre, phase-resolved) locates the error:
+
+1. **The flight memory itself holds everywhere.** The lag built in flight is 0.23–0.57× (mostly
+   ~1/3) the memory integral of the *measured* wall friction over the *real* flight: a 2–4-grain
+   layer shares the friction impulse, as in note 04. Relative to the reference run the factor is
+   1.5–2.4× at Γ ≤ 1.5 and 0.75–1.25× elsewhere.
+2. **Constant force vs the decaying one is not it.** The wall force does fall ~7× from the rising
+   to the falling half of the flight (the rebound stress relaxes), but in the rigid kernel the
+   falling half only weighs ~10%. Using the measured force shape changes little.
+3. **The kinematics are the problem.** The real bed is extended (it breathes), so it leaves the
+   floor late and touches down early. Its friction memory relative to the rigid ball's
+   μw·N_f·I_C(Γ) is 1.0 / 0.84 / 0.80 / 0.61 / 0.44 / 0.26 / 0.17 at Γ = 1.3 / 1.5 / 2 / 2.5 / 3 / 3.5 / 4
+   (and 0.56 / 0.17 / 0.16 at ω = 1.4 / 3 / 4). The law calibrates this factor once, at Γ = 3,
+   ω = 2.
+4. **What landing does is not a constant.** It gives back 35–60% of the flight lag at Γ = 2–3 (78% for the shallow bed), but
+   nothing or less than nothing (−0.3 to −1.3) at Γ ≤ 1.5, at Γ ≥ 3.5, and for deep beds. The split
+   between "flight" and "landing" depends on where one cuts (floor force < 5% of the weight), so only
+   the product of points 3 and 4 is robust. Relative to the reference run it is 4.3 / 1.7 / 1.2 /
+   0.8 / 0.6 at Γ = 1.5 / 2 / 2.5 / 4 / 5. Together with the layer factor and the N_f error, that
+   accounts for the law's misses.
+
+So the stress part is done to the level of section 7, and the open problem has moved: **the
+kinematics of an extended, breathing bed** (when its bottom leaves and touches the floor, and how
+much of the wall layer's lag the spread-out landing erases) replaces the rigid bouncing ball. That
+is what would be needed to fix Γ ≤ 2, Γ ≥ 4 and small amplitude.
+
+Side result: with frictionless walls (`q_mw0`, W = 20, Γ = 3) the wall layer drifts slightly
+**up** (+0.067 ± 0.012 d/cycle). Earlier stiff runs with frictionless walls (W = 40) gave
+0.00 ± 0.06 and +0.02 ± 0.03, so "zero" was within error there. A frictionless flat wall gives a
+weak reversed roll, about 4× slower than the frictional one and of opposite sign. Not explained.

@@ -30,7 +30,8 @@ Once Γ > 1 the bed leaves the floor every cycle and flies as an almost solid bl
 Causal checks:
 - Switching wall friction off during lift-off cuts the rolls the most; switching it off during
   landing makes them stronger (panel b).
-- Frictionless walls give zero drift (panel a), and so does a box without walls.
+- Frictionless walls give almost no drift (panel a; one W = 20 run shows a weak *upward*
+  drift, +0.07 vs −0.26 with friction), and a box without walls gives none.
 - Tilting the walls outward weakens the rolls and **reverses them above ~15°**, inward
   strengthens them (panel g). That is the known experimental signature, recovered here from
   the mechanism.
@@ -86,8 +87,12 @@ superseded where note 04 says so.
   breathing restitution R∞ ≈ 0.5 and the drain rate j = 0.25. It is not derived from grain
   properties. It is 30% low at ω = 1.4 (large amplitude). Janssen arching is ruled out:
   frictionless walls give nearly the same stress.
-- **Low Γ**: at Γ = 2 and 1.5 the drift is under-predicted (×1.9, ×5) even though N_f is right.
-  The rigid-block flight kinematics are what fail there.
+- **Low Γ, high Γ, small amplitude**: the drift is under-predicted ×1.9 at Γ = 2 and ×5 at Γ = 1.5,
+  although N_f is right. The friction memory itself holds, but the bed is not a rigid block: it
+  breathes, leaves the floor late and touches down early. Its memory window is 2.4× the rigid
+  ball's (relative to Γ = 3) at Γ = 1.5 and 0.2–0.4× at Γ ≥ 4, and what landing gives back ranges
+  from 60% to −130%. A kinematic model of the extended bed would replace the rigid bouncing ball
+  (note 06 §8).
 - The layer width (~3 grains), the half-recovery at landing, and **μw saturation** (rolling at
   the wall) are measured, not derived. **Grain friction** enters non-monotonically (μ = 0.2 and
   0.9 both slower than 0.5) and is outside the law.
