@@ -69,7 +69,7 @@ It overshot at Γ ≥ 4 and invented a threshold Γ₀ = 1.31 that the stress do
 - **Restitution hardly matters**: e = 0.6 to 0.95 changes the drift by < 20%.
 - **Wall friction has an onset** near μw ≈ 0.1–0.2 for these disks and **saturates** above ~0.5,
   because wall grains roll instead of sliding (note 08; drift −0.02, −0.09, −0.26, −0.37, −0.46 at
-  μw = 0.1, 0.2, 0.5, 1, 1.5). Below the onset the walls rub but there are almost no rolls.
+  μw = 0.1, 0.2, 0.5, 1, 1.5). Below the onset the walls rub but there are almost no rolls. **This onset is a 2D effect**: with 3D spheres μw = 0.15 already gives −0.14 d/cycle (note 16).
 - **Outward walls reverse the rolls** above ~15°; even 3° inward speeds them up by ~50%.
 - **Brazil nut**: a 4-grain intruder rises at exactly the roll speed (cycle 689 vs 694
   predicted). Bigger intruders (6 grains) rise faster, even without walls: a second mechanism
@@ -147,8 +147,14 @@ superseded where note 04 says so.
   nothing (−0.05): they hold the wall layer back in flight, but the landing gives it all back. The
   ratchet needs dissipative wall friction; roughness only amplifies it. Law v2 has no wall
   property and misses rough walls by up to ×2.2.
-- **2D disks, one simulator, no air**. 3D spheres and interstitial gas (known to matter for heaping)
-  were not tested. Big-intruder rise without walls is
+- **3D spheres** (note 16; slab with periodic depth, so the rolls stay 2D). The flight is the same as
+  with disks: the same lag, wall pressure per wall grain and friction used. Speeds are ×0.88–1.02 of
+  2D at the reference, with high friction and in a shallow bed, and law v2 holds there (×0.98–1.05).
+  Spheres give back less at landing (often nothing when the landing is spread out). So they convect
+  as fast as or faster than disks (×0.8–1.9), and convect at low wall friction (×5 at μw = 0.15).
+  Law v2 misses low Γ more in 3D (×0.25–0.31).
+- **One simulator per dimension, no air, no full 3D box**. A cylinder or four-walled box, and
+  interstitial gas (known to matter for heaping), were not tested. Big-intruder rise without walls is
   observed, not explained. One run per intruder setting.
 - **Checked against three experiments** (note 12, text only, no figures):
   - Pastor et al. 2007 tracked grains next to the wall. These grains land lower than free flight,
@@ -173,5 +179,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [12](notes/12_experiments.md) (checked against three experiments) →
 [13](notes/13_small_amplitude.md) (small amplitude: the law holds in the experimental regime) →
 [14](notes/14_rough_walls.md) (rough walls: stronger rolls; friction, not roughness, drives them) →
-[15](notes/15_giveback_by_height.md) (the landing gives the lag back from the floor up, over a length ℓ).
+[15](notes/15_giveback_by_height.md) (the landing gives the lag back from the floor up, over a length ℓ) →
+[16](notes/16_3d_spheres.md) (3D spheres: same flight, less give-back, no friction onset).
 Code and reproduction: [README.md](README.md).

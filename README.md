@@ -12,7 +12,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | path | what |
 |---|---|
 | `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder; phase × height accumulators; `.wallc` stuck/sliding wall contacts |
-| `sim/batch.py` | runs many configurations in parallel (resumable) |
+| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16) |
+| `sim/batch.py` | runs many configurations in parallel (resumable); `--sim dem3d` for 3D |
 | `analysis/lib.py` | loaders; roll flux Ψ; wall-layer drift; stroboscopic velocity fields |
 | `analysis/field.py`, `phase.py`, `phasemap.py` | field plots, phase-resolved wall forces and slip |
 | `analysis/summary.py` | table of Ψ, upwelling, layer width, mean wall traction, wall drift |
@@ -28,6 +29,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/wall_layer.py` | wall-layer model (notes 07, 08), driven by measured or predicted bulk motion; vs law v2 |
 | `analysis/shear_band.py` | rows across the half-width with stick-slip at the wall; landing cap for measured inputs (note 10) |
 | `analysis/drift_budget.py` | cut-free split of the drift: lag built in flight vs share given back at landing (note 11) |
+| `analysis/compare3d.py` | 3D runs against their 2D twins: drift, lag, give-back, law v2 (note 16) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
 | `sim/column.c`, `analysis/column_compare.py` | layered column model of the bed (note 07, does not reproduce the DEM; kept as a negative result) |
@@ -37,7 +39,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 
 ## Reproduce
 ```bash
-cd sim && cc -O3 -march=native -ffast-math -o dem dem.c -lm && cd ..
+cd sim && cc -O3 -march=native -ffast-math -o dem dem.c -lm && cc -O3 -march=native -ffast-math -o dem3d dem3d.c -lm && cd ..
 python3 -m venv .venv && .venv/bin/pip install numpy scipy matplotlib
 .venv/bin/python sim/batch.py runs/sweep --common "N=600 W=20 cycles=200 avg_from=40 kn=5e5 tcdiv=20 muw=0.5 muf=0.5" "s_ref" "s_G2 Gamma=2"
 .venv/bin/python analysis/slip_model.py runs/sweep/s_ref runs/sweep/s_G2 --ref s_ref
