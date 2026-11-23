@@ -66,8 +66,9 @@ It overshot at Γ ≥ 4 and invented a threshold Γ₀ = 1.31 that the stress do
   drops faster (ω^−2.7 here).
 - Wall-layer speed **grows with bed depth** (∝ H, tested 15–59 d at width 20 d).
 - **Restitution hardly matters**: e = 0.6 to 0.95 changes the drift by < 20%.
-- **Wall friction has a threshold** near the packing's own friction (~0.2 for these disks).
-  Below it there are no rolls, even though the walls rub.
+- **Wall friction has an onset** near μw ≈ 0.1–0.2 for these disks and **saturates** above ~0.5,
+  because wall grains roll instead of sliding (note 08; drift −0.02, −0.09, −0.26, −0.37, −0.46 at
+  μw = 0.1, 0.2, 0.5, 1, 1.5). Below the onset the walls rub but there are almost no rolls.
 - **Outward walls reverse the rolls** above ~15°; even 3° inward speeds them up by ~50%.
 - **Brazil nut**: a 4-grain intruder rises at exactly the roll speed (cycle 689 vs 694
   predicted). Bigger intruders (6 grains) rise faster, even without walls: a second mechanism
@@ -87,20 +88,27 @@ superseded where note 04 says so.
   breathing restitution R∞ ≈ 0.5 and the drain rate j = 0.25. It is not derived from grain
   properties. It is 30% low at ω = 1.4 (large amplitude). Janssen arching is ruled out:
   frictionless walls give nearly the same stress.
-- **Low Γ: explained, but no better overall** (note 07). Law v2 under-predicts the drift ×1.9 at
-  Γ = 2 and ×5 at Γ = 1.5, although N_f is right. The cause is not the bed's motion (a layered model
-  of the breathing bed failed to reproduce it). It is the wall layer's memory.
-  - In a small dynamic model, the ~3-grain wall layer is held to the bulk by the packing's friction
-    (0.2) and a drag ∝ √pressure. Its lag fades fast when the bed is heavily loaded and slowly when it
-    is lightly loaded, at low Γ.
-  - Fed only with the rigid bouncing ball and the stress law, it predicts the drift of all 31 runs
-    within ×1.7 rms, with every sign right. It gets Γ = 1.2–2 within ×1.6, where law v2 is off ×3.8.
-  - Overall it is no better than law v2 (×1.75): it gets the dependence on wall friction wrong (no
-    saturation) and over-predicts the shallow bed and ω = 4 about ×2.
+- **Low Γ and wall friction: a wall-layer model** (notes 07, 08). Law v2 under-predicts the drift
+  ×1.9 at Γ = 2 and ×5 at Γ = 1.5, although N_f is right, and it has no μw at all. A small dynamic
+  model of the ~3-grain wall layer fixes both.
+  - **The cause at low Γ is the wall layer's memory, not the bed's motion.** A layered model of the
+    breathing bed failed to reproduce it. The wall layer is held to the bulk by the packing's
+    friction and a drag ∝ √pressure, so its lag fades fast when the bed is heavily loaded and slowly
+    when it is lightly loaded (low Γ).
+  - **The drift saturates with wall friction because wall grains roll.** Above μw ≈ 0.5 most wall
+    grains roll instead of sliding: only 35% of wall contacts slide at μw = 1.5. The friction they
+    pass on levels off near 0.45 × the wall pressure. With rotation frozen, contacts slide again and
+    the friction used rises.
+  - **Result.** Fed only with the rigid bouncing ball, the stress law and that rolling cap, the
+    model predicts 37 runs within ×1.6 rms (law v2: ×1.9). That covers Γ = 1.2–2 (×1.7, law ×3.8)
+    and μw = 0.35–1.5 (within 20%).
+  - **Still wrong.** It under-predicts Γ ≥ 3.5 and deep beds (×0.6–0.7) and is ~2× low at the onset
+    (μw = 0.15–0.25). It does worse when fed the measured forces (×2.3), so part of its fit is
+    compensation. A strong downward wall kick at each landing is not understood.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
-- The layer width (~3 grains), the half-recovery at landing, and **μw saturation** (rolling at
-  the wall) are measured, not derived. **Grain friction** enters non-monotonically (μ = 0.2 and
+- The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
+  not derived. **Grain friction** enters non-monotonically (μ = 0.2 and
   0.9 both slower than 0.5) and is outside the law.
 - **Small amplitude** (gap < 1 grain) is outside the law: the mechanism still holds when fed the
   measured forces, but the rigid-block kinematics do not. With the v2 stress law Γ = 4 is within
@@ -116,5 +124,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [03](notes/03_causal_tests.md) (soft regime, causal tests) → [04](notes/04_stiff_limit_mechanism.md)
 (stiffness, mechanism) → [05](notes/05_law_tilt_intruder.md) (sweep, law, tilt, intruders) →
 [06](notes/06_locked_stress.md) (origin of the in-flight wall stress, law v2) →
-[07](notes/07_bed_kinematics_wall_layer.md) (bed kinematics attempt, wall-layer model).
+[07](notes/07_bed_kinematics_wall_layer.md) (bed kinematics attempt, wall-layer model) →
+[08](notes/08_wall_friction_saturation.md) (wall friction saturation: rolling).
 Code and reproduction: [README.md](README.md).

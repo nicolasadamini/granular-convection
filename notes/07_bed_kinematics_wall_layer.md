@@ -44,6 +44,8 @@ What the DEM bed actually does (`breathing.py` on all stress runs):
   ~120° of phase while its height grows by ~3%.
 
 ## 2. Attempt B: the wall layer as a driven oscillator (works at the ×1.7 level)
+(Superseded in part by note 08: rolling cap on the wall friction, μ_c = 0.1, η_S = 2. The numbers below
+are for the note-07 constants.)
 `analysis/wall_layer.py`. A layer of mass m_L (per wall grain) lies between bulk and wall. Its lag
 w = V_layer − V_bulk obeys
 

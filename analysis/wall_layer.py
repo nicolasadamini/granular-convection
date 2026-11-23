@@ -12,23 +12,25 @@ The drift per cycle is the integral of w over one (periodic) cycle.
 Two ways to drive it:
   measured  : V_bulk(phase), F_n(phase), |F_t|(phase) from the DEM (mid-bed, 20-80% of the depth)
   predicted : rigid inelastic bouncing ball for V_bulk (flight) and contact, law v2 for F_n in flight,
-              lithostatic F_n in contact, |F_t| = mu_w F_n. No DEM input except the depth H.
-Constants: m_L = 3 (layer width, note 04/06), mu_c = 0.2 (the wall-friction threshold for rolls,
-note 05), eta_S = 1 (set on the Γ = 3 reference runs), k = 200, v0 = 0.02 (numerical, results
-insensitive).
+              lithostatic F_n in contact, |F_t| = mu_eff(mu_w) F_n (rolling cap, note 08). No DEM input
+              except the depth H.
+Constants (note 08): m_L = 3 (layer width, notes 04/06); mu_c = 0.1 (wall friction at which the drift
+starts, runs/mw); mus = 0.744 (rolling cap, measured friction use in flight, runs/mw); eta_S = 2 (set
+on the two Γ = 3 reference runs); k = 200, v0 = 0.02 (numerical, results insensitive).
+Note 07 used mu_c = 0.2, eta_S = 1 and no rolling cap.
 usage: wall_layer.py   (all runs in runs/stress and runs/sweep; writes results/wall_layer.{json,png})
 """
 import glob, json, os, sys
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from lib import load_meta, load_phase, roll_flux
+from lib import load_meta, load_phase, roll_flux, wall_drift
 from bball import flight
 from scaling2_core import Nf_model
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.path.join(ROOT, "results/scaling_law_v2.json")))
-PAR = dict(mL=3.0, muc=0.2, etaS=1.0, k=200.0, v0=0.02)
+PAR = dict(mL=3.0, muc=0.1, etaS=2.0, k=200.0, v0=0.02, mus=0.744)
 
 
 def measured_inputs(r):
@@ -42,8 +44,9 @@ def measured_inputs(r):
     Ft = ((ph["FtL"] + ph["FtR"]) / cnt)[:, hs].sum(1) / nw
     Fn = (ph["FnW"] / cnt)[:, hs].sum(1) / nw
     rel = np.nan_to_num(VW - VC)
-    return dict(name=os.path.basename(r), G=m["Gamma"], om=m["omega"], muw=m["muw"], T=m["T"], H=h,
-                VC=np.nan_to_num(VC), Fn=Fn, At=np.abs(Ft), u=float(np.mean(rel) * m["T"]))
+    mass = np.sum(m["radii"] ** 2 * 4); fly = ph["floor"][:, 0] / cnt[:, 0] / mass < 0.05
+    return dict(name=os.path.basename(r), G=m["Gamma"], om=m["omega"], muw=m["muw"], mu=m["mu"], T=m["T"], H=h,
+                VC=np.nan_to_num(VC), Fn=Fn, At=np.abs(Ft), fly=fly, u=float(np.mean(rel) * m["T"]))
 
 
 def predicted_inputs(x, NPH=48):
@@ -60,24 +63,35 @@ def predicted_inputs(x, NPH=48):
                 VC[i] = f["u"][j] / om; fl[i] = True; break
     Nf = Nf_model(G, H, S)
     Fn = np.where(fl, Nf, S["kappa"] * S["rho"] * H / 2 * np.maximum(1 - G * np.sin(phi), 0))
-    return dict(x, VC=VC, Fn=Fn, At=x["muw"] * Fn)
+    return dict(x, VC=VC, Fn=Fn, At=mu_eff(x["muw"]) * Fn, fly=fl)
 
 
-def drift(x, mL, muc, etaS, k, v0, sub=50, cycles=6):
+def mu_eff(muw):
+    """Usable wall friction (note 08): equal to mu_w while wall contacts slide, capped at mus once
+    wall grains roll instead. Shape measured in flight, |F_t|/F_n = 0.457 tanh(0.614 mu_w / 0.457)
+    for mu_w = 0.1-1.5; normalised to slope 1 so that mu_eff -> mu_w at small mu_w (mus = 0.457/0.614).
+    PAR['mus'] = 0: plain mu_w."""
+    r = PAR.get("mus", 0.0)
+    return r * np.tanh(muw / r) if r > 0 else muw
+
+
+def drift(x, mL, muc, etaS, k, v0, sub=50, cycles=6, **_):
     NPH = len(x["Fn"]); n = NPH * sub; dt = x["T"] / n
     f = (np.arange(n) + 0.5) / n; ph = (np.arange(NPH) + 0.5) / NPH
     it = lambda y: np.interp(f, np.r_[ph - 1, ph, ph + 1], np.r_[y, y, y])
     Fn, At, VC = it(x["Fn"]), it(x["At"]), it(x["VC"])
     sq = np.sqrt(np.maximum(Fn, 0))
+    capf = muc * Fn
+    eta = etaS * sq
     w = s = 0.0
     for c in range(cycles):
         disp = 0.0
         for j in range(n):
             Ft = -At[j] * np.tanh((VC[j] + w) / v0)
-            Fc = -k * s; cap = muc * Fn[j]
+            Fc = -k * s; cap = capf[j]
             if abs(Fc) > cap:
                 Fc = np.copysign(cap, Fc); s = -Fc / k
-            w += (Ft + Fc - etaS * sq[j] * w) / mL * dt
+            w += (Ft + Fc - eta[j] * w) / mL * dt
             s += w * dt; disp += w * dt
     return disp
 
@@ -108,8 +122,9 @@ def main():
     for a in sys.argv[1:]:          # optional overrides, e.g. etaS=1.5 (not saved)
         k, v = a.split("="); PAR[k] = float(v); save = False
     runs =[p[:-6] for p in sorted(glob.glob(os.path.join(ROOT, "runs/stress/q_*.phase"))) +
-            sorted(glob.glob(os.path.join(ROOT, "runs/sweep/s_*.phase")))
-            if "q_per" not in p and "mw0.1" not in p and "q_mw0" not in p]
+            sorted(glob.glob(os.path.join(ROOT, "runs/sweep/s_*.phase"))) +
+            sorted(glob.glob(os.path.join(ROOT, "runs/mw/m_*.phase")))
+            if "q_per" not in p and "q_mw0" not in p]
     with Pool(8, initializer=_set_par, initargs=(dict(PAR),)) as P:
         rows = P.map(one, runs)
     print(f"{'run':9s} {'Γ':>4s} {'ω':>3s} {'μw':>4s} {'H':>5s} {'DEM':>7s} | {'meas.in':>7s} {'pred.in':>7s} {'law v2':>7s}")
@@ -129,7 +144,7 @@ def main():
     json.dump(dict(params=PAR, rows=rows, summary=summary), open(os.path.join(ROOT, "results/wall_layer.json"), "w"), indent=1)
 
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
+    fig, ax = plt.subplots(1, 3, figsize=(16, 5))
     u = np.array([-d["u"] for d in rows]); G = np.array([d["G"] for d in rows])
     for a, key, title in ((ax[0], "meas_in", "wall-layer model, measured bulk motion and forces"),
                           (ax[1], "pred_in", "wall-layer model, predicted inputs (no DEM data)")):
@@ -144,7 +159,20 @@ def main():
         a.plot(lim, [v / 2 for v in lim], "k:", lw=0.6)
         a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(lim)
         a.set_xlabel("measured downward wall drift [d/cycle]"); a.set_title(title, fontsize=9); a.legend(fontsize=7)
-    ax[0].set_ylabel("predicted downward drift [d/cycle]"); plt.colorbar(sc, ax=ax, label="Γ")
+    ax[0].set_ylabel("predicted downward drift [d/cycle]"); plt.colorbar(sc, ax=ax[:2], label="Γ")
+    mw = sorted([d for d in rows if d["G"] == 3 and d["om"] == 2 and abs(d["H"] - 29.4) < 1.5 and
+                 (d["name"].startswith("m_") or d["name"] in ("s_ref", "s_mw0.1", "s_mw0.25", "s_mw1.0"))],
+                key=lambda d: d["muw"])
+    m = np.array([d["muw"] for d in mw])
+    src = {os.path.basename(r): r for r in runs}
+    ax[2].plot(m, [-d["u"] for d in mw], "ko-", label="DEM, phase-averaged ∫(V_wall − V_bulk)")
+    ax[2].errorbar(m, [-wall_drift(src[d["name"]])[0] for d in mw], [wall_drift(src[d["name"]])[1] for d in mw],
+                   fmt="o", mfc="none", c="k", label="DEM, tracked wall grains")
+    ax[2].plot(m, [-d["pred_in"] for d in mw], "s-", c="C2", label="wall-layer model, predicted inputs")
+    ax[2].plot(m, [-d["meas_in"] for d in mw], "^--", c="C1", ms=4, label="wall-layer model, measured inputs")
+    ax[2].plot(m, [-d["law"] for d in mw], "x:", c="0.5", label="law v2 (no μw)")
+    ax[2].set_xlabel("wall friction μw (Γ = 3, ω = 2)"); ax[2].set_ylabel("downward wall drift [d/cycle]")
+    ax[2].set_title("wall friction: rolling caps the usable friction", fontsize=9); ax[2].legend(fontsize=7)
     fig.savefig(os.path.join(ROOT, "results/wall_layer.png"), dpi=110, bbox_inches="tight")
 
 
