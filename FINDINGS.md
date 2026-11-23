@@ -62,8 +62,9 @@ It overshot at Γ ≥ 4 and invented a threshold Γ₀ = 1.31 that the stress do
   a finite-length experiment would see.
 - **Above Γ ≈ 3.3 the wall stress saturates** (the bed relaunches as soon as it lands). Rolls still
   grow up to Γ = 4 only through longer flights.
-- At fixed Γ, slip per cycle ∝ **1/ω²** (∝ shaking amplitude) while A ≳ 0.4 d. Below that it
-  drops faster (ω^−2.7 here).
+- At fixed Γ, slip per cycle ∝ **1/ω²** (∝ shaking amplitude), i.e. wall speed ∝ Aω. This holds
+  from A = 0.75 d down to A ≈ 0.08 d (ω = 2 to 6, within ~30%; note 13). It falls to half below
+  ~0.05 d.
 - Wall-layer speed **grows with bed depth** (∝ H, tested 15–59 d at width 20 d).
 - **Restitution hardly matters**: e = 0.6 to 0.95 changes the drift by < 20%.
 - **Wall friction has an onset** near μw ≈ 0.1–0.2 for these disks and **saturates** above ~0.5,
@@ -130,9 +131,10 @@ superseded where note 04 says so.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
   not derived. **Grain friction** enters non-monotonically (μ = 0.2 and
   0.9 both slower than 0.5) and is outside the law.
-- **Small amplitude** (gap < 1 grain) is outside the law: the mechanism still holds when fed the
-  measured forces, but the rigid-block kinematics do not. With the v2 stress law Γ = 4 is within
-  10% and Γ = 5 (period doubling) within ×0.74, but that is outside the domain I claimed in advance.
+- **Very small amplitude.** Law v2 holds to A ≈ 0.08 d: within 0.8–0.95 at ω = 6, Γ = 3–4 and for a
+  deep bed. That is the range of real experiments (0.1–0.3 d), where the 2D speeds are ×0.66–1.27
+  of Yamada & Katsuragi's 3D fit (note 13). At A = 0.05 d it gives 0.47 of the simulated drift. Γ = 5
+  (period doubling) is within ×0.74.
 - **2D disks, one simulator, no air, flat walls**. 3D spheres, rough walls, interstitial
   gas (known to matter for heaping) were not tested. Big-intruder rise without walls is
   observed, not explained. One run per intruder setting.
@@ -156,5 +158,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [09](notes/09_landing_kick.md) (the landing kick is static friction) →
 [10](notes/10_wall_contacts_at_landing.md) (wall contacts: rolling in flight, no hold at landing) →
 [11](notes/11_spin_and_landing_giveback.md) (grain spin; the landing's give-back carries the depth and Γ dependence) →
-[12](notes/12_experiments.md) (checked against three experiments).
+[12](notes/12_experiments.md) (checked against three experiments) →
+[13](notes/13_small_amplitude.md) (small amplitude: the law holds in the experimental regime).
 Code and reproduction: [README.md](README.md).
