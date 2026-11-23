@@ -136,8 +136,15 @@ superseded where note 04 says so.
 - **2D disks, one simulator, no air, flat walls**. 3D spheres, rough walls, interstitial
   gas (known to matter for heaping) were not tested. Big-intruder rise without walls is
   observed, not explained. One run per intruder setting.
-- The literature comparisons (thin wall layer, reversal with outward walls, intruders riding
-  the rolls) are from my memory of the papers, not re-read for this project.
+- **Checked against three experiments** (note 12, text only, no figures):
+  - Pastor et al. 2007 tracked grains next to the wall. These grains land lower than free flight,
+    pulled down by wall friction during the flight: the ratchet of §1.
+  - Garcimartín et al. 2002 found v/(Aω·H) collapses onto one curve of Γ that rises and then
+    saturates: the form of the law in §2. My runs collapse the same way within ~30%.
+  - The size is ×0.6–2.3 of Yamada & Katsuragi's 3D fit over Γ = 2–5, with no tuning. My Γ
+    dependence below Γ ≈ 3 is steeper than their fit.
+  - The thin wall layer, the reversal with outward walls and intruders riding the rolls are still
+    from memory.
 
 ## Where things are
 Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.md),
@@ -148,5 +155,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [08](notes/08_wall_friction_saturation.md) (wall friction saturation: rolling) →
 [09](notes/09_landing_kick.md) (the landing kick is static friction) →
 [10](notes/10_wall_contacts_at_landing.md) (wall contacts: rolling in flight, no hold at landing) →
-[11](notes/11_spin_and_landing_giveback.md) (grain spin; the landing's give-back carries the depth and Γ dependence).
+[11](notes/11_spin_and_landing_giveback.md) (grain spin; the landing's give-back carries the depth and Γ dependence) →
+[12](notes/12_experiments.md) (checked against three experiments).
 Code and reproduction: [README.md](README.md).
