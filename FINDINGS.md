@@ -39,6 +39,15 @@ Causal checks:
   the mechanism.
 
 ## 2. The scaling law
+**Law v5 (notes 19–21), the current best, from Γ, ω, μw and H only (2D).** It takes law v4's
+flight lag below. The landing then gives some of it back, in one of two ways:
+- **Sharp landing** (H < 40 d): it gives back a capped amount,
+  G_max·(1 − exp(−|lag|/G_max)) with G_max = k(Γ)/H, k ≈ 5.9 (Γ − 1.5) d².
+- **Spread landing** (H ≥ 40 d): only the bottom ~10 d gives back (ℓ = 10 d).
+
+Blind, on six new runs: median ×1.10 and rms ×1.62. The landing half holds within 13% in most runs;
+the remaining error is in κ.
+
 **Law v4 (note 18), simpler and better than law v2 below.** In flight the box falls away from the
 bed. The largest gap is pure kinematics of a completely inelastic bouncing bed, g(Γ)·A, with g = 0.13,
 0.54, 1.27, 2.37 and 2.71 at Γ = 1.2, 1.5, 2, 3 and 3.5. The side walls slide down past the bed by that
@@ -183,6 +192,14 @@ superseded where note 04 says so.
     only the cap holds (×1.01–1.08). At small amplitude it gives E near 1, as measured. k is smaller
     at Γ = 2–2.5 (3–5 d²), in 3D and in narrow boxes. Law v5 (v4's lag, capped give-back below H*,
     ℓ = 10 d above) is the next blind test.
+  - **Law v5, tested blind** (note 21). Six new runs (Γ = 2.2–3.2, ω = 1.3–3.5, A = 0.2–1.9 d,
+    H = 12–54 d), predicted before they were run. Law v5 gives median ×1.10 and rms ×1.62 (law v4p:
+    ×1.38 and ×1.74), with four runs within 14%. That includes the largest amplitude (×1.06) and a
+    bed that gives back 88% (×0.93). With the measured lag, the landing part is within 13% on four
+    runs. Its other two errors are 0.01–0.02 d per cycle, on beds that give back ~90%. The two misses
+    (×1.8 and ×2.7, both at Γ = 2.2–2.4) come mostly from the flight lag: κ is 0.17–0.21 there
+    instead of 0.25. The lag is also ×1.27 too small in a deep bed. The landing half now holds blind;
+    the remaining error is κ's dependence on Γ and depth.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -242,5 +259,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [17](notes/17_cylinder.md) (cylinder: experimental speed with no tuning; Aω not Γ; ℓ grows in small containers) →
 [18](notes/18_flight_lag_law.md) (flight lag = friction share × kinematic gap; law v4; box width) →
 [19](notes/19_landing_regimes.md) (give-back against depth: sharp and spread landings, crossover at a depth H* ≈ 30–44 d at ω = 2 and 3) →
-[20](notes/20_giveback_cap.md) (a sharp landing gives back a capped amount ≈ k/H of wall material, not a share of the lag).
+[20](notes/20_giveback_cap.md) (a sharp landing gives back a capped amount ≈ k/H of wall material, not a share of the lag) →
+[21](notes/21_blind_test_v5.md) (law v5 blind: landing half holds; remaining error in κ at Γ < 3 and in deep beds).
 Code and reproduction: [README.md](README.md).
