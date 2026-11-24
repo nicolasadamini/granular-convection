@@ -148,6 +148,18 @@ before the runs existed (`results/blind_predictions.json`, commit 4170120). Comp
   dimension leaves a scatter of ±0.14, about the gap between two runs with the same parameters
   (s_ref 0.42, q_ref 0.63). Fitted on the old runs, it predicts the blind ones no better (rms ×2.1).
 
+**Is E noisy?** Four more runs of the reference with other seeds, 540 cycles each (`runs/seeds`):
+E = 0.54, 0.60, 0.54, 0.55 and drift −0.207 to −0.232. Longer runs make E reproducible to ±0.03. The
+200-cycle values (s_ref 0.42, q_ref 0.63) were short-run noise. So E is a real quantity to predict,
+and the reference drift is −0.22 ± 0.01. A replica of b_p2 (seed 2) gives E = 0.97 and drift −0.002:
+that run is at the onset of convection.
+
+**A predictor that fails.** If the wall layer follows the wall in proportion to the wall pressure,
+E would be the ratio of the pressure while the gap closes to that while it opens. The measured ratio is
+3–50 and does not track E (correlation 0.16 over 78 runs). The closing includes the impact, where most
+of the wall pressure sits on stuck contacts (note 10), so pressure is not the right weight. Depth
+remains the best single predictor of E (correlation −0.68).
+
 ## 6. What this changes
 - **The flight half of the mechanism is closed.** The lag is the wall's kinematic slide past a
   bouncing bed, g(Γ)·A, times a friction share κ(μw) that saturates at ~0.4. No locked-stress model is

@@ -18,7 +18,9 @@ Once Γ > 1 the bed leaves the floor every cycle and flies as an almost solid bl
    after the impact.
 2. **The walls slide past the block.** While the block rises relative to the box, friction
    pulls the wall layer **down**. While it falls back, friction pushes it **up**. Friction is
-   fully mobilised (|F_t/F_n| = μw).
+   fully mobilised (|F_t/F_n| = μw). How far the walls slide is set by kinematics: the largest
+   bed–box gap of a bouncing bed, g(Γ)·A. The wall layer follows a share κ(μw) ≈ 0.25 of it at
+   μw = 0.5 (note 18).
 3. **Free fall keeps velocity differences; landing erases them.** The down-pull comes first,
    so the wall layer lags the bulk for the whole flight and ends each cycle lower. The measured
    lag has the exact shape of the time-integral of the measured wall friction
