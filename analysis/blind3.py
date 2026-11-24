@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Blind tests of law v6 in 3D (notes 23 and 25): compare results/<set>_predictions.json, committed before the
-runs, with the drift measured in runs/<set> (set = blind3 or blind4). Also gives the landing type (depth.floor_contact), the law at the
+runs, with the drift measured in runs/<set> (set = blind3 or blind4 in 3D, blind5 in 2D with kn per run). Also gives the landing type (depth.floor_contact), the law at the
 measured depth, and the split into lag and give-back.
-usage: blind3.py [blind3|blind4]   (writes results/<set>_check.json)
+usage: blind3.py [blind3|blind4|blind5]   (writes results/<set>_check.json)
 The law at the measured depth uses law_v6 as it is now (3D X* = 0.09; note 23 was scored with 0.10).
 """
 import json, math, os, sys
@@ -34,10 +34,11 @@ def main():
             print("%-5s not run yet" % p["name"]); continue
         u, du = wall_drift(r); b = budget(r); f = floor_contact(r); reg = regime(f)
         G, om, mw = p["Gamma"], p["omega"], p["muw"]
-        at_h = law_v6(G, om, mw, b["H"], 5e5, 3)
+        dim = 3 if "geometry" in p else 2; kn = p.get("kn", 5e5)          # blind5 is 2D with kn per run
+        at_h = law_v6(G, om, mw, b["H"], kn, dim)
         L = kappa(mw) * gap_ratio(G) * G / om ** 2
         # the law's landing rule applied to the measured lag
-        ml = -b["lag"]; Hs = 0.09 * math.sqrt(5e5) / om
+        ml = -b["lag"]; Hs = (0.09 if dim == 3 else 0.12) * math.sqrt(kn) / om
         if b["H"] < Hs:
             g_ = k_cap(G) / b["H"]; with_lag = -(ml - g_ * (1 - math.exp(-ml / g_)))
         else:
@@ -46,7 +47,7 @@ def main():
         out.append(dict(p, H=b["H"], drift=u, err=du, ratio=p["law_v6"] / u, v6_at_H=at_h, v5_ratio=p.get("law_v5", float("nan")) / u,
                         lag=b["lag"], lag_law=-L, E=b["E"], regime=reg, **f, with_measured_lag=with_lag))
         print("%-5s %-8s %.1f %.1f %.2f  %3.0f / %3.0f   | %-6s / %-7s (%2d, %4.1f)    | %+.4f  %+.4f ± %.4f  ×%.2f | %+.4f ×%.2f | ×%.2f   | %+.3f / %+.3f  %.2f | ×%.2f" % (
-            p["name"], p["geometry"], G, om, mw, p["H_est"], b["H"], p["landing"], reg, f["floor_on"], f["floor_peak"],
+            p["name"], p.get("geometry", "2D %.0e" % kn), G, om, mw, p["H_est"], b["H"], p["landing"], reg, f["floor_on"], f["floor_peak"],
             p["law_v6"], u, du, p["law_v6"] / u, at_h, at_h / u, p.get("law_v5", float("nan")) / u, b["lag"], -L, b["E"], with_lag / u))
     if out:
         print("law v6 at measured H / measured: median ×%.2f, rms ×%.2f" % gm([q["v6_at_H"] / q["drift"] for q in out]))

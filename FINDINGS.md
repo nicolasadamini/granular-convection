@@ -51,7 +51,11 @@ constants: median ×0.98, rms ×1.42 over all 40 3D runs, and ×1.01, rms ×1.21
 sharp landings. **A second blind test in 3D (note 25), with every constant fixed before the runs, passes:**
 seven new runs (slabs and cylinders, Γ = 2.4–3.4, ω = 1.4–3.5, μw = 0.45–0.7, H = 12–40 d) give median ×0.97,
 rms ×1.21 (criterion: median ×0.8–1.25, rms < ×1.5). Not yet blind-tested: the √kn factor in the speed,
-and law v6's speed in 2D.
+and law v6's speed in 2D. **Blind in 2D (note 26) it fails narrowly:** eight new runs at kn = 5e5–4e6 give
+median ×0.90, rms ×1.52. The landing type is right in all eight, so the √kn rule holds, but the speed is
+too slow in stiff, deep beds and too fast in three others. Law v7 (note 26) corrects both halves. The lag grows with depth as
+(H/30)^0.4 in 2D and 3D alike. The give-back cap peaks at Γ = 3 and barely depends on depth. In-sample it
+only reaches rms ×1.33 (2D) and ×1.30 (3D), because the speed is a small difference of two terms.
 
 **Law v5 (notes 19–21), from Γ, ω, μw and H only (2D).** It takes law v4's
 flight lag below. The landing then gives some of it back, in one of two ways:
@@ -249,6 +253,16 @@ superseded where note 04 says so.
     the crossover where note 24 said the give-back fades. The lag (×0.94) and the landing (×0.85 with the
     measured lag) each carry a small error, and the two partly cancel. Both 3D blind tests together:
     median ×0.93, rms ×1.30 (14 runs); runs within a few percent of X* = 0.09 can land either way.
+  - **Law v6 fails a blind test in 2D, narrowly** (note 26). Eight 2D runs at four stiffnesses: median
+    ×0.90, rms ×1.52 (criterion ×1.5); the landing type right in all eight. Two findings:
+    - the flight lag grows with depth, as (H/30)^0.4 · exp(−0.24(Γ − 3)) in both 2D and 3D. This is what
+      notes 21–25 read as "κ low at small Γ" and "κ high in stiff deep beds";
+    - the give-back cap, solved from the measured lag, peaks at Γ = 3 (k ≈ 10 − 6|Γ − 3| d²). Note 20's line
+      had been extrapolated past Γ = 3. The cap barely depends on depth (∝ H^−0.1), and spread landings
+      follow the same capped form with a cap ten times smaller.
+    Law v7 combines these: rms ×1.33 (2D) and ×1.30 (3D) in-sample, against ×1.38 and ×1.39 for law v6.
+    It is still ×0.73 on stiff, deep beds. Fitting more forms to end-of-run totals has stopped paying.
+    The next step is to measure the give-back through the landing, resolved in phase.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -313,5 +327,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [22](notes/22_landing_crossover_wave.md) (the landing spreads when a wave takes more than 1/50 of a cycle to cross the bed: H* = X*·√kn/ω; law v6) →
 [23](notes/23_blind_test_v6_3d.md) (law v6 blind in 3D: landing type right, speed ×0.67, 3D crossover at X* ≈ 0.09) →
 [24](notes/24_giveback_3d.md) (a sharp 3D landing gives back about the 2D cap; law v6 in 3D: median ×0.98, rms ×1.42) →
-[25](notes/25_blind_test_v6_3d_second.md) (second 3D blind test of law v6 passes: median ×0.97, rms ×1.21).
+[25](notes/25_blind_test_v6_3d_second.md) (second 3D blind test of law v6 passes: median ×0.97, rms ×1.21) →
+[26](notes/26_blind_test_v6_2d.md) (law v6 blind in 2D fails narrowly, rms ×1.52; lag ∝ (H/30)^0.4; cap peaks at Γ = 3; law v7).
 Code and reproduction: [README.md](README.md).

@@ -67,12 +67,12 @@ def k_cap(G):
     return max(0.5, 5.9 * (G - 1.5))
 
 
-def law_v5(G, om, muw, H, g=None, Hstar=40.0):
+def law_v5(G, om, muw, H, g=None, Hstar=40.0, kf=1.0):
     """Wall drift per cycle [d] from Γ, ω, μw, H (2D): law v4's lag, then the capped give-back
     G_max·(1 − exp(−|lag|/G_max)), G_max = k(Γ)/H, for a sharp landing (H < H*, note 20), or the
-    ℓ = 10 d rule for a spread landing (H ≥ H*, note 19)."""
+    ℓ = 10 d rule for a spread landing (H ≥ H*, note 19). kf scales the lag (law v7)."""
     g = gap_ratio(G) if g is None else g
-    L = kappa(muw) * g * G / om ** 2
+    L = kf * kappa(muw) * g * G / om ** 2
     if H >= Hstar:
         return -L * (1 - e_mid(H, 10.0))
     gm = k_cap(G) / H
@@ -85,6 +85,31 @@ def law_v6(G, om, muw, H, kn=5e5, dim=2, g=None):
     note 22, moved to 0.09 after the 3D blind test of note 23). So H* = X*·√kn/ω (40 d at kn = 5e5, ω = 2 in 2D)."""
     Xs = 0.12 if dim == 2 else 0.09
     return law_v5(G, om, muw, H, g=g, Hstar=Xs * np.sqrt(kn) / om)
+
+
+def depth_factor(G, H):
+    """The flight lag grows with depth and falls a little with Γ (note 26): measured lag / law v4 lag
+    ≈ (H/30)^0.4 · exp(−0.24 (Γ − 3)), one fit to 98 2D and 39 3D runs (kn ≥ 5e5). It is 1 at the κ fit point
+    (Γ = 3, H ≈ 30)."""
+    return (H / 30.0) ** 0.4 * np.exp(-0.24 * (G - 3.0))
+
+
+def gm_v7(G):
+    """Most wall material a sharp landing gives back per cycle, in d (note 26): about the same at any depth, and
+    largest at Γ = 3: G_max = k(Γ)/30 with k = max(0.5, 10 − 6|Γ − 3|) d². Fitted with the measured lag on 90
+    sharp landings (2D and 3D). It replaces note 20's k(Γ)/H, which was fitted at H ≈ 15–36 and Γ ≤ 3 only."""
+    return max(0.5, 10.0 - 6.0 * abs(G - 3.0)) / 30.0
+
+
+def law_v7(G, om, muw, H, kn=5e5, dim=2, g=None):
+    """Law v7 (note 26). Lag: law v4's, scaled by depth_factor(Γ, H). Landing: one capped give-back for every bed,
+    G·(1 − exp(−lag/G)), with G = gm_v7(Γ)·f, where f = 1 for a sharp landing and falls to 0.1 for a spread one
+    across the crossover: f = 0.1 + 0.9 / (1 + exp((X/X* − 1)/0.05)), X = H·ω/√kn, X* = 0.12 (2D), 0.09 (3D)."""
+    g = gap_ratio(G) if g is None else g
+    L = depth_factor(G, H) * kappa(muw) * g * G / om ** 2
+    xx = H * om / np.sqrt(kn) / (0.12 if dim == 2 else 0.09)
+    gm = gm_v7(G) * (0.1 + 0.9 / (1 + np.exp(min(50.0, (xx - 1) / 0.05))))
+    return -(L - gm * (1 - np.exp(-L / gm)))
 
 
 def law_v2_safe(r):
