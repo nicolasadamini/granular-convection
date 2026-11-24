@@ -199,5 +199,98 @@
    "fixed_depth": "sharp",
    "inverse_omega": "spread"
   }
- ]
+ ],
+ "kn_series": {
+  "written": "2026-11-24, after the old runs showed the regime flips with kn at H ≈ 30 (stiff/k_2e5 and softer spread, k_5e5 and stiffer sharp), before the runs in runs/landmap_kn were started",
+  "hypothesis_wave_transit": "The landing spreads when an elastic wave needs more than a fixed small share of the cycle to cross the bed: H/c > const·T, c = d·sqrt(kn/m). So H* ∝ sqrt(kn)/ω; from H* = 40 d at kn = 5e5, ω = 2: H* = 40·sqrt(kn/5e5)·(2/ω). This is the 'inverse_omega' hypothesis above, with a stiffness factor.",
+  "hypothesis_fixed_depth": "H* ≈ 40 d whatever kn (kn ≥ 5e5 is the converged regime, note 04)",
+  "common": "dem, W = 20, Γ = 3, ω = 2, μw = 0.5, e = ew = 0.8, μ = 0.5, 500 cycles, avg_from = 60, seed = 11; H_est = 0.0485 N",
+  "if_sharp": "capped give-back k ≈ 8.7 d²: E ≈ 0.36 at H = 44, 0.28 at H = 58 (spread: E ≈ 0.05–0.12)",
+  "runs": [
+   {
+    "name": "n_k2e+06_N900",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 2000000.0,
+    "N": 900,
+    "H_est": 43.6,
+    "fixed_depth": "spread",
+    "wave_transit": "sharp",
+    "Hstar_wave": 80.0
+   },
+   {
+    "name": "n_k2e+06_N1200",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 2000000.0,
+    "N": 1200,
+    "H_est": 58.2,
+    "fixed_depth": "spread",
+    "wave_transit": "sharp",
+    "Hstar_wave": 80.0
+   },
+   {
+    "name": "n_k1e+06_N900",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 1000000.0,
+    "N": 900,
+    "H_est": 43.6,
+    "fixed_depth": "spread",
+    "wave_transit": "sharp",
+    "Hstar_wave": 56.6
+   },
+   {
+    "name": "n_k1e+06_N1200",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 1000000.0,
+    "N": 1200,
+    "H_est": 58.2,
+    "fixed_depth": "spread",
+    "wave_transit": "borderline",
+    "Hstar_wave": 56.6
+   },
+   {
+    "name": "n_k5e+06_N1200",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 5000000.0,
+    "N": 1200,
+    "H_est": 58.2,
+    "fixed_depth": "spread",
+    "wave_transit": "sharp",
+    "Hstar_wave": 126.5
+   },
+   {
+    "name": "n_k200000_N300",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 200000.0,
+    "N": 300,
+    "H_est": 14.6,
+    "fixed_depth": "sharp",
+    "wave_transit": "sharp",
+    "Hstar_wave": 25.3
+   },
+   {
+    "name": "n_k200000_N400",
+    "set": "landmap_kn",
+    "dim": 2,
+    "omega": 2,
+    "kn": 200000.0,
+    "N": 400,
+    "H_est": 19.4,
+    "fixed_depth": "sharp",
+    "wave_transit": "sharp",
+    "Hstar_wave": 25.3
+   }
+  ]
+ }
 }
