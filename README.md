@@ -33,6 +33,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/cylinder.py` | cylinder runs against Yamada & Katsuragi, Garcimartín, law v2 and the two-length rule (note 17) |
 | `analysis/flight_lag.py` | flight lag against the inelastic bouncing gap: κ(μw), law v4 against law v2 on all runs (note 18) |
 | `analysis/width.py` | 2D box-width series: drift, lag, give-back by height, two-length rule (note 18) |
+| `analysis/blind.py` | blind test: law v4p predictions committed before the runs (`results/blind_predictions.json`) against runs/blind (note 18) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
 | `sim/column.c`, `analysis/column_compare.py` | layered column model of the bed (note 07, does not reproduce the DEM; kept as a negative result) |

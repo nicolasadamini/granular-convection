@@ -61,6 +61,11 @@ def law_v4p(G, om, muw, H, g=None):
     return -kappa(muw) * g * G / om ** 2 * (1 - e_mid(H, ell))
 
 
+def law_v2_safe(r):
+    """Law v2 for a run prefix (measured depth), for comparison."""
+    return float(WL.law_v2(WL.measured_inputs(r)))
+
+
 def one(p):
     try:
         b = budget(p); m = load_meta(p); u, du = wall_drift(p); x = WL.measured_inputs(p)

@@ -53,6 +53,10 @@ lag = κ(μw) · g(Γ) · A, with κ ≈ μw/2 at low friction, levelling off ne
 - It gives v ∝ Aω at fixed Γ (Yamada & Katsuragi's S^0.47), and a Γ factor that vanishes near
   Γ ≈ 1.2 and levels off above Γ ≈ 3.
 - It is weaker at small amplitude (A < 0.3 d, rms ×1.6). There the lag stays near 0.5 A for Γ = 2–4.
+- **Law v4p** uses only Γ, ω, μw and H: ℓ = 10 d if H > 45 d or Γ ≥ 3.5, else 23 d. In-sample it gives
+  rms ×1.37. **Blind**, on six new runs predicted before they were run, it gives median ×0.90 and
+  rms ×1.91 (law v2: ×2.81). The flight lag holds blind (four runs within 3–22%). The landing
+  give-back does not: the two misses (×2.8) are runs where the landing gave back ~80%.
 
 Law v2, kept for the record:
 u_wall ≈ −c · N_f · I_C(Γ) · g/(ω²d) grain diameters per cycle, with

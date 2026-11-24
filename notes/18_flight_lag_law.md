@@ -84,6 +84,16 @@ The measured drift here is the tracked wall drift.
   wall − centre drift, and law v4 follows the second.
 - It is no better at small amplitude, where the lag is ~0.5 A at every Γ (§2).
 
+**Law v4p: no measured input.** `rest` at small amplitude is inflated: the bed barely leaves the
+floor, so the floor carries it for half the cycle even when it lands sharply. Its measured give-back
+there (0.4–0.6) is that of a sharp landing. So v4p picks ℓ from the control parameters alone:
+
+ℓ = 10 d (spread landing) if H > 45 d or Γ ≥ 3.5, else ℓ = 23 d.
+
+It is within **median ×0.89, rms ×1.37** over all runs with Γ ≤ 4, and ×1.33 at small amplitude
+(law v2: ×1.84 and ×1.57). These thresholds were chosen on the same runs, so this is an in-sample
+score. §5 tests it blind.
+
 ## 4. The box width (2D, Γ = 3, ω = 2)
 | W | H ≈ 15: drift, E | H ≈ 30: drift | lag | E | rule / measured | H ≈ 58: drift, E |
 |---|---|---|---|---|---|---|
@@ -113,12 +123,39 @@ The measured drift here is the tracked wall drift.
   than 30 at H = 58. In a narrow deep box the landing gives back more. The cylinder runs (note 17)
   show the same in a narrow (R = 5) and in a shallow (H = 13) cylinder.
 
-## 5. What this changes
+## 5. Blind test
+Six new 2D runs (W = 20) at parameters never simulated before. Law v4p's predictions were committed
+before the runs existed (`results/blind_predictions.json`, commit 4170120). Comparison:
+`analysis/blind.py` → `results/blind_check.json`.
+
+| run | Γ | ω | μw | H | predicted drift | measured | ratio | law v2 ratio | lag pred / meas | E measured / rule |
+|---|---|---|---|---|---|---|---|---|---|---|
+| b_p1 | 2.5 | 3 | 0.75 | 39 | −0.091 | −0.155 ± 0.004 | 0.58 | 0.49 | 0.75 | 0.23 / 0.45 |
+| b_p2 | 1.8 | 2 | 0.3 | 29 | −0.033 | −0.012 ± 0.003 | **2.80** | 1.70 | 1.22 | **0.78** / 0.55 |
+| b_p3 | 3.2 | 5 | 0.5 | 19 | −0.027 | −0.010 ± 0.003 | **2.68** | 3.14 | 1.18 | **0.86** / 0.67 |
+| b_p4 | 2.2 | 1.6 | 1.0 | 24 | −0.187 | −0.271 ± 0.009 | 0.69 | 0.32 | 1.03 | 0.32 / 0.60 |
+| b_p5 | 3.0 | 2.5 | 0.4 | 49 | −0.206 | −0.205 ± 0.008 | **1.00** | 1.36 | 1.03 | 0.03 / 0.10 |
+| b_p6 | 1.4 | 3 | 0.6 | 29 | −0.0077 | −0.0096 ± 0.001 | 0.80 | 0.18 | 0.58 | 0.61 / 0.55 |
+
+- **Overall: median ×0.90, rms ×1.91** (law v2: median ×0.81, rms ×2.81). Blind, the law does worse
+  than in-sample (×1.37). It still does better than law v2, which was itself fitted on earlier runs.
+- **The flight lag holds blind**: within 3–22% in four runs. It is low in the two runs at small
+  amplitude and low Γ (×0.58–0.75), the same exception as in §2.
+- **The landing give-back is what fails.** The measured E goes from 0.03 to 0.86, while the rule gives
+  0.10–0.67. The two big misses (×2.7–2.8) are runs where the landing gave back ~80% of the lag, so the
+  drift is small and its relative error large.
+- E is mostly set by the depth (correlation −0.70 with ln H over 72 runs). A linear fit on depth, Γ and
+  dimension leaves a scatter of ±0.14, about the gap between two runs with the same parameters
+  (s_ref 0.42, q_ref 0.63). Fitted on the old runs, it predicts the blind ones no better (rms ×2.1).
+
+## 6. What this changes
 - **The flight half of the mechanism is closed.** The lag is the wall's kinematic slide past a
   bouncing bed, g(Γ)·A, times a friction share κ(μw) that saturates at ~0.4. No locked-stress model is
   needed. This also explains three experimental facts:
   - at fixed Γ, v ∝ Aω, so v ∝ S^0.5 (Yamada & Katsuragi: S^0.47);
   - the onset of convection near Γ ≈ 1.2–1.5, where g(Γ) vanishes;
   - a factor of Γ that rises and then levels off, like g(Γ) (Garcimartín's f(Γ)).
-- **The landing half (E, through ℓ and `rest`) is still measured.** It now carries all the dependence
-  on depth and container size.
+- **The landing half (E) is still not predicted.** It carries all the dependence on depth and container
+  size. A simple rule (v4p) does well in-sample (×1.37) but gives ×1.9 blind, with misses of ×2.8 where
+  the landing gives back ~80%. Run-to-run scatter in E (±0.14) is a floor for any rule. Near E ≈ 0.8
+  that floor alone is a factor of ~2 on the drift.
