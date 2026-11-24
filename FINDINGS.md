@@ -39,7 +39,14 @@ Causal checks:
   the mechanism.
 
 ## 2. The scaling law
-**Law v5 (notes 19–21), the current best, from Γ, ω, μw and H only (2D).** It takes law v4's
+**Law v6 (note 22), the current best, from Γ, ω, μw, H and the grain stiffness kn (2D and 3D).** It is
+law v5 below, with one change: the crossover from a sharp to a spread landing is not a fixed depth.
+The landing spreads when an elastic wave needs more than ~1/50 of a cycle to cross the bed:
+X = H·ω/√kn > X*, with X* ≈ 0.12 in 2D and 0.10 in 3D. So H* = X*·√kn/ω, which is 40 d at kn = 5e5, ω = 2.
+Before the runs, this rule called 20 of 21 landings right, and a fixed depth called 14. In-sample on the
+Γ = 3 runs it gives rms ×1.38 in 2D and ×1.44 in 3D (law v5: ×1.65 and ×2.53). It is not yet tested blind.
+
+**Law v5 (notes 19–21), from Γ, ω, μw and H only (2D).** It takes law v4's
 flight lag below. The landing then gives some of it back, in one of two ways:
 - **Sharp landing** (H < 40 d): it gives back a capped amount,
   G_max·(1 − exp(−|lag|/G_max)) with G_max = k(Γ)/H, k ≈ 5.9 (Γ − 1.5) d².
@@ -99,6 +106,10 @@ It overshot at Γ ≥ 4 and invented a threshold Γ₀ = 1.31 that the stress do
   from A = 0.75 d down to A ≈ 0.08 d (ω = 2 to 6, within ~30%; note 13). It falls to half below
   ~0.05 d.
 - Wall-layer speed **grows with bed depth** (∝ H, tested 15–59 d at width 20 d).
+- **The depth where the speed stops growing falls as 1/f** (note 22). Above H* the landing spreads and
+  the bed keeps nearly all its lag. H* = X*·c/ω, with c the speed of sound in the bed and X* ≈ 0.10:
+  for 2 mm glass beads, H* is roughly 70–230 grains at 15 Hz and 20–70 at 50 Hz. This is only an
+  order of magnitude, because real contacts are Hertzian.
 - **Restitution hardly matters**: e = 0.6 to 0.95 changes the drift by < 20%.
 - **Wall friction has an onset** near μw ≈ 0.1–0.2 for these disks and **saturates** above ~0.5,
   because wall grains roll instead of sliding (note 08; drift −0.02, −0.09, −0.26, −0.37, −0.46 at
@@ -112,6 +123,9 @@ It overshot at Γ ≥ 4 and invented a threshold Γ₀ = 1.31 that the stress do
 With soft contacts (stiffness ≲ 2×10⁵ mg/d, common in DEM for speed) the bed rings after each
 impact and fully fluidises. Rolls become 4–7× faster, frictionless walls convect, and the knock-out
 pattern changes. Results converge only for stiffness ≥ 5×10⁵ mg/d (glass beads ≈ 10⁶–10⁷).
+That holds for the bed of note 04 (H ≈ 30 d, ω = 2). Deeper or faster-shaken beds need more: the way the
+bed lands depends on H·ω/√kn (note 22). At ω = 2, 44–58 d beds land spread at kn = 5e5 but sharp at
+kn ≥ 1e6–2e6. A DEM with too-soft grains will put a deep bed in the wrong landing regime.
 The first half of this project (notes 02–03) was done in the soft regime; its conclusions are
 superseded where note 04 says so.
 
@@ -200,6 +214,15 @@ superseded where note 04 says so.
     (×1.8 and ×2.7, both at Γ = 2.2–2.4) come mostly from the flight lag: κ is 0.17–0.21 there
     instead of 0.25. The lag is also ×1.27 too small in a deep bed. The landing half now holds blind;
     the remaining error is κ's dependence on Γ and depth.
+  - **The sharp/spread crossover is set by a wave crossing time** (note 22). Predicted before 26 runs
+    (3D at ω = 2–6, 2D at ω = 3–6, 2D at kn = 2e5–5e6): X = H·ω/√kn > X* gives a spread landing, with
+    X* ≈ 0.12 (2D) and 0.10 (3D). It called 20 of 21 clear landings right; a fixed H* = 40 d called 14.
+    The deciding runs are stiff and deep: at ω = 2, 44–58 d beds that land spread at kn = 5e5 land
+    sharp at kn = 1e6–5e6. Their give-back matches note 20's cap G_max = k/H within ±0.05, at depths
+    outside its fit. Old and new runs, 2D and 3D, sort cleanly by X. Law v6 (law v5 with this H*) fixes
+    the 3D small-amplitude misses (×0.2–0.4 → ×0.95–1.3). Its remaining errors:
+    - spread landings at small amplitude give back more than ℓ = 10 d says (×1.5–2.6 too fast);
+    - stiff deep beds lag more than law v4 says (κ = 0.32–0.36, ×0.66–0.74).
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -260,5 +283,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [18](notes/18_flight_lag_law.md) (flight lag = friction share × kinematic gap; law v4; box width) →
 [19](notes/19_landing_regimes.md) (give-back against depth: sharp and spread landings, crossover at a depth H* ≈ 30–44 d at ω = 2 and 3) →
 [20](notes/20_giveback_cap.md) (a sharp landing gives back a capped amount ≈ k/H of wall material, not a share of the lag) →
-[21](notes/21_blind_test_v5.md) (law v5 blind: landing half holds; remaining error in κ at Γ < 3 and in deep beds).
+[21](notes/21_blind_test_v5.md) (law v5 blind: landing half holds; remaining error in κ at Γ < 3 and in deep beds) →
+[22](notes/22_landing_crossover_wave.md) (the landing spreads when a wave takes more than 1/50 of a cycle to cross the bed: H* = X*·√kn/ω; law v6).
 Code and reproduction: [README.md](README.md).

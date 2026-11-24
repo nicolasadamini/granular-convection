@@ -79,6 +79,14 @@ def law_v5(G, om, muw, H, g=None, Hstar=40.0):
     return -(L - gm * (1 - np.exp(-L / gm)))
 
 
+def law_v6(G, om, muw, H, kn=5e5, dim=2, g=None):
+    """Law v5 with the crossover depth of note 22: the landing spreads when an elastic wave needs more than
+    a fixed share of the cycle to cross the bed, X = H·ω/√kn > X*, with X* = 0.12 (2D) and 0.10 (3D).
+    So H* = X*·√kn/ω (40 d at kn = 5e5, ω = 2 in 2D)."""
+    Xs = 0.12 if dim == 2 else 0.10
+    return law_v5(G, om, muw, H, g=g, Hstar=Xs * np.sqrt(kn) / om)
+
+
 def law_v2_safe(r):
     """Law v2 for a run prefix (measured depth), for comparison."""
     return float(WL.law_v2(WL.measured_inputs(r)))
