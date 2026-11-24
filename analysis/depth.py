@@ -2,6 +2,7 @@
 """Landing give-back against depth, from long runs (note 19).
 
 runs/depth: 2D, W = 20, Γ = 3, ω = 2, μw = 0.5, 500 cycles, N = 200 … 1600 (H ≈ 10 … 78 d).
+runs/depth_w3: the same at ω = 3 (A = 0.33 d), N = 200 … 1200 (H ≈ 10 … 58 d).
 For each run: lag and give-back in eight height bands, whether E(z) collapses on z (a fixed
 length ℓ) or on z/H (a shape that scales with the depth), and how the bed meets the floor: grains left
 in the bottom 1 d in mid-flight, the phase from which the floor carries more than half the mean load,
@@ -19,6 +20,7 @@ from drift_budget import budget
 
 ROOT = WL.ROOT
 NB = 8
+SERIES = ["depth", "depth_w3"]          # ω = 2 (A = 0.75 d) and ω = 3 (A = 0.33 d)
 
 
 def bands(r):
@@ -58,14 +60,14 @@ def h_over_a(r):
 
 
 def main():
-    runs = sorted(glob.glob(os.path.join(ROOT, "runs/depth/*.phase")), key=lambda p: int(p.split("_N")[-1][:-6]))
+    runs = [p for d in SERIES for p in sorted(glob.glob(os.path.join(ROOT, "runs", d, "*.phase")), key=lambda p: int(p.split("_N")[-1][:-6]))]
     rows = []
-    print("run      H    | wall drift        lag    E mid  rest | E by height (8 bands, floor → top)")
+    print("run      ω  H    | wall drift        lag    E mid  rest | E by height (8 bands, floor → top)")
     for p in runs:
         r = p[:-6]; b = budget(r); u, du = wall_drift(r); bs = bands(r)
-        rows.append(dict(name=os.path.basename(r), H=b["H"], drift=u, err=du, lag=b["lag"], E=b["E"], rest=b["rest"], bands=bs,
+        rows.append(dict(name=os.path.basename(r), om=b["om"], H=b["H"], drift=u, err=du, lag=b["lag"], E=b["E"], rest=b["rest"], bands=bs,
                          **floor_contact(r)))
-        print("%-8s %4.0f | %+.3f ± %.3f  %+.3f  %.2f  %.2f | %s" % (os.path.basename(r), b["H"], u, du, b["lag"], b["E"], b["rest"],
+        print("%-8s %.0f %4.0f | %+.3f ± %.3f  %+.3f  %.2f  %.2f | %s" % (os.path.basename(r), b["om"], b["H"], u, du, b["lag"], b["E"], b["rest"],
               " ".join("%4.1f:%s" % (q["z"], "%.2f" % q["E"] if q["E"] is not None else " - ") for q in bs)))
     # collapse tests: interpolate every profile on a common grid of z and of z/H, compare the spread
     def spread(key):
@@ -82,10 +84,10 @@ def main():
         g, mu, sd = spread(key)
         print("collapse on %-3s: " % key + "  ".join("%.2f: %.2f±%.2f" % t for t in zip(g, mu, sd)), "| mean spread %.3f" % np.nanmean(sd))
     print("\nhow the bed meets the floor")
-    print("run      H    E    | grains in bottom 1 d, fewest | floor load > ½ mean from phase /48 | peak / mean")
+    print("run      ω  H    E    | grains in bottom 1 d, fewest | floor load > ½ mean from phase /48 | peak / mean")
     for q in rows:
-        print("%-8s %3.0f  %.2f | %.2f | %2d | %.1f" % (q["name"], q["H"], q["E"], q["floor_grains"], q["floor_on"], q["floor_peak"]))
-    ps = sorted(p[:-6] for d in ["sweep", "stress", "smallA", "width", "depth", "seeds", "blind"]
+        print("%-8s %.0f %3.0f  %.2f | %.2f | %2d | %.1f" % (q["name"], q["om"], q["H"], q["E"], q["floor_grains"], q["floor_on"], q["floor_peak"]))
+    ps = sorted(p[:-6] for d in ["sweep", "stress", "smallA", "width", "seeds", "blind"] + SERIES
                 for p in glob.glob(os.path.join(ROOT, "runs", d, "*.phase")) if "q_per" not in p)
     with Pool(6) as P:
         ha = [x for x in P.map(h_over_a, ps) if x]

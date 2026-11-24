@@ -7,7 +7,8 @@ spread if H > 45 d. Its blind test (note 18 §5) held for the lag but missed whe
 
 This note measures E against depth on its own. Series `runs/depth`: 2D, W = 20, Γ = 3, ω = 2 (A = 0.75 d),
 μw = 0.5, 500 cycles (long enough for E to be reproducible, note 18 §5), N = 200 … 1600 grains,
-H = 10 … 78 d. Analysis: `analysis/depth.py` → `results/depth.json`.
+H = 10 … 78 d. A second series at ω = 3 (`runs/depth_w3`, §4) checks the amplitude. Analysis:
+`analysis/depth.py` → `results/depth.json`.
 
 ## 1. The series
 
@@ -63,34 +64,60 @@ With the measured lag, the rule drift = L·(1 − ⟨exp(−z/ℓ)⟩ over 0.2H�
 
 ℓ = 23 d fits every bed that lifts off cleanly (H = 15–36, within 6%). ℓ = 10 d fits every bed whose
 bottom stays down (H ≥ 44, within 10%). H = 41 sits between the two. The two lengths are really two
-regimes, and the bottom's lift-off tells which one a run is in.
+regimes. The way the floor takes the load back tells which one a run is in (§4).
 
 **Law v4p on this series:** ×1.11, 1.06, 0.93, 0.89, 0.80, 0.77, 0.65, 0.64, 0.92 and 0.89 of the
 measured drift. Its worst misses, at H = 41 and 44, come from its switch at H > 45: the crossover is
 nearer 40. I keep law v4p as it was tested blind. A switch at H = 40 is the change to test blind next.
 
-## 4. What does not set the regime: H/A alone
-A landing that spreads over a time ∝ H/(Aω) would make H/A the control parameter. Across all 2D runs
-at μw = 0.5 (table printed by `depth.py`), H/A does set the bottom's lift-off at Γ = 3, ω = 2:
-- H/A ≤ 48: clean lift-off;
-- H/A ≥ 54: the bottom stays down.
+## 4. The same series at ω = 3: H* is a depth, not a ratio H/A
+Series `runs/depth_w3`: the same box at ω = 3, so A = 0.33 d, less than half of before. If the
+crossover were set by H/A (a landing that spreads over a time ∝ H/(Aω)), it would move down to
+H* ≈ 18 d.
 
-But E does not follow H/A:
-- **Small amplitude.** At ω = 3–6 the gap is below one grain (A = 0.08–0.33 d), so the bottom 1 d
-  never empties (3–12 grains stay). Yet E = 0.29–0.60 at H = 29, and 0.86 in the blind run b_p3
-  (Γ = 3.2, ω = 5, H = 19).
-- **Narrow deep box.** The W = 10 box at H = 58 keeps its bottom down too, yet it gives back
-  E = 0.43, against 0.00–0.14 at W = 14–30 (note 18 §4).
+| H [d] | wall drift | lag | E | floor load from phase | peak floor load |
+|---|---|---|---|---|---|
+| 10 | −0.028 | −0.084 | 0.88 | 39 | 7.8 |
+| 19 | −0.024 | −0.216 | 0.98 | 39 | 8.6 |
+| 29 | −0.066 | −0.221 | 0.70 | 38 | 6.6 |
+| 44 | −0.154 | −0.186 | 0.12 | 32 | 3.6 |
+| 58 | −0.179 | −0.222 | 0.12 | 33 | 3.0 |
 
-So a bottom that stays down goes with a small E only in a wide, deep bed at large amplitude. The
-lift-off tells the regime along the depth series, but it is not the cause of E on its own.
+- **The crossover stays between H = 29 and 44.** At H = 29 the floor still takes the load back at
+  once (peak 6.6 times its mean, E = 0.70). At H = 44 the landing is spread (from phase 32, peak 3.6,
+  E = 0.12), as at ω = 2. So H* is a depth in grains, ≈ 30–44 d at both frequencies. It is not a
+  ratio H/A.
+- **The lag is law v4's.** For H ≥ 19 it is −0.19 to −0.22, and law v4 gives −0.20.
+- **In the deep regime ℓ = 10 d holds at both frequencies.** With the measured lag the rule gives
+  ×1.03 and 1.13 of the drift at H = 44 and 58. Law v4p gives ×0.74 and 0.99.
+- **In the sharp regime, small amplitude gives back almost everything.** E = 0.88–0.98 at H ≤ 19,
+  and E(z) stays near 1 at every height. ℓ = 23 d then predicts too much drift: ×2.97 at H = 19 and
+  ×1.51 at H = 29. This is the same miss as the blind test, where the ω = 5 run gave back 86%.
+  At ω = 2 the sharp landing gave back 57–87%. Inside the sharp regime, something tied to the
+  amplitude sets how much is given back.
+
+**Correction to §2.** The number of grains left in the bottom 1 d is not a clean regime signal. At
+small amplitude the bed lifts only 0.8 d (g·A = 2.37 × 0.33), so the bottom never empties (5–6
+grains stay) even in a sharp landing. The signal that holds at both frequencies is the floor load:
+- **Sharp landing:** the floor takes the load back late, from phase 38–40, with a peak 6.6–10.6
+  times its mean.
+- **Spread landing:** the floor starts earlier, from phase 32–35, with a peak 3.0–4.8 times its
+  mean.
+
+The table at the end of `depth.py` also shows this: across all 2D runs, the bottom-grain count
+follows H/A, but E does not. The narrow deep box (W = 10, H = 58) is the other exception. Its bottom
+stays down, yet it gives back E = 0.43, against 0.00–0.14 at W = 14–30 (note 18 §4).
 
 ## 5. What this changes
-- The depth dependence of E is now measured, not guessed. It is a steady fall plus a crossover at
-  H* ≈ 40 d (Γ = 3, ω = 2, W = 20), where the bottom stops lifting off. Above it the drift levels off
-  at −0.43 to −0.47 d per cycle.
-- E(z) is anchored at the floor with a fixed length in each regime (23 d and 10 d). This confirms the
-  two-length rule along depth: within 10% on 8 of 10 runs once the right regime is picked. The two
-  misses are the shallowest bed (H = 10) and the crossover run (H = 41).
-- Still open: what sets H*, and why small amplitude and narrow boxes give back more even when the
-  bottom stays down. The next tests would be a depth series at another ω and at another width.
+- The depth dependence of E is now measured, not guessed. It is a steady fall plus a crossover to a
+  spread landing at H* ≈ 30–44 d. The crossover sits at the same depth at ω = 2 and ω = 3, so depth
+  in grains sets it, not H/A. At ω = 2 it is H* ≈ 40 d. Above it the drift levels off: −0.43 to
+  −0.47 d per cycle at ω = 2, and −0.15 to −0.18 at ω = 3.
+- Deep beds (spread landing) are predicted: law v4 lag with ℓ = 10 d, within 13% at both
+  frequencies. Law v4p's switch (H > 45) should move to H ≈ 40 at the next blind test.
+- E(z) is anchored at the floor with a fixed length in each regime. At ω = 2, ℓ = 23 d fits the
+  sharp landings within 6% (H = 15–36).
+- **Still open: the sharp regime at small amplitude.** There E rises to 0.9–1, so the drift is much
+  smaller than ℓ = 23 d predicts. This is now the main gap in predicting the speed from the control
+  parameters alone. Candidates are the ratio of the lag to the grain size (the lag is 0.2 d at ω = 3
+  and 0.5 d at ω = 2) and the elastic, recoverable part of the wall contacts' tangential slip.
