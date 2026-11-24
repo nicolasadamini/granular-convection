@@ -37,6 +37,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/depth.py` | depth series H = 10–78 d at ω = 2 and 3: give-back by height, z vs z/H collapse, how the bed meets the floor, H/A check (note 19) |
 | `analysis/cap.py` | give-back cap test (predictions in `results/cap_predictions.json`) and the capped give-back fit G_max = k/H (note 20) |
 | `analysis/landmap.py` | where the landing turns from sharp to spread: pre-registered ω and stiffness series (`results/landmap_predictions.json`), every Γ = 3 run sorted by X = H·ω/√kn, law v5 against law v6 (note 22) |
+| `analysis/blind3.py` | blind test of law v6 in 3D: predictions committed before the runs (`results/blind3_predictions.json`) against runs/blind3 (note 23) |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
