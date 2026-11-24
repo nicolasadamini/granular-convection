@@ -66,8 +66,9 @@ These checks use the data already shown, so none of them is blind. κ = lag / (g
   - Γ = 3, ω = 2: κ = 0.16 at H = 10, 0.16–0.22 at H = 15, 0.26 at H = 20, and 0.27–0.30 from
     H = 29 to 78.
   - ω = 3: κ = 0.11 at H = 10, then 0.27–0.28 from H = 19.
-  - In shallow beds the lag is lower at every height, not only near the top. The bed's own flight
-    gap is the same at every depth (`depth.py` series). So a shallow wall layer follows a smaller
+  - In shallow beds the lag is lower at every height, not only near the top. The bed's own excursion
+    relative to the box, integrated from the bed-centre velocity, is the same at every depth
+    (3.6–3.9 A from H = 10 to 78; a one-off check, not in a committed script). So a shallow wall layer follows a smaller
     share of the same slide.
 - **Large amplitude.** At H = 30, κ = 0.29 at A = 0.75 d, 0.25 at 1.5 d, 0.22 at 2.1 d and 0.20 at
   3.0 d. At gaps of several grains the wall layer follows a smaller share.
