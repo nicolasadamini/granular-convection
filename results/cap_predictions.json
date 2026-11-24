@@ -1,0 +1,13 @@
+{
+ "written": "2026-11-24, before the runs in runs/cap were started",
+ "hypothesis": "In a sharp landing the bed gives back at most about 0.3 d of the flight lag (0.20-0.35 d), whatever the lag. Seen in-sample: Gamma = 3, H = 15-30: given back 0.29-0.34 d at omega = 1.4 (lag 0.9) and 0.24-0.34 d at omega = 2 (lag 0.3-0.5); at omega = 3 (lag 0.22) nearly all of it. Alternative: the landing gives back a fixed share, E ~ 0.57 at H = 29 and ~0.84 at H = 15 (omega = 2 depth series).",
+ "test": "Gamma = 3, mu_w = 0.5, W = 20, 2D, 500 cycles, seed 3, at larger amplitude than any run so far.",
+ "runs": [
+  {"name": "k_w1.2_N600", "omega": 1.2, "N": 600, "H_est": 29, "lag_v4": -1.23,
+   "cap": "given back 0.20-0.35 d, so E = 0.20-0.35 / |lag| (about 0.15-0.30)", "share": "E ~ 0.57"},
+  {"name": "k_w1.2_N300", "omega": 1.2, "N": 300, "H_est": 15, "lag_v4": -1.23,
+   "cap": "given back 0.20-0.35 d, so E about 0.2-0.4", "share": "E ~ 0.84"},
+  {"name": "k_w1_N600", "omega": 1.0, "N": 600, "H_est": 29, "lag_v4": -1.78,
+   "cap": "given back 0.20-0.35 d, so E about 0.1-0.2", "share": "E ~ 0.57"}
+ ]
+}
