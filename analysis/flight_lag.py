@@ -9,6 +9,7 @@ gap, and wall friction drags the wall layer along by a share κ:
 
 Law v4 adds the landing give-back with the two-length rule of note 15:
     drift = lag · (1 − ⟨exp(−z/ℓ)⟩ over 0.2H–0.8H), ℓ = 23 d if `rest` < 0.36, else 10 d.
+Law v4p uses no measured input: ℓ = 10 d (spread landing) if H > 45 d or Γ ≥ 3.5, else 23 d.
 
 For every 2D, 3D slab and cylinder run: measured lag (drift_budget), κ = lag / gap_max, and law v4
 against the measured drift and against law v2.
@@ -53,6 +54,13 @@ def kappa(mw):
     return 0.4 * np.tanh(mw / 0.7) * min(1.0, (mw / 0.3) ** 0.5) if mw > 0 else 0.0
 
 
+def law_v4p(G, om, muw, H, g=None):
+    """Wall drift per cycle [d] from the control parameters only (Γ, ω in √(g/d), μw, depth H in d)."""
+    g = gap_ratio(G) if g is None else g
+    ell = 10.0 if (H > 45 or G >= 3.5) else 23.0
+    return -kappa(muw) * g * G / om ** 2 * (1 - e_mid(H, ell))
+
+
 def one(p):
     try:
         b = budget(p); m = load_meta(p); u, du = wall_drift(p); x = WL.measured_inputs(p)
@@ -80,6 +88,7 @@ def main():
         r["kappa"] = -r["lag"] / r["gap"]
         r["lag_v4"] = -kappa(r["muw"]) * r["gap"]
         r["law_v4"] = r["lag_v4"] * (1 - e_mid(r["H"], 23.0 if r["rest"] < 0.36 else 10.0))
+        r["law_v4p"] = law_v4p(r["G"], r["om"], r["muw"], r["H"], gr[r["G"]])
     print("\nκ = lag / gap_max (Γ ≤ 4):")
     for mw in sorted(set(r["muw"] for r in rows)):
         k = sorted(r["kappa"] for r in rows if r["muw"] == mw and r["G"] <= 4)
@@ -97,6 +106,7 @@ def main():
         print("  lag v4 / measured lag           ", score(rows, "lag_v4", "lag", sel))
         print("  law v4 / wall − centre drift    ", score(rows, "law_v4", "bdrift", sel))
         print("  law v4 / wall drift (tracked)   ", score(rows, "law_v4", "drift", sel))
+        print("  law v4p / wall drift (tracked)  ", score(rows, "law_v4p", "drift", sel))
         print("  law v2 / wall drift (tracked)   ", score(rows, "law_v2", "drift", sel))
     json.dump(dict(gap_ratio=gr, runs=rows), open(os.path.join(ROOT, "results/flight_lag.json"), "w"), indent=1, default=float)
 

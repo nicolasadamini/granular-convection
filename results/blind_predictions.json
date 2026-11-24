@@ -1,0 +1,71 @@
+{
+ "note": "Blind predictions of law v4p (analysis/flight_lag.py), written before the runs in runs/blind existed. 2D, W = 20, mu = 0.5, e = ew = 0.8, kn = 5e5.",
+ "runs": [
+  {
+   "name": "b_p1",
+   "Gamma": 2.5,
+   "omega": 3.0,
+   "muw": 0.75,
+   "N": 800,
+   "W": 20,
+   "H_est": 38.666666666666664,
+   "A": 0.2777777777777778,
+   "predicted_drift": -0.09063437231408555
+  },
+  {
+   "name": "b_p2",
+   "Gamma": 1.8,
+   "omega": 2.0,
+   "muw": 0.3,
+   "N": 600,
+   "W": 20,
+   "H_est": 29.0,
+   "A": 0.45,
+   "predicted_drift": -0.032576339240474095
+  },
+  {
+   "name": "b_p3",
+   "Gamma": 3.2,
+   "omega": 5.0,
+   "muw": 0.5,
+   "N": 400,
+   "W": 20,
+   "H_est": 19.333333333333332,
+   "A": 0.128,
+   "predicted_drift": -0.02678938242355971
+  },
+  {
+   "name": "b_p4",
+   "Gamma": 2.2,
+   "omega": 1.6,
+   "muw": 1.0,
+   "N": 500,
+   "W": 20,
+   "H_est": 24.166666666666668,
+   "A": 0.8593749999999999,
+   "predicted_drift": -0.18647865056039953
+  },
+  {
+   "name": "b_p5",
+   "Gamma": 3.0,
+   "omega": 2.5,
+   "muw": 0.4,
+   "N": 1000,
+   "W": 20,
+   "H_est": 48.333333333333336,
+   "A": 0.48,
+   "predicted_drift": -0.2057355576129058
+  },
+  {
+   "name": "b_p6",
+   "Gamma": 1.4,
+   "omega": 3.0,
+   "muw": 0.6,
+   "N": 600,
+   "W": 20,
+   "H_est": 29.0,
+   "A": 0.15555555555555556,
+   "predicted_drift": -0.00768520826027969
+  }
+ ]
+}
