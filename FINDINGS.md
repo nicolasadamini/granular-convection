@@ -163,6 +163,15 @@ superseded where note 04 says so.
     the box width (W = 6–40). In deep beds it falls with width: E = 0.43, 0.14, 0.05 and 0.00 at
     W = 10, 14, 20 and 30 for H = 58. So the speed stops depending on width only above W ≈ 16 at
     H = 30, and above W > 30 at H = 58.
+  - **Give-back against depth: two ways of landing** (note 19). In a long depth series (Γ = 3, ω = 2,
+    W = 20, H = 10–78 d) E falls steadily from 0.87 to 0.39 up to H = 36, then drops to 0.10 by H = 44
+    and stays below 0.1. The drift levels off at −0.43 to −0.47 d per cycle. At the crossover
+    (H* ≈ 40 d) the bottom of the bed stops lifting off: grains stay in the bottom 1 d through the
+    flight, and the floor takes the load gradually (peak 3–6 times its mean, against 8–11). E(z)
+    keeps a fixed length in each regime, so the two-length rule fits 8 of 10 depths within 10%
+    (ℓ = 23 d for clean lift-off, 10 d once the bottom stays down). Law v4p's switch (H > 45) is a
+    little too deep. H/A sets the lift-off but not E: small amplitudes and narrow deep boxes give
+    back a lot even when the bottom stays down. What sets H* is open.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -220,5 +229,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [15](notes/15_giveback_by_height.md) (the landing gives the lag back from the floor up, over a length ℓ) →
 [16](notes/16_3d_spheres.md) (3D spheres: same flight, less give-back, no friction onset) →
 [17](notes/17_cylinder.md) (cylinder: experimental speed with no tuning; Aω not Γ; ℓ grows in small containers) →
-[18](notes/18_flight_lag_law.md) (flight lag = friction share × kinematic gap; law v4; box width).
+[18](notes/18_flight_lag_law.md) (flight lag = friction share × kinematic gap; law v4; box width) →
+[19](notes/19_landing_regimes.md) (give-back against depth: the bottom stops lifting off at H* ≈ 40 d; two landing regimes).
 Code and reproduction: [README.md](README.md).
