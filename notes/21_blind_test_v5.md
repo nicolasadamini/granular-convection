@@ -57,3 +57,27 @@ The drift is lag minus give-back, so each part can be checked against the measur
   and on depth would be the next step.
 - Law v5 beats law v4p blind (rms ×1.62 against ×1.74, median ×1.10 against ×1.38). Its errors no
   longer grow with amplitude.
+
+## 4. After the test: where κ varies
+These checks use the data already shown, so none of them is blind. κ = lag / (g(Γ)·A) at μw = 0.5,
+2D, W ≥ 10:
+
+- **Depth.** κ rises with depth up to H ≈ 20 d and is flat above it.
+  - Γ = 3, ω = 2: κ = 0.16 at H = 10, 0.16–0.22 at H = 15, 0.26 at H = 20, and 0.27–0.30 from
+    H = 29 to 78.
+  - ω = 3: κ = 0.11 at H = 10, then 0.27–0.28 from H = 19.
+  - In shallow beds the lag is lower at every height, not only near the top. The bed's own flight
+    gap is the same at every depth (`depth.py` series). So a shallow wall layer follows a smaller
+    share of the same slide.
+- **Large amplitude.** At H = 30, κ = 0.29 at A = 0.75 d, 0.25 at 1.5 d, 0.22 at 2.1 d and 0.20 at
+  3.0 d. At gaps of several grains the wall layer follows a smaller share.
+- **Small amplitude.** κ = 0.17–0.23 at A ≤ 0.19 d (ω ≥ 4), as note 18 found.
+
+A depth factor alone, κ = 1.16·κ(μw)·min(1, H/20 d), brings the measured lags from rms ×1.24 to
+×1.16 (63 runs at A ≥ 0.3 d). On beds with H ≤ 20 it goes from ×1.38 to ×1.17. Adding 1/(1 + gap/16 d)
+for large amplitude gives ×1.13. On the two blind sets the lag barely changes: ×1.25 → ×1.21 and
+×1.31 → ×1.29. So the lag is already within ~×1.2–1.3, and these refinements are small.
+
+The drift errors left in law v5 come from beds where the landing gives back ~90% of the lag. There
+a 20% error in the lag becomes a factor of 2–3 in the drift. Getting those beds right needs the lag to
+better than ~10%, not a new mechanism.
