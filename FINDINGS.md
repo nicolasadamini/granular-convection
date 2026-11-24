@@ -48,7 +48,10 @@ Before the runs, this rule called 20 of 21 landings right, and a fixed depth cal
 seven new runs): the landing type is called right in six of seven, and the speed is ×0.67 (median) at the
 measured depths. Moving the 3D crossover to X* = 0.09 to match those runs (note 24) gives, with the 2D
 constants: median ×0.98, rms ×1.42 over all 40 3D runs, and ×1.01, rms ×1.21 on a 3D series of ten
-sharp landings.
+sharp landings. **A second blind test in 3D (note 25), with every constant fixed before the runs, passes:**
+seven new runs (slabs and cylinders, Γ = 2.4–3.4, ω = 1.4–3.5, μw = 0.45–0.7, H = 12–40 d) give median ×0.97,
+rms ×1.21 (criterion: median ×0.8–1.25, rms < ×1.5). Not yet blind-tested: the √kn factor in the speed,
+and law v6's speed in 2D.
 
 **Law v5 (notes 19–21), from Γ, ω, μw and H only (2D).** It takes law v4's
 flight lag below. The landing then gives some of it back, in one of two ways:
@@ -240,6 +243,12 @@ superseded where note 04 says so.
     Note 23's "half the 2D cap" is withdrawn. Errors left in 3D:
     - the give-back fades near the crossover (X = 0.065–0.085: ×0.6–0.7);
     - spread landings at small amplitude in cylinders (×1.3–2.6).
+  - **Law v6 passes a second blind test in 3D** (note 25). Seven new runs, predicted with every
+    constant fixed and with the depth per grain read from the right runs: median ×0.97, rms ×1.21, landing
+    type right in all six clear runs. The one miss (×0.66, a cylinder at X = 0.071) is in the band near
+    the crossover where note 24 said the give-back fades. The lag (×0.94) and the landing (×0.85 with the
+    measured lag) each carry a small error, and the two partly cancel. Both 3D blind tests together:
+    median ×0.93, rms ×1.30 (14 runs); runs within a few percent of X* = 0.09 can land either way.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -303,5 +312,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [21](notes/21_blind_test_v5.md) (law v5 blind: landing half holds; remaining error in κ at Γ < 3 and in deep beds) →
 [22](notes/22_landing_crossover_wave.md) (the landing spreads when a wave takes more than 1/50 of a cycle to cross the bed: H* = X*·√kn/ω; law v6) →
 [23](notes/23_blind_test_v6_3d.md) (law v6 blind in 3D: landing type right, speed ×0.67, 3D crossover at X* ≈ 0.09) →
-[24](notes/24_giveback_3d.md) (a sharp 3D landing gives back about the 2D cap; law v6 in 3D: median ×0.98, rms ×1.42).
+[24](notes/24_giveback_3d.md) (a sharp 3D landing gives back about the 2D cap; law v6 in 3D: median ×0.98, rms ×1.42) →
+[25](notes/25_blind_test_v6_3d_second.md) (second 3D blind test of law v6 passes: median ×0.97, rms ×1.21).
 Code and reproduction: [README.md](README.md).

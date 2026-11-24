@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Blind test of law v6 in 3D (note 23): compare results/blind3_predictions.json, committed before the runs,
-with the drift measured in runs/blind3. Also gives the landing type (depth.floor_contact), the law at the
+"""Blind tests of law v6 in 3D (notes 23 and 25): compare results/<set>_predictions.json, committed before the
+runs, with the drift measured in runs/<set> (set = blind3 or blind4). Also gives the landing type (depth.floor_contact), the law at the
 measured depth, and the split into lag and give-back.
-usage: blind3.py   (writes results/blind3_check.json)
+usage: blind3.py [blind3|blind4]   (writes results/<set>_check.json)
+The law at the measured depth uses law_v6 as it is now (3D X* = 0.09; note 23 was scored with 0.10).
 """
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,11 +24,12 @@ def gm(x):
 
 
 def main():
-    pred = json.load(open(os.path.join(ROOT, "results/blind3_predictions.json")))["runs"]
+    S = sys.argv[1] if len(sys.argv) > 1 else "blind3"
+    pred = json.load(open(os.path.join(ROOT, "results/%s_predictions.json" % S)))["runs"]
     out = []
     print("run   geom     Γ   ω    μw   H est/meas | landing pred / meas (from, peak) | v6 pred   measured            ratio | v6 at H  ratio | v5 ratio | lag meas / law  E    | v6 with measured lag")
     for p in pred:
-        r = os.path.join(ROOT, "runs/blind3", p["name"])
+        r = os.path.join(ROOT, "runs", S, p["name"])
         if not os.path.exists(r + ".phase"):
             print("%-5s not run yet" % p["name"]); continue
         u, du = wall_drift(r); b = budget(r); f = floor_contact(r); reg = regime(f)
@@ -35,23 +37,24 @@ def main():
         at_h = law_v6(G, om, mw, b["H"], 5e5, 3)
         L = kappa(mw) * gap_ratio(G) * G / om ** 2
         # the law's landing rule applied to the measured lag
-        ml = -b["lag"]; Hs = 0.10 * math.sqrt(5e5) / om
+        ml = -b["lag"]; Hs = 0.09 * math.sqrt(5e5) / om
         if b["H"] < Hs:
             g_ = k_cap(G) / b["H"]; with_lag = -(ml - g_ * (1 - math.exp(-ml / g_)))
         else:
             from giveback_height import e_mid
             with_lag = -ml * (1 - e_mid(b["H"], 10.0))
-        out.append(dict(p, H=b["H"], drift=u, err=du, ratio=p["law_v6"] / u, v6_at_H=at_h, v5_ratio=p["law_v5"] / u,
+        out.append(dict(p, H=b["H"], drift=u, err=du, ratio=p["law_v6"] / u, v6_at_H=at_h, v5_ratio=p.get("law_v5", float("nan")) / u,
                         lag=b["lag"], lag_law=-L, E=b["E"], regime=reg, **f, with_measured_lag=with_lag))
         print("%-5s %-8s %.1f %.1f %.2f  %3.0f / %3.0f   | %-6s / %-7s (%2d, %4.1f)    | %+.4f  %+.4f ± %.4f  ×%.2f | %+.4f ×%.2f | ×%.2f   | %+.3f / %+.3f  %.2f | ×%.2f" % (
             p["name"], p["geometry"], G, om, mw, p["H_est"], b["H"], p["landing"], reg, f["floor_on"], f["floor_peak"],
-            p["law_v6"], u, du, p["law_v6"] / u, at_h, at_h / u, p["law_v5"] / u, b["lag"], -L, b["E"], with_lag / u))
+            p["law_v6"], u, du, p["law_v6"] / u, at_h, at_h / u, p.get("law_v5", float("nan")) / u, b["lag"], -L, b["E"], with_lag / u))
     if out:
+        print("law v6 at measured H / measured: median ×%.2f, rms ×%.2f" % gm([q["v6_at_H"] / q["drift"] for q in out]))
         print("law v6 / measured: median ×%.2f, rms ×%.2f over %d runs" % (*gm([q["ratio"] for q in out]), len(out)))
-        print("law v5 / measured: median ×%.2f, rms ×%.2f" % gm([q["v5_ratio"] for q in out]))
+        if "law_v5" in pred[0]: print("law v5 / measured: median ×%.2f, rms ×%.2f" % gm([q["v5_ratio"] for q in out]))
         print("lag measured / law v4: median ×%.2f, rms ×%.2f" % gm([q["lag"] / q["lag_law"] for q in out]))
         print("landing rule with the measured lag: median ×%.2f, rms ×%.2f" % gm([q["with_measured_lag"] / q["drift"] for q in out]))
-    json.dump(out, open(os.path.join(ROOT, "results/blind3_check.json"), "w"), indent=1, default=float)
+    json.dump(out, open(os.path.join(ROOT, "results/%s_check.json" % S), "w"), indent=1, default=float)
 
 
 if __name__ == "__main__":
