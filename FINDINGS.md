@@ -175,6 +175,14 @@ superseded where note 04 says so.
     - **Still open:** in the sharp regime at small amplitude the landing gives back almost everything
       (E = 0.88–0.98 at ω = 3, H ≤ 19), so ℓ = 23 d over-predicts the drift ×1.5–3. This is the
       blind test's miss, and the main gap left.
+  - **A sharp landing gives back a capped amount, not a share** (note 20). Predicted before the runs:
+    at Γ = 3, H = 30, lags of 0.9, 1.1 and 1.4 d (ω = 1.4, 1.2, 1) all gave back 0.29–0.36 d. A fixed
+    share missed by ×2. A shallow bed gives back more (0.48 d at H = 15). One form fits the Γ = 3 2D
+    sharp landings: given back = G_max·(1 − exp(−|lag|/G_max)), with G_max = k/H and k ≈ 8.7 d²
+    (fitted after the test). It equals the ℓ = 23 d rule at ω = 2 (rms ×1.30). At large amplitude
+    only the cap holds (×1.01–1.08). At small amplitude it gives E near 1, as measured. k is smaller
+    at Γ = 2–2.5 (3–5 d²), in 3D and in narrow boxes. Law v5 (v4's lag, capped give-back below H*,
+    ℓ = 10 d above) is the next blind test.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -233,5 +241,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [16](notes/16_3d_spheres.md) (3D spheres: same flight, less give-back, no friction onset) →
 [17](notes/17_cylinder.md) (cylinder: experimental speed with no tuning; Aω not Γ; ℓ grows in small containers) →
 [18](notes/18_flight_lag_law.md) (flight lag = friction share × kinematic gap; law v4; box width) →
-[19](notes/19_landing_regimes.md) (give-back against depth: sharp and spread landings, crossover at a depth H* ≈ 30–44 d at ω = 2 and 3).
+[19](notes/19_landing_regimes.md) (give-back against depth: sharp and spread landings, crossover at a depth H* ≈ 30–44 d at ω = 2 and 3) →
+[20](notes/20_giveback_cap.md) (a sharp landing gives back a capped amount ≈ k/H of wall material, not a share of the lag).
 Code and reproduction: [README.md](README.md).
