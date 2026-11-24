@@ -42,12 +42,13 @@ Causal checks:
 **Law v6 (note 22), the current best, from Γ, ω, μw, H and the grain stiffness kn (2D and 3D).** It is
 law v5 below, with one change: the crossover from a sharp to a spread landing is not a fixed depth.
 The landing spreads when an elastic wave needs more than ~1/50 of a cycle to cross the bed:
-X = H·ω/√kn > X*, with X* ≈ 0.12 in 2D and 0.10 in 3D. So H* = X*·√kn/ω, which is 40 d at kn = 5e5, ω = 2.
+X = H·ω/√kn > X*, with X* ≈ 0.12 in 2D and 0.09 in 3D. So H* = X*·√kn/ω, which is 40 d at kn = 5e5, ω = 2.
 Before the runs, this rule called 20 of 21 landings right, and a fixed depth called 14. In-sample on the
 Γ = 3 runs it gives rms ×1.38 in 2D and ×1.44 in 3D (law v5: ×1.65 and ×2.53). Blind in 3D (note 23,
-seven new runs): the landing type is called right in six of seven, but the speed is ×0.67 (median) at the
-measured depths. 3D sharp landings at H ≳ 20 d give back about half the 2D cap, so in 3D law v6 is
-too slow.
+seven new runs): the landing type is called right in six of seven, and the speed is ×0.67 (median) at the
+measured depths. Moving the 3D crossover to X* = 0.09 to match those runs (note 24) gives, with the 2D
+constants: median ×0.98, rms ×1.42 over all 40 3D runs, and ×1.01, rms ×1.21 on a 3D series of ten
+sharp landings.
 
 **Law v5 (notes 19–21), from Γ, ω, μw and H only (2D).** It takes law v4's
 flight lag below. The landing then gives some of it back, in one of two ways:
@@ -231,10 +232,14 @@ superseded where note 04 says so.
     depth ×2 too large (my mistake when converting grain count to depth). At the measured depths the law
     gives median ×0.67 and rms ×1.55, all seven runs too slow. The lag holds (×0.92). The landing type
     is right in six of seven; the miss is at X = 0.094, so the 3D line is at X* ≈ 0.09. The error is
-    in the 3D give-back: from H ≈ 20 d, a sharp 3D landing gives back about half the 2D cap
-    (k ≈ 1.4–6 against 4–12 d²), while shallow beds (H ≤ 15) give back nearly everything, as in 2D.
-    One factor on k does not fix it. **How much a sharp 3D landing gives back is now the main
-    open piece for real (3D) beds.**
+    in the landing near the crossover, not in a general 3D shortfall (corrected by note 24).
+  - **A sharp 3D landing gives back about the 2D cap** (note 24). A series of ten sharp 3D landings
+    (Γ = 2.5–3, ω = 1.5–2, H = 10–30) gives k ≈ 8–10 d² at H ≤ 18, falling to 4–7 at H = 22–30
+    (2D: 8.9). Law v6 with the 2D constants gives median ×1.01, rms ×1.21 on it. Two cap forms were
+    written before the runs, but both were calibrated on one old run and both gave back too little.
+    Note 23's "half the 2D cap" is withdrawn. Errors left in 3D:
+    - the give-back fades near the crossover (X = 0.065–0.085: ×0.6–0.7);
+    - spread landings at small amplitude in cylinders (×1.3–2.6).
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -297,5 +302,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [20](notes/20_giveback_cap.md) (a sharp landing gives back a capped amount ≈ k/H of wall material, not a share of the lag) →
 [21](notes/21_blind_test_v5.md) (law v5 blind: landing half holds; remaining error in κ at Γ < 3 and in deep beds) →
 [22](notes/22_landing_crossover_wave.md) (the landing spreads when a wave takes more than 1/50 of a cycle to cross the bed: H* = X*·√kn/ω; law v6) →
-[23](notes/23_blind_test_v6_3d.md) (law v6 blind in 3D: landing type right, speed ×0.67; 3D sharp landings give back half the 2D cap).
+[23](notes/23_blind_test_v6_3d.md) (law v6 blind in 3D: landing type right, speed ×0.67, 3D crossover at X* ≈ 0.09) →
+[24](notes/24_giveback_3d.md) (a sharp 3D landing gives back about the 2D cap; law v6 in 3D: median ×0.98, rms ×1.42).
 Code and reproduction: [README.md](README.md).

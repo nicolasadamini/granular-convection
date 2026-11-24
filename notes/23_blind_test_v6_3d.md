@@ -1,5 +1,11 @@
 # 23 — Blind test of law v6 in 3D
 
+> **Correction (note 24).** §2's conclusion, "3D sharp landings give back about half the 2D cap", is
+> wrong. A direct series of ten sharp 3D landings gives back about what the 2D cap says. Law v6 with
+> the 2D constants and X* = 0.09 gives median ×1.01 on that series and ×0.98 over all 40 3D runs. The low
+> k values below come from d_ref (k = 4.3 at H = 28, typical only of beds that deep) and from runs near
+> the crossover, where the give-back fades.
+
 Law v6 (note 22) is law v5 with the crossover depth H* = X*·√kn/ω, with X* = 0.10 in 3D. Its
 predictions for seven new 3D runs are in `results/blind3_predictions.json`, committed (ee84910) before
 the runs. Five runs are slabs (W = 20, Ly = 5) and two are cylinders (R = 8 and 6). They cover
