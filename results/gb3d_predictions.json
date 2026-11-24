@@ -1,0 +1,182 @@
+{
+ "written": "2026-11-24, before the runs in runs/gb3d were started",
+ "question": "How much does a sharp 3D landing give back, against depth and lag? Note 23: from H ≈ 20 d, 3D gives back about half the 2D cap; shallow beds give back nearly all.",
+ "hypotheses": {
+  "cap_k_over_H": "G_max = k3/H with k3 = 4.3 d² (half the 2D value; fitted on d_ref, Γ = 3, ω = 2, H = 28)",
+  "cap_c_over_H2": "G_max = c/H² with c = 121 d³ (same calibration point): the give-back falls faster with depth in 3D"
+ },
+ "test": "compare the measured E (drift_budget) with each; the ω = 1.5 runs (lag ≈ 0.8 d) separate the two most at H = 12–18",
+ "common": "dem3d slab W = 20, Ly = 5, μw = 0.5, kn = 5e5, e = ew = 0.8, μ = 0.5, 300 cycles, avg_from = 60, seed = 17; H_est = 0.0088 N (from d_ref, N = 3200 → H = 28.2)",
+ "runs": [
+  {
+   "name": "g3_w1.5_H12",
+   "Gamma": 3,
+   "omega": 1.5,
+   "N": 1360,
+   "H_est": 12.0,
+   "lag_law_v4": -0.775,
+   "X": 0.025,
+   "cap_k_over_H": {
+    "E": 0.41,
+    "drift": -0.457
+   },
+   "cap_c_over_H2": {
+    "E": 0.65,
+    "drift": -0.268
+   }
+  },
+  {
+   "name": "g3_w1.5_H18",
+   "Gamma": 3,
+   "omega": 1.5,
+   "N": 2050,
+   "H_est": 18.0,
+   "lag_law_v4": -0.775,
+   "X": 0.038,
+   "cap_k_over_H": {
+    "E": 0.3,
+    "drift": -0.546
+   },
+   "cap_c_over_H2": {
+    "E": 0.42,
+    "drift": -0.45
+   }
+  },
+  {
+   "name": "g3_w1.5_H24",
+   "Gamma": 3,
+   "omega": 1.5,
+   "N": 2730,
+   "H_est": 24.0,
+   "lag_law_v4": -0.775,
+   "X": 0.051,
+   "cap_k_over_H": {
+    "E": 0.23,
+    "drift": -0.599
+   },
+   "cap_c_over_H2": {
+    "E": 0.26,
+    "drift": -0.571
+   }
+  },
+  {
+   "name": "g3_w1.5_H30",
+   "Gamma": 3,
+   "omega": 1.5,
+   "N": 3410,
+   "H_est": 30.0,
+   "lag_law_v4": -0.775,
+   "X": 0.064,
+   "cap_k_over_H": {
+    "E": 0.18,
+    "drift": -0.632
+   },
+   "cap_c_over_H2": {
+    "E": 0.17,
+    "drift": -0.641
+   }
+  },
+  {
+   "name": "g3_w2_H10",
+   "Gamma": 3,
+   "omega": 2,
+   "N": 1140,
+   "H_est": 10.0,
+   "lag_law_v4": -0.436,
+   "X": 0.028,
+   "cap_k_over_H": {
+    "E": 0.63,
+    "drift": -0.162
+   },
+   "cap_c_over_H2": {
+    "E": 0.84,
+    "drift": -0.07
+   }
+  },
+  {
+   "name": "g3_w2_H18",
+   "Gamma": 3,
+   "omega": 2,
+   "N": 2050,
+   "H_est": 18.0,
+   "lag_law_v4": -0.436,
+   "X": 0.051,
+   "cap_k_over_H": {
+    "E": 0.46,
+    "drift": -0.236
+   },
+   "cap_c_over_H2": {
+    "E": 0.59,
+    "drift": -0.179
+   }
+  },
+  {
+   "name": "g3_w2_H22",
+   "Gamma": 3,
+   "omega": 2,
+   "N": 2500,
+   "H_est": 22.0,
+   "lag_law_v4": -0.436,
+   "X": 0.062,
+   "cap_k_over_H": {
+    "E": 0.4,
+    "drift": -0.262
+   },
+   "cap_c_over_H2": {
+    "E": 0.47,
+    "drift": -0.23
+   }
+  },
+  {
+   "name": "g25_w2_H12",
+   "Gamma": 2.5,
+   "omega": 2,
+   "N": 1360,
+   "H_est": 12.0,
+   "lag_law_v4": -0.288,
+   "X": 0.034,
+   "cap_k_over_H": {
+    "E": 0.69,
+    "drift": -0.09
+   },
+   "cap_c_over_H2": {
+    "E": 0.85,
+    "drift": -0.044
+   }
+  },
+  {
+   "name": "g25_w2_H20",
+   "Gamma": 2.5,
+   "omega": 2,
+   "N": 2270,
+   "H_est": 20.0,
+   "lag_law_v4": -0.288,
+   "X": 0.057,
+   "cap_k_over_H": {
+    "E": 0.55,
+    "drift": -0.129
+   },
+   "cap_c_over_H2": {
+    "E": 0.65,
+    "drift": -0.102
+   }
+  },
+  {
+   "name": "g25_w2_H28",
+   "Gamma": 2.5,
+   "omega": 2,
+   "N": 3180,
+   "H_est": 28.0,
+   "lag_law_v4": -0.288,
+   "X": 0.079,
+   "cap_k_over_H": {
+    "E": 0.45,
+    "drift": -0.158
+   },
+   "cap_c_over_H2": {
+    "E": 0.45,
+    "drift": -0.157
+   }
+  }
+ ]
+}
