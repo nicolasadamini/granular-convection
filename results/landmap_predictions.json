@@ -1,0 +1,203 @@
+{
+ "written": "2026-11-24, before the runs in runs/landmap3d and runs/landmap2d were started",
+ "question": "Where does the landing switch from sharp to spread? Note 19 found H* ≈ 30–44 d at ω = 2 and 3 (2D). The existing 3D runs at ω = 4 are spread already at H = 26 (law v5 then misses ×0.2–0.35).",
+ "hypotheses": {
+  "fixed_depth": "H* ≈ 40 d at every ω (note 19)",
+  "inverse_omega": "H* ≈ 80/ω d (40 at ω = 2, 27 at ω = 3, 20 at ω = 4, 13 at ω = 6), the same in 2D and 3D"
+ },
+ "classification": "from depth.floor_contact: sharp if the floor takes over half its mean load from phase bin ≥ 38 of 48 and the peak is ≥ 6 times the mean; spread if from bin ≤ 35 and peak ≤ 5; otherwise in between",
+ "common_3d": "dem3d, slab W = 20, Ly = 5, Γ = 3, μw = 0.5, kn = 5e5, e = ew = 0.8, μ = 0.5, 300 cycles, avg_from = 60, seed = 11; H_est = 0.0088 N",
+ "common_2d": "dem, W = 20, Γ = 3, μw = 0.5, kn = 5e5, e = ew = 0.8, μ = 0.5, 500 cycles, avg_from = 60, seed = 11; H_est = 0.0485 N",
+ "runs": [
+  {
+   "name": "t_w2_H40",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 2,
+   "N": 4550,
+   "H_est": 40.0,
+   "fixed_depth": "spread",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "t_w3_H15",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 3,
+   "N": 1700,
+   "H_est": 15.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "t_w3_H20",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 3,
+   "N": 2270,
+   "H_est": 20.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "t_w3_H28",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 3,
+   "N": 3200,
+   "H_est": 28.2,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "t_w4_H10",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 4,
+   "N": 1140,
+   "H_est": 10.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "t_w4_H15",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 4,
+   "N": 1700,
+   "H_est": 15.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "t_w4_H20",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 4,
+   "N": 2270,
+   "H_est": 20.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "t_w6_H10",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 6,
+   "N": 1140,
+   "H_est": 10.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "t_w6_H15",
+   "set": "landmap3d",
+   "dim": 3,
+   "omega": 6,
+   "N": 1700,
+   "H_est": 15.0,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "m_w3_N750",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 3,
+   "N": 750,
+   "H_est": 36.4,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "m_w4_N200",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 4,
+   "N": 200,
+   "H_est": 9.7,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "m_w4_N300",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 4,
+   "N": 300,
+   "H_est": 14.6,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "m_w4_N400",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 4,
+   "N": 400,
+   "H_est": 19.4,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "m_w4_N600",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 4,
+   "N": 600,
+   "H_est": 29.1,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "m_w4_N900",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 4,
+   "N": 900,
+   "H_est": 43.6,
+   "fixed_depth": "spread",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "m_w6_N200",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 6,
+   "N": 200,
+   "H_est": 9.7,
+   "fixed_depth": "sharp",
+   "inverse_omega": "sharp"
+  },
+  {
+   "name": "m_w6_N300",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 6,
+   "N": 300,
+   "H_est": 14.6,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "m_w6_N400",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 6,
+   "N": 400,
+   "H_est": 19.4,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  },
+  {
+   "name": "m_w6_N600",
+   "set": "landmap2d",
+   "dim": 2,
+   "omega": 6,
+   "N": 600,
+   "H_est": 29.1,
+   "fixed_depth": "sharp",
+   "inverse_omega": "spread"
+  }
+ ]
+}
