@@ -1,0 +1,100 @@
+{
+ "written": "2026-11-24, before the runs in runs/blind4 were started",
+ "law": "law v6 (analysis/flight_lag.py: law_v6, dim = 3, kn = 5e5, commit 013a3fd): law v4 lag κ(μw)·g(Γ)·A; sharp landing if X = H·ω/√kn < 0.09: capped give-back G_max = k(Γ)/H, k = max(0.5, 5.9(Γ − 1.5)) d²; spread: ℓ = 10 d. Against the tracked wall drift (lib.wall_drift).",
+ "depth": "H_est per grain: slab 0.0088 (d_ref), cylinder R = 8: 26.2/5900 (c_ref), R = 6: 15.5/1900 (b3_6). The law will also be reported at the measured depth.",
+ "common": "dem3d, kn = 5e5, e = ew = 0.8, μ = 0.5, 300 cycles, avg_from = 60, seed = 19; slab W = 20, Ly = 5",
+ "success": "median within ×0.8–1.25 and rms below ×1.5 over the seven runs",
+ "runs": [
+  {
+   "name": "b4_1",
+   "geometry": "slab",
+   "Gamma": 2.7,
+   "omega": 2.2,
+   "A": 0.558,
+   "muw": 0.5,
+   "N": 2045,
+   "H_est": 18.0,
+   "X": 0.056,
+   "landing": "sharp",
+   "law_v6": -0.0826
+  },
+  {
+   "name": "b4_2",
+   "geometry": "slab",
+   "Gamma": 3.2,
+   "omega": 1.6,
+   "A": 1.25,
+   "muw": 0.7,
+   "N": 2955,
+   "H_est": 26.0,
+   "X": 0.059,
+   "landing": "sharp",
+   "law_v6": -0.6123
+  },
+  {
+   "name": "b4_3",
+   "geometry": "cyl R=8",
+   "Gamma": 3.0,
+   "omega": 2.5,
+   "A": 0.48,
+   "muw": 0.5,
+   "N": 4500,
+   "H_est": 20.0,
+   "X": 0.071,
+   "landing": "sharp",
+   "law_v6": -0.072
+  },
+  {
+   "name": "b4_4",
+   "geometry": "slab",
+   "Gamma": 2.4,
+   "omega": 3.5,
+   "A": 0.196,
+   "muw": 0.6,
+   "N": 1365,
+   "H_est": 12.0,
+   "X": 0.059,
+   "landing": "sharp",
+   "law_v6": -0.0097
+  },
+  {
+   "name": "b4_5",
+   "geometry": "slab",
+   "Gamma": 3.4,
+   "omega": 2.8,
+   "A": 0.434,
+   "muw": 0.5,
+   "N": 3865,
+   "H_est": 34.0,
+   "X": 0.135,
+   "landing": "spread",
+   "law_v6": -0.2232
+  },
+  {
+   "name": "b4_6",
+   "geometry": "cyl R=6",
+   "Gamma": 2.6,
+   "omega": 2.0,
+   "A": 0.65,
+   "muw": 0.6,
+   "N": 2700,
+   "H_est": 22.0,
+   "X": 0.062,
+   "landing": "sharp",
+   "law_v6": -0.1512
+  },
+  {
+   "name": "b4_7",
+   "geometry": "slab",
+   "Gamma": 2.9,
+   "omega": 1.4,
+   "A": 1.48,
+   "muw": 0.45,
+   "N": 4545,
+   "H_est": 40.0,
+   "X": 0.079,
+   "landing": "sharp",
+   "law_v6": -0.5634
+  }
+ ]
+}
