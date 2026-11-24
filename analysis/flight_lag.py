@@ -61,6 +61,24 @@ def law_v4p(G, om, muw, H, g=None):
     return -kappa(muw) * g * G / om ** 2 * (1 - e_mid(H, ell))
 
 
+def k_cap(G):
+    """Wall material a sharp landing pushes back up, per wall, in d² (2D, note 20): 3.0, 5.2, 8.9 d² measured
+    at Γ = 2, 2.5, 3; a line through them, at least 0.5 d²."""
+    return max(0.5, 5.9 * (G - 1.5))
+
+
+def law_v5(G, om, muw, H, g=None, Hstar=40.0):
+    """Wall drift per cycle [d] from Γ, ω, μw, H (2D): law v4's lag, then the capped give-back
+    G_max·(1 − exp(−|lag|/G_max)), G_max = k(Γ)/H, for a sharp landing (H < H*, note 20), or the
+    ℓ = 10 d rule for a spread landing (H ≥ H*, note 19)."""
+    g = gap_ratio(G) if g is None else g
+    L = kappa(muw) * g * G / om ** 2
+    if H >= Hstar:
+        return -L * (1 - e_mid(H, 10.0))
+    gm = k_cap(G) / H
+    return -(L - gm * (1 - np.exp(-L / gm)))
+
+
 def law_v2_safe(r):
     """Law v2 for a run prefix (measured depth), for comparison."""
     return float(WL.law_v2(WL.measured_inputs(r)))
