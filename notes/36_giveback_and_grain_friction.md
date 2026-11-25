@@ -105,5 +105,5 @@ The μ result was the only large effect, so it was checked twice (`runs/v36`, `r
 - **The landing rule of law v8 is incomplete.** It decides sharp or spread from X = Hω/√kn alone. Two
   cases now skip flights with X below the threshold: low wall friction in a
   deep bed (note 35) and low grain friction in 3D. A rule for when this happens is needed (note 37).
-- **Still open:** why grains are left behind; why μ ≈ 0.3 is the threshold in 2D (the jamming hypothesis);
+- **Still open:** why these beds skip flights; why μ ≈ 0.3 is the threshold in 2D (the jamming hypothesis);
   why the decay goes as z·Aω.
