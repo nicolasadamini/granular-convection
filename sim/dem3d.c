@@ -17,6 +17,8 @@
  *                              Hbin tcdiv muf ef out)
  * Outputs (prefix), in the same formats as dem.c so the analysis scripts read them unchanged:
  *   .strobe  float32 frames at phase 0: [cycle, x0,z0, x1,z1, ...] (box frame; depth y dropped)
+ *   .pstrobe (only with pstrobe_every=K > 0) the same frames at the 48 phase bins of every K-th cycle from
+ *            avg_from, plus the end of that cycle: [cycle + p/48, ...] (note 27)
  *   .meta    parameters (with dim 3 and Ly), radii
  *   .phase   phase x height: wall vertical force (FtL, FtR), wall normal force FnW, wall-layer (< 1 d
  *            from a wall) and next-layer (1-2 d) and centre-half vertical velocities, slip, floor force
@@ -265,8 +267,17 @@ static void set_param(const char *kv) {
 #undef P
 }
 
+static void pframe(FILE *f, float *buf, float t) {      /* one .pstrobe frame, coordinates as in .strobe */
+    buf[0] = t;
+    for (int i = 0; i < N; i++) {
+        buf[1 + 2 * i] = (float)(Rc > 0 ? Rc - sqrt((x[i] - Rc) * (x[i] - Rc) + (y[i] - Rc) * (y[i] - Rc)) : x[i]);
+        buf[2 + 2 * i] = (float)(z[i] - zbox);
+    }
+    fwrite(buf, sizeof(float), 2 * N + 1, f);
+}
+
 int main(int argc, char **argv) {
-    int Nn = 3300, ncyc = 200, avg_from = 50, seed = 1;
+    int Nn = 3300, ncyc = 200, avg_from = 50, seed = 1, pstrobe_every = 0;
     double settle = 60.0;
     const char *prefix = "run3d";
     for (int a = 1; a < argc; a++) {
@@ -276,6 +287,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(k, "cycles")) ncyc = atoi(sv);
         else if (!strcmp(k, "avg_from")) avg_from = atoi(sv);
         else if (!strcmp(k, "seed")) seed = atoi(sv);
+        else if (!strcmp(k, "pstrobe_every")) pstrobe_every = atoi(sv);
         else if (!strcmp(k, "settle")) settle = atof(sv);
         else if (!strcmp(k, "out")) prefix = strdup(sv);
         else set_param(argv[a]);
@@ -345,6 +357,8 @@ int main(int argc, char **argv) {
     }
     snprintf(fn, sizeof fn, "%s.strobe", prefix); FILE *fs = fopen(fn, "wb");
     snprintf(fn, sizeof fn, "%s.log", prefix); FILE *fl = fopen(fn, "w");
+    FILE *fps = NULL;
+    if (pstrobe_every > 0) { snprintf(fn, sizeof fn, "%s.pstrobe", prefix); fps = fopen(fn, "wb"); }
     fprintf(fl, "# cycle  bed_com  0  0  0  KE  wallclock\n");
     clock_t c0 = clock();
     float *buf = malloc(sizeof(float) * (2 * N + 1));
@@ -360,10 +374,12 @@ int main(int argc, char **argv) {
         fflush(fl);
         if (cyc == ncyc) break;
         int acc_on = cyc >= avg_from;
+        int pstr = fps && acc_on && cyc % pstrobe_every == 0;
         for (int s = 0; s < spc; s++) {
             double tt = ((double)cyc * spc + s) * dt;
             zbox = A * sin(om * tt); vbox = A * om * cos(om * tt);
             cur_ph = (s * NPH) / spc;
+            if (pstr && (s == 0 || (s * NPH) / spc != ((s - 1) * NPH) / spc)) pframe(fps, buf, (float)(cyc + (double)s / spc));
             do_acc = acc_on && (s % 5 == 0);
             compute_forces();
             if (do_acc) accumulate();
@@ -371,8 +387,10 @@ int main(int argc, char **argv) {
         }
         double tt = (double)(cyc + 1) * spc * dt;
         zbox = A * sin(om * tt); vbox = A * om * cos(om * tt);
+        if (pstr) pframe(fps, buf, (float)(cyc + 1));
     }
     fclose(fs); fclose(fl);
+    if (fps) fclose(fps);
     snprintf(fn, sizeof fn, "%s.phase", prefix);
     FILE *fp = fopen(fn, "w");
     fprintf(fp, "# ph hb cnt FtL FtR FnW VW NW VW1 NW1 VC NC slip slipcnt floor com KE\n");

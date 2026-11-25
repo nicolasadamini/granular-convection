@@ -12,6 +12,8 @@
  * Usage: dem key=value ...   (see defaults in main)
  * Outputs (prefix):
  *   .strobe  float32 frames at phase 0 of every cycle: [cycle, x0,y0,x1,y1,...] (box frame)
+ *   .pstrobe (only with pstrobe_every=K > 0) float32 frames at the 48 phase bins of every K-th cycle from
+ *            avg_from, plus the end of that cycle: [cycle + p/48, x0,y0,...] (box frame; note 27)
  *   .meta    text: parameters, radii, masses
  *   .phase   text: phase x height resolved wall tractions and slip velocities
  *   .log     text: one line per cycle (bed height, intruder position, kinetic energy)
@@ -356,7 +358,7 @@ static void usage_set(const char *kv) {
 }
 
 int main(int argc, char **argv) {
-    int Nsmall = 1200, ncyc = 200, avg_from = 50, seed = 1, strobe_every = 1;
+    int Nsmall = 1200, ncyc = 200, avg_from = 50, seed = 1, strobe_every = 1, pstrobe_every = 0;
     double settle = 60.0;
     const char *prefix = "run";
     for (int a = 1; a < argc; a++) {
@@ -368,6 +370,7 @@ int main(int argc, char **argv) {
             else if (!strcmp(k, "seed")) seed = atoi(sv);
             else if (!strcmp(k, "settle")) settle = atof(sv);
             else if (!strcmp(k, "strobe_every")) strobe_every = atoi(sv);
+            else if (!strcmp(k, "pstrobe_every")) pstrobe_every = atoi(sv);
             else if (!strcmp(k, "out")) prefix = strdup(sv);
             else usage_set(argv[a]);
         }
@@ -473,6 +476,8 @@ int main(int argc, char **argv) {
 
     snprintf(fn, sizeof fn, "%s.strobe", prefix);
     FILE *fs = fopen(fn, "wb");
+    FILE *fps = NULL;
+    if (pstrobe_every > 0) { snprintf(fn, sizeof fn, "%s.pstrobe", prefix); fps = fopen(fn, "wb"); }
     snprintf(fn, sizeof fn, "%s.log", prefix);
     FILE *fl = fopen(fn, "w");
     fprintf(fl, "# cycle  bed_com  ytop95  xI  yI  KE  wallclock\n");
@@ -495,11 +500,17 @@ int main(int argc, char **argv) {
         }
         if (cyc == ncyc) break;
         do_acc = (cyc >= avg_from);
+        int pstr = fps && cyc >= avg_from && cyc % pstrobe_every == 0;
         for (int s = 0; s < spc; s++) {
             double tt = (cyc * spc + s) * dt;
             tnow = tt;
             ybox = A * sin(om * tt);
             vbox = A * om * cos(om * tt);
+            if (pstr && (s == 0 || (s * NPH) / spc != ((s - 1) * NPH) / spc)) {     /* first step of each phase bin */
+                buf[0] = (float)(cyc + (double)s / spc);
+                for (int i = 0; i < N; i++) { buf[1 + 2 * i] = (float)x[i]; buf[2 + 2 * i] = (float)(y[i] - ybox); }
+                fwrite(buf, sizeof(float), 2 * N + 1, fps);
+            }
             cur_ph = (s * NPH) / spc;
             if (wph1 >= 0) {
                 double phs = 2 * M_PI * (double)s / spc;
@@ -524,8 +535,14 @@ int main(int argc, char **argv) {
         tnow = (cyc + 1) * spc * dt;
         ybox = A * sin(om * tnow);
         vbox = A * om * cos(om * tnow);
+        if (pstr) {
+            buf[0] = (float)(cyc + 1);
+            for (int i = 0; i < N; i++) { buf[1 + 2 * i] = (float)x[i]; buf[2 + 2 * i] = (float)(y[i] - ybox); }
+            fwrite(buf, sizeof(float), 2 * N + 1, fps);
+        }
     }
     fclose(fs); fclose(fl);
+    if (fps) fclose(fps);
 
     snprintf(fn, sizeof fn, "%s.phase", prefix);
     FILE *fp = fopen(fn, "w");
