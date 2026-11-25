@@ -45,9 +45,10 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
 - **Landing type (note 37):** the beds that give nothing back, other than spread landings, are beds that
   skip flights. In whole cycles the bed stays on the floor while its stretched top packs down. Often this
   is an exact 3-cycle pattern, already at Γ = 3, when wall or grain friction is low or the bed is deep or
-  soft. Law v8's X rule misses the low-friction cases, and a fitted replacement failed its blind test. One
-  setting ran once every cycle and once in the 3-cycle pattern (two seeds, drifts ×2.8 apart). So near the
-  edge the motion's period, not the settings alone, sets the speed.
+  soft. Law v8's X rule misses the low-friction cases, and a fitted replacement failed its blind test. Near
+  the edge the bed switches in bursts between the 1-cycle and 3-cycle motion. Over 280 cycles the averages
+  are still set by the settings (seed spread ×1.09), but a 40-cycle quick run can catch a burst (drift
+  ×1.8 off).
 
 ![summary](results/summary_figure.png)
 
