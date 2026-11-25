@@ -39,8 +39,9 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/landmap.py` | where the landing turns from sharp to spread: pre-registered ω and stiffness series (`results/landmap_predictions.json`), every Γ = 3 run sorted by X = H·ω/√kn, law v5 against law v6 (note 22) |
 | `analysis/gb3d.py` | give-back of sharp 3D landings against depth (predictions in `results/gb3d_predictions.json`); law v6 and two cap forms on every 3D run (note 24) |
 | `analysis/blind3.py` | blind tests of law v6: `blind3.py blind3`, `blind4` (3D) or `blind5` (2D, kn per run) compares `results/<set>_predictions.json`, committed before the runs, with runs/<set> (notes 23, 25, 26) |
-| `analysis/lagrangian.py` | lag and give-back measured on the grains from `.pstrobe` frames (`sim/dem` or `dem3d` with `pstrobe_every=K`, K odd), against the Eulerian split (note 27) |
+| `analysis/lagrangian.py` | lag and give-back measured on the grains from `.pstrobe` frames (`sim/dem` or `dem3d` with `pstrobe_every=K`, K = 5 or 7: no common factor with a bed period of 2 or 3), against the Eulerian split (note 27) |
 | `analysis/law_v7_check.py` | law v6, v7 (note 26) and v8 (note 27) on every run with a tracked drift |
+| `analysis/blind6.py` | blind test of law v8 (note 28): `results/blind6_predictions.json` against `runs/blind6`, with the lag and give-back measured on the grains |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
