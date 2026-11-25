@@ -1,0 +1,28 @@
+{
+ "setup": "2D W=20, \u0393=3, \u03c9=2, kn=2e6 (all sharp: X = H\u03c9/\u221akn \u2264 0.083), \u03bcw\u00b7H \u2248 15 in all three, 2 seeds each, pstrobe_every=5",
+ "question": "does the flight lag depend on \u03bcw and H only through \u03bcw\u00b7H (Coulomb-block model, note 34 \u00a75) or as law v8's \u03ba(\u03bcw)\u00b7(H/30)^0.25?",
+ "runs": {
+  "mwH_m1_N300": {
+   "muw": 1.0,
+   "N": 300,
+   "H_est": 14.8,
+   "lag_v8": 0.473,
+   "drift_v8": -0.197
+  },
+  "mwH_m05_N600": {
+   "muw": 0.5,
+   "N": 600,
+   "H_est": 29.4,
+   "lag_v8": 0.386,
+   "drift_v8": -0.243
+  },
+  "mwH_m025_N1200": {
+   "muw": 0.25,
+   "N": 1200,
+   "H_est": 58.6,
+   "lag_v8": 0.234,
+   "drift_v8": -0.187
+  }
+ },
+ "rule": "block model: the three lags equal within the 2D seed scatter (lag ratio largest/smallest < 1.3). law v8: lags 0.473 / 0.386 / 0.234 (ratio 2.02)."
+}
