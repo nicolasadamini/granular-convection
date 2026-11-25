@@ -4,6 +4,23 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
+**Where it stands (notes 27–31).** The wall drift (the speed of the convection rolls) is predicted from
+the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
+- **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
+- **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
+  (H·ω/√kn above 0.12 in 2D, 0.09 in 3D);
+- **the drift:** −lag × (1 − share).
+
+Law v8 is built from the two halves of the drift, each measured on the grains themselves.
+- **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
+  That is rms ×1.10 in 3D and ×1.33 in 2D.
+- **Both halves also hold blind on the grains.**
+- **About ×1.16 of the 2D error is chance between runs** (note 30): the same settings with another seed
+  drift that much differently.
+- **What is left:** a few 2D settings give back 0.1–0.25 more than the law for a reason not found (note 31).
+  The law is also weak on small-amplitude spread landings, on drifts below 0.05 d per cycle, and on beds that
+  repeat every 2 or 3 cycles (Γ ≥ 3.6).
+
 ![summary](results/summary_figure.png)
 
 ## 1. The mechanism (realistic stiff grains): a friction ratchet that runs in free flight
