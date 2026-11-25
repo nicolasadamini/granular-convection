@@ -1,0 +1,14 @@
+blind5_b5_3_s101: rc=0 671s
+blind5_b5_3_s102: rc=0 678s
+b6_1_s101: rc=0 466s
+b6_1_s102: rc=0 464s
+stiff_k_3e6_s101: rc=0 1355s
+stiff_k_3e6_s102: rc=0 1331s
+depth_w3_g_N400_s101: rc=0 203s
+depth_w3_g_N400_s102: rc=0 226s
+sweep_s_ref_s101: rc=0 219s
+sweep_s_ref_s102: rc=0 224s
+depth_h_N750_s101: rc=0 742s
+depth_h_N750_s102: rc=0 723s
+sweep_s_G2.5_s101: rc=0 210s
+sweep_s_G2.5_s102: rc=0 211s

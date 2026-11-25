@@ -48,7 +48,9 @@ layer recovers. A spread landing (X > X*) gives back 0.75 of that. drift = −la
 kn = 5e5–3e6, predicted before the runs, give median ×0.93 and rms ×1.25 (criterion: median ×0.8–1.25, rms
 < ×1.3). Its lag and give-back share also hold blind on the grains, so the score is not two errors cancelling. On all
 46 valid grain budgets (note 29) its constants do not move; the give-back share is within 0.06 in 3D and 0.11 in
-2D, where four runs give back 0.2–0.3 more than the law for reasons not yet found.
+2D, where four runs give back 0.2–0.3 more than the law for reasons not yet found. Part of that is chance: the same
+2D settings with another seed change the drift by rms ×1.16 (note 30), so no law can match single 2D runs better
+than that.
 
 **Law v6 (note 22), from Γ, ω, μw, H and the grain stiffness kn (2D and 3D).** It is
 law v5 below, with one change: the crossover from a sharp to a spread landing is not a fixed depth.
@@ -289,6 +291,10 @@ superseded where note 04 says so.
     ×1.14 rms, constants unchanged on refit. The give-back share is within 0.06 in 3D but 0.11 in 2D, with four
     2D runs giving back 0.2–0.3 more than the law. No single setting explains them; the bed's
     cycle-to-cycle alternation is the only weak lead. This 2D scatter is what limits the blind 2D score.
+  - **Chance between runs** (note 30): seven 2D settings, each with three seeds. The drift moves by rms ×1.16
+    and the give-back share by 0.07 from seed to seed. That is about twice the error bars quoted from one run.
+    Two of the four outliers were unlucky seeds. Two (b6_1, depth_w3_g_N400, both with H ≈ W) give back about
+    0.2 more with every seed, and lag about 20% more. Of law v8's blind 2D ×1.33, about ×1.16 is chance.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -357,5 +363,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [26](notes/26_blind_test_v6_2d.md) (law v6 blind in 2D fails narrowly, rms ×1.52; lag ∝ (H/30)^0.4; cap peaks at Γ = 3; law v7) →
 [27](notes/27_lagrangian_budget_law_v8.md) (the drift split measured on the grains: give-back share = 1/(1 + (H·Aω/29)^1.25) in 2D and 3D; law v8) →
 [28](notes/28_blind_test_v8.md) (law v8 blind in 2D and 3D passes: median ×0.93, rms ×1.25; a bed with period 3) →
-[29](notes/29_grain_budgets_k5.md) (left-out grain budgets redone with K = 5: law v8's constants hold; the give-back share scatters 0.11 in 2D, 0.06 in 3D).
+[29](notes/29_grain_budgets_k5.md) (left-out grain budgets redone with K = 5: law v8's constants hold; the give-back share scatters 0.11 in 2D, 0.06 in 3D) →
+[30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real).
 Code and reproduction: [README.md](README.md).
