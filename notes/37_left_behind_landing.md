@@ -116,6 +116,22 @@ Results (`runs/lt37`, two seeds each; E is the give-back, E_loc the local law's 
   meant to catch). After the fact, "lost if X > X* or Y > 1.9" fits all four settings (counting the split
   one as either), but that is fitted on what it is meant to predict, so it is a hypothesis, not a result.
 
+## 4b. The two "states" are bursts (6 seeds × 300 cycles, `runs/bi37`)
+The split setting (2D μw = 0.3, H = 45, kn = 2e6) was run with six more seeds for 300 cycles, every
+cycle recorded. Each cycle is classed as flown, or skipped if the bed's bottom layer is still on the floor
+at bin 28:
+- **No seed stays in one state.** All six fly every cycle most of the time. They fall into bursts of the
+  3-cycle pattern (skip, fly, fly), which last 2 to 15 repeats and then stop by themselves. Overall 3–8%
+  of cycles are skipped, and up to 35% in a 40-cycle window.
+- **Over 280 cycles the settings fix the averages:** lag 0.205–0.229, E 0.28–0.47 (E_loc 0.30), drift
+  −0.117 to −0.148 (rms spread ×1.09 between seeds). The 100-cycle seed 1 (drift −0.238) had landed in a
+  long burst.
+- So this is intermittency near the edge of the 3-cycle regime, as in a bouncing ball just before a
+  bifurcation. It is not two coexisting states. Skipped cycles lower the mean give-back in proportion to
+  their share.
+- **Consequence for the quick mode (note 35):** near this edge a 40-cycle window can catch a burst. There,
+  quick runs need more seeds or longer windows. Checking the per-cycle skip pattern tells when.
+
 ## 5. What this changes
 - **A left-behind bottom layer is the cleanest sign of a landing that gives nothing back.** Every run
   that leaves 17% or more of its bottom layer on the floor gives back almost nothing (E/E_loc ≤ 0.11).
@@ -123,8 +139,9 @@ Results (`runs/lt37`, two seeds each; E is the give-back, E_loc the local law's 
 - **Law v8's landing rule misses one of the two causes.** X catches depth and softness; it misses low
   wall friction (2D μw = 0.25, H = 59; 3D μw = 0.25, H = 26) and low grain friction in 3D (μ = 0.2).
   The fitted replacement Y failed its blind test. No rule is established.
-- **Near the edge the landing type is not set by the settings alone.** One setting gave both types in
-  two seeds, with drifts ×2.8 apart. This caps how well any law of the settings can do there, and the
-  speed law should carry that spread as an uncertainty, not as error.
-- **Next:** test whether the two states persist (start one setting from a bed that leaves grains behind
-  and from one that does not, and run longer); then a combined rule, tested blind.
+- **Near the edge the bed switches in bursts** between the 1-cycle and the 3-cycle motion (§4b). Long
+  averages are still set by the settings (seed spread ×1.09 over 280 cycles), but 40-cycle windows are
+  not.
+- **Next:** measure the skipped share per cycle over the run pool. Find what sets it, as a bouncing-ball
+  bifurcation of the bed with an effective Γ (wall drag) and an effective restitution (stiffness, depth).
+  Then predict it blind.
