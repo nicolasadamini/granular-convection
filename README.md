@@ -49,6 +49,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/theory_giveback.py` | note 34: local give-back law E(z) = 1/(1 + z·Aω/ℓ0), its band mean vs law v8, drift scores, lag by height, Coulomb-block lag model, height profile of the wall speed, Yamada peak correction |
 | `analysis/stop_front.py` | runs with `pnph=480`: when each height stops at landing and when its give-back starts → `results/stop_front.json`, note 35 |
 | `analysis/muwH_test.py` | the μw·H lag test (predictions in `results/muwH_predictions.json`) → `results/muwH_test.json`, note 35 |
+| `analysis/friction_windows.py` | quick runs grouped by setting (wall-friction windows, μ, floor, e): lag, give-back, drift, give-back by height → `results/friction_windows*.json`, note 36 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
