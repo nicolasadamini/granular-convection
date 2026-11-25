@@ -40,8 +40,8 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
 - **Grain friction (note 36):** the give-back does not come from the walls (switching wall friction off over
   the late fall and the stop does not lower it; wall friction at the stop even holds it back). Law v8 holds
   for grain friction μ ≥ 0.3. Slippery grains break it differently by dimension: in 2D the bed gives back
-  more and the rolls slow (μ = 0.1 stops them); in 3D the bottom stays on the floor, nothing is given back
-  and the rolls get faster. Law v8's sharp/spread rule misses these "bottom stays down" landings.
+  more and the rolls slow (μ = 0.1 stops them); in 3D part of the bottom layer stays on the floor, the bed lands slowly onto it, nothing is given back
+  and the rolls get faster. Law v8's sharp/spread rule misses these landings.
 
 ![summary](results/summary_figure.png)
 
@@ -412,5 +412,5 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis not read) →
 [34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted) →
 [35](notes/35_stop_timing_and_muwH.md) (the stop does not travel at a fixed speed and the give-back starts before it: ℓ0 not from the stop; the lag is not a function of μw·H, so not friction-limited; a deep low-friction bed keeps its bottom on the floor and gives back nothing; short 100-cycle runs that record every cycle measure as well as long ones).
-[36](notes/36_giveback_and_grain_friction.md) (wall friction switched off by phase window: the give-back does not need it, and wall friction at the stop opposes it; floor friction and restitution do not matter; grain friction μ < 0.3 raises the give-back in 2D but keeps the bottom on the floor and kills it in 3D).
+[36](notes/36_giveback_and_grain_friction.md) (wall friction switched off by phase window: the give-back does not need it, and wall friction at the stop opposes it; floor friction and restitution do not matter; grain friction μ < 0.3 raises the give-back in 2D but leaves part of the bottom layer on the floor and kills it in 3D).
 Code and reproduction: [README.md](README.md).

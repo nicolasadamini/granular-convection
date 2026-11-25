@@ -3,7 +3,7 @@
 every cycle recorded, three seeds) with the wall friction switched off in one phase window (wph1/wph2 of sim/dem;
 phases in degrees of the plate's sin). Reference: runs/quick/q_ref_*. Per window: lag, give-back E (mid band),
 tracked drift, and E in sixths of the bed height.
-usage: friction_windows.py SET [SET ...]   (runs/<SET>/*.pstrobe grouped by name before _s<seed>; writes results/friction_windows.json)
+usage: friction_windows.py SET [SET ...]   (runs/<SET>/*.pstrobe grouped by name before _s<seed>; writes results/friction_windows.json for the default sets, friction_windows_<sets>.json otherwise)
 """
 import glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

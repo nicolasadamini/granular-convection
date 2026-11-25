@@ -1,0 +1,61 @@
+{
+ "note": "Note 37 blind test, written before the runs. Rule A (law v8): spread landing iff X = H*omega/sqrt(kn) > 0.12 (2D) / 0.09 (3D). Rule B (fitted on 5 positive and 91 negative runs at mu = 0.5): part of the bottom layer is left on the floor (and the give-back vanishes) iff Y = (H/muw)^1.5 * omega/sqrt(kn) > 1.9 (margin of the fit: the threshold lies between 1.77 and 1.99). Two seeds each, 100 cycles, every cycle recorded.",
+ "runs": {
+  "lt_2d_muw1_H58": {
+   "dim": 2,
+   "N": 1200,
+   "muw": 1.0,
+   "kn": 500000.0,
+   "H_expected": 58,
+   "omega": 2,
+   "Gamma": 3,
+   "mu": 0.5,
+   "X": 0.16404877323527903,
+   "Y": 1.2493582352552048,
+   "law_v8_X_rule": "left/spread",
+   "Y_rule": "none (share <= 0.02, E near the local law)"
+  },
+  "lt_2d_muw03_H45": {
+   "dim": 2,
+   "N": 930,
+   "muw": 0.3,
+   "kn": 2000000.0,
+   "H_expected": 45,
+   "omega": 2,
+   "Gamma": 3,
+   "mu": 0.5,
+   "X": 0.06363961030678927,
+   "Y": 2.598076211353316,
+   "law_v8_X_rule": "none/sharp",
+   "Y_rule": "left (share >= 0.1, E < 0.15)"
+  },
+  "lt_3d_muw1_H36": {
+   "dim": 3,
+   "N": 4100,
+   "muw": 1.0,
+   "kn": 500000.0,
+   "H_expected": 36,
+   "omega": 2,
+   "Gamma": 3,
+   "mu": 0.5,
+   "X": 0.10182337649086284,
+   "Y": 0.610940258945177,
+   "law_v8_X_rule": "left/spread",
+   "Y_rule": "none (share <= 0.02, E near the local law)"
+  },
+  "lt_3d_muw025_H24": {
+   "dim": 3,
+   "N": 2730,
+   "muw": 0.25,
+   "kn": 500000.0,
+   "H_expected": 24,
+   "omega": 2,
+   "Gamma": 3,
+   "mu": 0.5,
+   "X": 0.06788225099390856,
+   "Y": 2.6604300404257955,
+   "law_v8_X_rule": "none/sharp",
+   "Y_rule": "left (share >= 0.1, E < 0.15)"
+  }
+ }
+}
