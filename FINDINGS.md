@@ -391,5 +391,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [29](notes/29_grain_budgets_k5.md) (left-out grain budgets redone with K = 5: law v8's constants hold; the give-back share scatters 0.11 in 2D, 0.06 in 3D) →
 [30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real) →
 [31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect) →
-[32](notes/32_law_v8_vs_experiments.md) (law v8 against two 3D experiments: depth collapse reproduced, speed size within ×0.7–1.0, Γ and radius trends off).
+[32](notes/32_law_v8_vs_experiments.md) (law v8 against two 3D experiments: depth collapse reproduced, speed size within ×0.7–1.0, Γ and radius trends off) →
+[33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis not read).
 Code and reproduction: [README.md](README.md).
