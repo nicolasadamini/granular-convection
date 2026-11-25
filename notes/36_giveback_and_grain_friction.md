@@ -73,7 +73,7 @@ The μ result was the only large effect, so it was checked twice (`runs/v36`, `r
 - **quick 3D:** slab 20 × 5 d, N = 2050 (H ≈ 20), Γ = 3, ω = 2, μw = 0.5, 100 cycles, every cycle recorded,
   μ = 0.5 and μ = 0.2, two seeds each.
 
-| runs | bottom layer left on the floor in flight | lag | E | drift |
+| runs | cycle-averaged "left" share (note 37 §0: skipped flights) | lag | E | drift |
 |---|---|---|---|---|---|
 | 2D quick, μ = 0.2 (3 seeds) | none | 0.361 | 0.67 | −0.119 |
 | 2D long, μ = 0.2 | none | 0.348 ± 0.010 | 0.74 ± 0.02 | −0.096 ± 0.004 |
@@ -81,14 +81,15 @@ The μ result was the only large effect, so it was checked twice (`runs/v36`, `r
 | 3D quick, μ = 0.2 | **28%** | 0.221 ± 0.004 | **0.05 ± 0.01** | **−0.225 ± 0.003** |
 
 - **2D: confirmed.** The long runs give back even a little more than the quick ones.
-- **3D: the opposite.** With slippery grains about 28% of the bed's bottom layer stays on the floor when
-  the bed takes off. Late in the flight the bed comes down onto these grains: the floor already carries
-  0.8 times the bed's mean load over bins 22–38, before the main impact (bin 47, peak ×11). Almost nothing
-  is given back. The lag falls by 40%, but the drift grows by 50%.
+- **3D: the opposite.** With slippery grains the 3D bed falls into a 3-cycle motion. It makes a big
+  flight, spends the next cycle on the floor while its stretched top packs down, then makes a small
+  flight (note 37 §0; the first reading here, "28% of the bottom layer stays on the floor", was an
+  artefact of averaging over cycles). Almost nothing is given back. The lag falls by 40%, but the drift
+  grows by 50%.
 - The landing classifier of note 22 calls this "between", because the load before the impact crosses its
   threshold early. The impact itself is still sharp. Note 37 measures these beds directly.
-- So μ acts in two ways. In 3D low μ leaves part of the bottom layer behind, as low wall friction did in the
-  deep 2D bed of note 35 (μw = 0.25, H = 59: 28% left, E = 0.02). In 2D at μ = 0.2 no grain is left behind,
+- So μ acts in two ways. In 3D low μ makes the bed skip flights, as low wall friction did in the deep 2D
+  bed of note 35 (μw = 0.25, H = 59, E = 0.02). In 2D at μ = 0.2 no grain is left behind,
   and only ℓ0 changes.
 - **Not a crystal artefact in 2D:** the share of grains with six neighbours is 0.34–0.43 at every μ
   (reference 0.37), so slippery 2D beds are not more ordered.
@@ -99,10 +100,10 @@ The μ result was the only large effect, so it was checked twice (`runs/v36`, `r
 - **The local law E(z) = 1/(1 + z·Aω/ℓ0) holds with ℓ0 ≈ 11–14 for μ ≥ 0.3** (all earlier runs used
   μ = 0.5), and its Aω dependence holds at fixed depth (§3).
 - **Slippery grains break law v8, in a way that depends on the dimension.** In 2D ℓ0 grows, so the rolls
-  slow down (μ = 0.1 stops them). In 3D part of the bottom layer stays on the floor, the bed comes down
-  onto it slowly, the give-back vanishes, and the rolls get faster. Law v8 has no μ: it holds for μ ≥ 0.3.
+  slow down (μ = 0.1 stops them). In 3D the bed falls into a 3-cycle motion with a skipped flight, the
+  give-back vanishes, and the rolls get faster. Law v8 has no μ: it holds for μ ≥ 0.3.
 - **The landing rule of law v8 is incomplete.** It decides sharp or spread from X = Hω/√kn alone. Two
-  cases now leave part of the bottom layer on the floor with X below the threshold: low wall friction in a
+  cases now skip flights with X below the threshold: low wall friction in a
   deep bed (note 35) and low grain friction in 3D. A rule for when this happens is needed (note 37).
 - **Still open:** why grains are left behind; why μ ≈ 0.3 is the threshold in 2D (the jamming hypothesis);
   why the decay goes as z·Aω.
