@@ -73,7 +73,37 @@ The margin is thin: the threshold lies between 1.77 and 1.99. The rule was then 
 settings chosen so that it and law v8's X rule disagree. The predictions were committed before the runs
 (`results/left_predictions.json`).
 
-BLIND
+Results (`runs/lt37`, two seeds each; E is the give-back, E_loc the local law's value):
+
+| setting | X | Y | law v8 (X rule) | rule B (Y) | left | peak | E (E_loc) |
+|---|---|---|---|---|---|---|---|
+| 2D μw = 1, H = 58, kn = 5e5 | 0.164 | 1.25 | spread | none | 0.11, 0.04 | ×4.2, ×4.1 | 0.07, 0.05 (0.25) |
+| 2D μw = 0.3, H = 45, kn = 2e6 | 0.064 | 2.60 | sharp | left | **0.23, 0.00** | ×8.6, ×11.3 | **0.01, 0.64** (0.30) |
+| 3D μw = 1, H = 36, kn = 5e5 | 0.102 | 0.61 | spread | none | 0.16, 0.01 | ×4.3, ×4.5 | 0.00, 0.01 (0.36) |
+| 3D μw = 0.25, H = 24, kn = 5e5 | 0.068 | 2.66 | sharp | left | 0.31, 0.31 | ×11.2, ×9.1 | 0.00, 0.00 (0.43) |
+
+- **Rule B fails.** It is wrong on both high-friction settings: they give nothing back, as law v8's X rule
+  says. Their landings are spread (peak about ×4 instead of ×9–16), with few or no grains left behind.
+  So wall friction does not protect a deep or soft bed as much as Y's μw^1.5 assumed.
+- **Law v8's X rule fails too,** on the low-friction 3D setting: the landing is sharp by X, but a third
+  of the bottom layer stays on the floor and nothing is given back. That is rule B's one success.
+- **One setting has two outcomes.** In 2D at μw = 0.3, H = 45, one seed leaves 23% behind and gives back
+  nothing (drift −0.238); the other leaves nothing and gives back 0.64 (drift −0.085). Same settings,
+  drifts ×2.8 apart. Near the edge, the landing has two possible states and the seed picks one.
+- **There are two ways to lose the give-back:** a spread impact (peak ≤ about ×5, from depth and
+  softness: the X rule) and a left-behind layer (from low wall or grain friction with depth: what Y was
+  meant to catch). After the fact, "lost if X > X* or Y > 1.9" fits all four settings (counting the split
+  one as either), but that is fitted on what it is meant to predict, so it is a hypothesis, not a result.
 
 ## 5. What this changes
-WHATCHANGES
+- **A left-behind bottom layer is the cleanest sign of a landing that gives nothing back.** Every run
+  that leaves 17% or more of its bottom layer on the floor gives back almost nothing (E/E_loc ≤ 0.11).
+  A spread impact (peak ≤ about ×5) does the same with few grains left.
+- **Law v8's landing rule misses one of the two causes.** X catches depth and softness; it misses low
+  wall friction (2D μw = 0.25, H = 59; 3D μw = 0.25, H = 26) and low grain friction in 3D (μ = 0.2).
+  The fitted replacement Y failed its blind test. No rule is established.
+- **Near the edge the landing type is not set by the settings alone.** One setting gave both types in
+  two seeds, with drifts ×2.8 apart. This caps how well any law of the settings can do there, and the
+  speed law should carry that spread as an uncertainty, not as error.
+- **Next:** test whether the two states persist (start one setting from a bed that leaves grains behind
+  and from one that does not, and run longer); then a combined rule, tested blind.
