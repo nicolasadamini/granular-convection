@@ -42,6 +42,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/lagrangian.py` | lag and give-back measured on the grains from `.pstrobe` frames (`sim/dem` or `dem3d` with `pstrobe_every=K`, K = 5 or 7: no common factor with a bed period of 2 or 3), against the Eulerian split (note 27) |
 | `analysis/law_v7_check.py` | law v6, v7 (note 26) and v8 (note 27) on every run with a tracked drift |
 | `analysis/blind6.py` | blind test of law v8 (note 28): `results/blind6_predictions.json` against `runs/blind6`, with the lag and give-back measured on the grains |
+| `analysis/grain_pool.py` | law v8's lag and give-back share against every valid grain budget (`lagrangian.json` incl. `runs/lagr_k5`, and blind6), with a refit (note 29) |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |

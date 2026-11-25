@@ -46,7 +46,9 @@ layer recovers. A spread landing (X > X*) gives back 0.75 of that. drift = −la
 139 runs it gives median ×1.00 and rms ×1.32, and ×1.16 where the drift is at least 0.15 d per cycle (law v6:
 ×1.26). Small drifts (< 0.05) are still ×1.66. **It passes a blind test (note 28):** nine new runs, 2D and 3D,
 kn = 5e5–3e6, predicted before the runs, give median ×0.93 and rms ×1.25 (criterion: median ×0.8–1.25, rms
-< ×1.3). Its lag and give-back share also hold blind on the grains, so the score is not two errors cancelling.
+< ×1.3). Its lag and give-back share also hold blind on the grains, so the score is not two errors cancelling. On all
+46 valid grain budgets (note 29) its constants do not move; the give-back share is within 0.06 in 3D and 0.11 in
+2D, where four runs give back 0.2–0.3 more than the law for reasons not yet found.
 
 **Law v6 (note 22), from Γ, ω, μw, H and the grain stiffness kn (2D and 3D).** It is
 law v5 below, with one change: the crossover from a sharp to a spread landing is not a fixed depth.
@@ -283,6 +285,10 @@ superseded where note 04 says so.
   - **Law v8 blind** (note 28): nine new runs, median ×0.93, rms ×1.25; 3D ×1.10, 2D ×1.33. The two misses
     are a stiff, deep 2D bed (×0.73, lag 25% short) and a spread landing at small amplitude (×0.62). One bed
     (Γ = 2.4, ω = 3.2) moves with period 3, so phase recordings need K = 5 or 7, not just odd K.
+  - **Law v8's halves on 46 grain budgets** (note 29, the ten left-out budgets redone with K = 5): lag
+    ×1.14 rms, constants unchanged on refit. The give-back share is within 0.06 in 3D but 0.11 in 2D, with four
+    2D runs giving back 0.2–0.3 more than the law. No single setting explains them; the bed's
+    cycle-to-cycle alternation is the only weak lead. This 2D scatter is what limits the blind 2D score.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -350,5 +356,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [25](notes/25_blind_test_v6_3d_second.md) (second 3D blind test of law v6 passes: median ×0.97, rms ×1.21) →
 [26](notes/26_blind_test_v6_2d.md) (law v6 blind in 2D fails narrowly, rms ×1.52; lag ∝ (H/30)^0.4; cap peaks at Γ = 3; law v7) →
 [27](notes/27_lagrangian_budget_law_v8.md) (the drift split measured on the grains: give-back share = 1/(1 + (H·Aω/29)^1.25) in 2D and 3D; law v8) →
-[28](notes/28_blind_test_v8.md) (law v8 blind in 2D and 3D passes: median ×0.93, rms ×1.25; a bed with period 3).
+[28](notes/28_blind_test_v8.md) (law v8 blind in 2D and 3D passes: median ×0.93, rms ×1.25; a bed with period 3) →
+[29](notes/29_grain_budgets_k5.md) (left-out grain budgets redone with K = 5: law v8's constants hold; the give-back share scatters 0.11 in 2D, 0.06 in 3D).
 Code and reproduction: [README.md](README.md).

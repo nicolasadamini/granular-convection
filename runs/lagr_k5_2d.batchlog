@@ -1,0 +1,9 @@
+blind5_b5_3: rc=0 649s
+depth_h_N300: rc=0 204s
+depth_w3_g_N400: rc=0 208s
+landmap2d_m_w4_N200: rc=0 67s
+landmap2d_m_w4_N300: rc=0 109s
+mw_m_0.35: rc=0 228s
+stiff_k_3e6: rc=0 1266s
+sweep_s_G4: rc=0 222s
+width_w_W40_H15: rc=0 294s
