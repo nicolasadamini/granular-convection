@@ -4,7 +4,7 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–31).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–34).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
@@ -25,6 +25,14 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   - it gets the size of Yamada & Katsuragi's wall speeds within ×0.7–1.0, assuming a wall friction of 0.5 and
     correcting for their peak-over-depth measurement;
   - it is steeper in Γ than their fit, and it has no container-radius term.
+- **Novelty (note 33):** the mechanism (wall friction, an up/down asymmetry over the cycle) is in papers from
+  1992–2007. A speed law with numbers, tested blind, the give-back law and the landing crossover were found
+  nowhere. Two papers that may overlap (Lan & Rosato 1997, Lan's thesis) could not be read.
+- **Theory (note 34):** the give-back is local. At height z, (lag kept)/(lag given back) = z·Aω/13.5, the
+  same in 2D and 3D. Law v8's 29 and 1.25 are just this law averaged over the bed's middle. It also
+  predicts how the wall speed rises with height (×0.98 on 36 runs), which brings law v8 to ×0.71 of Yamada &
+  Katsuragi's peak speeds. The constant 13.5 and the lag's friction function κ(μw) are still fitted. A
+  Coulomb-friction model of the wall layer gets the lag's size but not its depth dependence.
 
 ![summary](results/summary_figure.png)
 
@@ -392,5 +400,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real) →
 [31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect) →
 [32](notes/32_law_v8_vs_experiments.md) (law v8 against two 3D experiments: depth collapse reproduced, speed size within ×0.7–1.0, Γ and radius trends off) →
-[33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis not read).
+[33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis not read) →
+[34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted).
 Code and reproduction: [README.md](README.md).
