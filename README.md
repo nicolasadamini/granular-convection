@@ -44,6 +44,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/blind6.py` | blind test of law v8 (note 28): `results/blind6_predictions.json` against `runs/blind6`, with the lag and give-back measured on the grains |
 | `analysis/grain_pool.py` | law v8's lag and give-back share against every valid grain budget (`lagrangian.json` incl. `runs/lagr_k5`, and blind6), with a refit (note 29) |
 | `analysis/seed_scatter.py` | seed-to-seed scatter of the drift and of the give-back share, seven 2D settings × three seeds (`runs/seeds2d`, note 30) |
+| `analysis/experiments_v8.py` | law v8 at the conditions of Yamada & Katsuragi 2014 (against their fit and one stated value) and of Garcimartín et al. 2002 (depth collapse), note 32 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |

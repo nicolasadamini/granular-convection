@@ -20,6 +20,11 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
 - **What is left:** a few 2D settings give back 0.1–0.25 more than the law for a reason not found (note 31).
   The law is also weak on small-amplitude spread landings, on drifts below 0.05 d per cycle, and on beds that
   repeat every 2 or 3 cycles (Γ ≥ 3.6).
+- **Against real experiments (note 32, nothing tuned):**
+  - it reproduces Garcimartín et al.'s depth collapse v ∝ Aω·H·f(Γ) within 10–16%;
+  - it gets the size of Yamada & Katsuragi's wall speeds within ×0.7–1.0, assuming a wall friction of 0.5 and
+    correcting for their peak-over-depth measurement;
+  - it is steeper in Γ than their fit, and it has no container-radius term.
 
 ![summary](results/summary_figure.png)
 
@@ -385,5 +390,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [28](notes/28_blind_test_v8.md) (law v8 blind in 2D and 3D passes: median ×0.93, rms ×1.25; a bed with period 3) →
 [29](notes/29_grain_budgets_k5.md) (left-out grain budgets redone with K = 5: law v8's constants hold; the give-back share scatters 0.11 in 2D, 0.06 in 3D) →
 [30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real) →
-[31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect).
+[31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect) →
+[32](notes/32_law_v8_vs_experiments.md) (law v8 against two 3D experiments: depth collapse reproduced, speed size within ×0.7–1.0, Γ and radius trends off).
 Code and reproduction: [README.md](README.md).
