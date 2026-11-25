@@ -295,6 +295,9 @@ superseded where note 04 says so.
     and the give-back share by 0.07 from seed to seed. That is about twice the error bars quoted from one run.
     Two of the four outliers were unlucky seeds. Two (b6_1, depth_w3_g_N400, both with H ≈ W) give back about
     0.2 more with every seed, and lag about 20% more. Of law v8's blind 2D ×1.33, about ×1.16 is chance.
+  - **Not a width effect** (note 31): at the same depth in boxes up to three times wider, the two real
+    outliers still give back 0.1–0.25 more. No combination of depth, amplitude and frequency collapses the
+    give-back better than H·A·ω (66 budgets). The cause is not found; law v8 is left as it is.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -364,5 +367,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [27](notes/27_lagrangian_budget_law_v8.md) (the drift split measured on the grains: give-back share = 1/(1 + (H·Aω/29)^1.25) in 2D and 3D; law v8) →
 [28](notes/28_blind_test_v8.md) (law v8 blind in 2D and 3D passes: median ×0.93, rms ×1.25; a bed with period 3) →
 [29](notes/29_grain_budgets_k5.md) (left-out grain budgets redone with K = 5: law v8's constants hold; the give-back share scatters 0.11 in 2D, 0.06 in 3D) →
-[30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real).
+[30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real) →
+[31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect).
 Code and reproduction: [README.md](README.md).
