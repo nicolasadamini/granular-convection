@@ -112,6 +112,27 @@ def law_v7(G, om, muw, H, kn=5e5, dim=2, g=None):
     return -(L - gm * (1 - np.exp(-L / gm)))
 
 
+def lag_v8(G, om, muw, H, g=None):
+    """Flight lag measured on the grains (note 27): 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25, the same in 2D and 3D."""
+    g = gap_ratio(G) if g is None else g
+    return 0.89 * kappa(muw) * g * G / om ** 2 * (H / 30.0) ** 0.25
+
+
+def giveback_v8(G, om, H):
+    """Share of the lag a sharp landing gives back, measured on the grains (note 27): it falls with the bed's
+    depth times the plate's peak speed, Q = H·A·ω (d·√(gd)): E = 1/(1 + (Q/29)^1.25), the same in 2D and 3D."""
+    return 1.0 / (1.0 + (H * G / om / 29.0) ** 1.25)
+
+
+def law_v8(G, om, muw, H, kn=5e5, dim=2, g=None, spread=0.0):
+    """Law v8 (note 27): drift = −lag_v8 · (1 − E). E = giveback_v8 for a sharp landing (X = H·ω/√kn < X*,
+    X* = 0.12 in 2D, 0.09 in 3D) and `spread` times that for a spread one, with a smooth step over ±5% of X*."""
+    L = lag_v8(G, om, muw, H, g)
+    xx = H * om / np.sqrt(kn) / (0.12 if dim == 2 else 0.09)
+    f = spread + (1 - spread) / (1 + np.exp(min(50.0, (xx - 1) / 0.05)))
+    return -L * (1 - f * giveback_v8(G, om, H))
+
+
 def law_v2_safe(r):
     """Law v2 for a run prefix (measured depth), for comparison."""
     return float(WL.law_v2(WL.measured_inputs(r)))

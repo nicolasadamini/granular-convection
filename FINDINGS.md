@@ -39,7 +39,14 @@ Causal checks:
   the mechanism.
 
 ## 2. The scaling law
-**Law v6 (note 22), the current best, from Γ, ω, μw, H and the grain stiffness kn (2D and 3D).** It is
+**Law v8 (note 27), the current best, built from the drift split measured on the grains.** The flight lag is
+0.89·κ(μw)·g(Γ)·A·(H/30)^0.25. A sharp landing gives back the share E = 1/(1 + (H·Aω/29)^1.25) of it, the
+same in 2D and 3D: the more momentum per floor area the column brings to the landing, the less the wall
+layer recovers. A spread landing (X > X*) gives back 0.75 of that. drift = −lag·(1 − E). Only 28 grain budgets and one constant went into it. Over
+139 runs it gives median ×1.00 and rms ×1.32, and ×1.16 where the drift is at least 0.15 d per cycle (law v6:
+×1.26). Small drifts (< 0.05) are still ×1.66. It has not been tested blind yet.
+
+**Law v6 (note 22), from Γ, ω, μw, H and the grain stiffness kn (2D and 3D).** It is
 law v5 below, with one change: the crossover from a sharp to a spread landing is not a fixed depth.
 The landing spreads when an elastic wave needs more than ~1/50 of a cycle to cross the bed:
 X = H·ω/√kn > X*, with X* ≈ 0.12 in 2D and 0.09 in 3D. So H* = X*·√kn/ω, which is 40 d at kn = 5e5, ω = 2.
@@ -263,6 +270,14 @@ superseded where note 04 says so.
     Law v7 combines these: rms ×1.33 (2D) and ×1.30 (3D) in-sample, against ×1.38 and ×1.39 for law v6.
     It is still ×0.73 on stiff, deep beds. Fitting more forms to end-of-run totals has stopped paying.
     The next step is to measure the give-back through the landing, resolved in phase.
+  - **The drift split measured on the grains; law v8** (note 27). The phase averages at fixed height,
+    which every lag and give-back since note 11 used, do not add up to the tracked drift in shallow beds
+    (×0–0.5): a grain carried up and down by the flight passes through heights whose average differs.
+    With grain positions recorded at 48 phases (new `pstrobe_every` option), the give-back share of a sharp landing
+    follows one number, E = 1/(1 + (H·Aω/29)^1.25), the same in 2D and 3D (24 runs, typical gap 0.05). The
+    lag is 0.89·κ·g·A·(H/30)^0.25 (×1.12). Law v8 combines them: ×1.16 on drifts ≥ 0.15 d per cycle, and
+    ×0.88 instead of ×0.72 on stiff, deep beds. Pitfall: in some runs the per-cycle drift alternates
+    between even and odd cycles, so phase recordings must not sample one parity only.
   - The bed's own motion is measured but not modelled: at Γ ≥ 2.5 the landing always spans ~305° to
     ~50° of the cycle, at any frequency and depth.
 - The layer width (~3 grains), the bond and the rolling cap of the wall-layer model are measured,
@@ -328,5 +343,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [23](notes/23_blind_test_v6_3d.md) (law v6 blind in 3D: landing type right, speed ×0.67, 3D crossover at X* ≈ 0.09) →
 [24](notes/24_giveback_3d.md) (a sharp 3D landing gives back about the 2D cap; law v6 in 3D: median ×0.98, rms ×1.42) →
 [25](notes/25_blind_test_v6_3d_second.md) (second 3D blind test of law v6 passes: median ×0.97, rms ×1.21) →
-[26](notes/26_blind_test_v6_2d.md) (law v6 blind in 2D fails narrowly, rms ×1.52; lag ∝ (H/30)^0.4; cap peaks at Γ = 3; law v7).
+[26](notes/26_blind_test_v6_2d.md) (law v6 blind in 2D fails narrowly, rms ×1.52; lag ∝ (H/30)^0.4; cap peaks at Γ = 3; law v7) →
+[27](notes/27_lagrangian_budget_law_v8.md) (the drift split measured on the grains: give-back share = 1/(1 + (H·Aω/29)^1.25) in 2D and 3D; law v8).
 Code and reproduction: [README.md](README.md).

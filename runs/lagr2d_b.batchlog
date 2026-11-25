@@ -1,0 +1,10 @@
+stress_q_G3.5: rc=0 321s
+mw_m_1.5: rc=0 326s
+mw_m_0.35: rc=0 337s
+sweep_s_w1.4: rc=0 449s
+landmap2d_m_w6_N600: rc=0 245s
+depth_w3_g_N600: rc=0 447s
+width_w_W40_H15: rc=0 368s
+stiff_k_3e6: rc=0 1491s
+depth_h_N750: rc=0 922s
+landmap2d_m_w4_N200: rc=0 75s

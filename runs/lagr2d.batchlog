@@ -1,0 +1,16 @@
+sweep_s_ref: rc=0 322s
+depth_h_N200: rc=0 174s
+depth_h_N300: rc=0 293s
+sweep_s_N1200: rc=0 973s
+cap_k_w1_N600: rc=0 1406s
+cap_k_w1.2_N300: rc=0 439s
+sweep_s_G4: rc=0 324s
+sweep_s_G2: rc=0 331s
+sweep_s_G2.5: rc=0 312s
+landmap2d_m_w4_N600: rc=0 416s
+landmap2d_m_w4_N300: rc=0 146s
+depth_w3_g_N400: rc=0 294s
+blind5_b5_8: rc=0 35684s
+blind5_b5_3: rc=0 933s
+landmap_kn_n_k2e6_N900: rc=0 2370s
+blind5_b5_2: rc=0 1429s
