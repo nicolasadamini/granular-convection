@@ -11,7 +11,7 @@ note says what I read, what I could not read, and where my results stand against
 - Arxiv listing check, 2010–2026, about 40 hits on "granular convection" with "wall", "friction" or
   "velocity". I read the abstracts.
 - **Not read (paywall or fetch failure):** Knight et al. 1996 and Knight 1997 (PRE), Lan & Rosato 1997
-  (Phys. Fluids 9, 3615), Lan's 1994 NJIT thesis, the Caltech thesis 4504, Windows-Yule et al. 2013 (PRL),
+  (Phys. Fluids 9, 3615), Lan's 1994 NJIT thesis (since read, §4), the Caltech thesis 4504, Windows-Yule et al. 2013 (PRL),
   the 2013 EPJE void-penetration model, the 2024 Advanced Powder Technology paper. What I say about them
   comes from abstracts and search excerpts.
 
@@ -65,7 +65,37 @@ None of the papers I read or whose abstracts I saw has:
 - **What looks new is the quantitative part:** the two-phase split with numbers, the give-back law, the
   landing crossover, and a blind-tested law. No paper I could reach turns the old picture into a speed
   you can compute.
-- **Caveats.** Several key papers were not read in full. Lan & Rosato 1997 and Lan's thesis are the most
-  likely to overlap (the cycle asymmetry and the stiffness). Anyone publishing this must read them first.
+- **Caveats.** Several key papers were not read in full. Lan & Rosato 1997 is the most likely to overlap
+  (the cycle asymmetry). Anyone publishing this must read it first. Lan's thesis has since been read
+  (§4): it does not overlap.
 - **So a theory that derives law v8's constants (29, 1.25, the exponent 0.25 on depth, κ(μw)) from
   contact physics would be new,** as far as I can tell. That is the next step (note 34).
+
+## 4. Addendum (25 November): Lan's 1994 thesis, read in full
+Y. Lan, *Particle dynamics modeling of vibrating granular beds*, PhD thesis, NJIT, 1994 (advisor
+A. D. Rosato), 195 pages. It is open access at NJIT Digital Commons (dissertations/1078). The site's
+bot check blocks scripted downloads, so I read it in a browser. It is the basis of Lan & Rosato 1997.
+Lan & Rosato 1997 itself (Phys. Fluids 9, 3615) is still behind a paywall. Its abstract adds a wide-bed
+result (narrow vortices near the walls, nothing clear in the middle) and a pressure pattern that repeats
+every two cycles.
+
+What the thesis has on convection (chapter 5, 9 pages; 3D DEM, μ = μw = 0.8, Γ = 10, cells 6–100 d long):
+- convection needs both rough walls and a large enough amplitude. At Γ = 10, A = 0.25 d gives almost
+  none, A = 0.5 d strong rolls (mean speed 0.005 → 0.037 m/s). High-frequency, low-amplitude shaking gives
+  none;
+- higher wall friction gives faster rolls. With frictionless walls (μw = 0, μ = 0.8), rolls still turn the
+  usual way, with a wider downward stream;
+- **smooth grains with rough walls (μ = 0, μw = 0.8) reverse the rolls:** grains rise at the walls;
+- a low restitution helps convection; wide cells show wall vortices about 8 d wide and arching.
+
+What it has on stiffness (§2.5, §4.1.3): in smooth, wall-less beds, a normal stiffness 100 times below the
+Hertz value changes the temperature and density profiles insignificantly. Nothing on stiffness and
+convection. The search excerpt of §1 (stiffness changing convection) is not from this thesis.
+
+**Overlap with this work:** none of the quantitative parts of §2. There is no flight/landing split, no
+give-back, no landing crossover, no law. The thesis is qualitative and shows mean velocity fields.
+- **Agrees with notes 05 and 33:** wall friction drives the rolls, and a minimum amplitude is needed.
+- **Differs, in another regime (Γ = 10, cells 3–6 d):** frictionless walls still give rolls there, whereas
+  here μw ≤ 0.1 gives none at Γ = 3 (note 05).
+- **Prior result for note 36:** grain friction can change the rolls qualitatively (reversal at μ = 0 in
+  3D). Here, 3D μ = 0.2 rolls are faster and 2D μ = 0.1 rolls stop. μ → 0 in 3D is not tested yet.
