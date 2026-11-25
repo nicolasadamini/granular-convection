@@ -11,3 +11,4 @@ sim/dem_v1
 sim/column
 sim/dem_v2_backup.c
 results/stress_tmp.png
+lit/

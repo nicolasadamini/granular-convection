@@ -11,7 +11,7 @@ note says what I read, what I could not read, and where my results stand against
 - Arxiv listing check, 2010–2026, about 40 hits on "granular convection" with "wall", "friction" or
   "velocity". I read the abstracts.
 - **Not read (paywall or fetch failure):** Knight et al. 1996 and Knight 1997 (PRE), Lan & Rosato 1997
-  (Phys. Fluids 9, 3615), Lan's 1994 NJIT thesis (since read, §4), the Caltech thesis 4504, Windows-Yule et al. 2013 (PRL),
+  (Phys. Fluids 9, 3615, since read, §4), Lan's 1994 NJIT thesis (since read, §4), the Caltech thesis 4504, Windows-Yule et al. 2013 (PRL),
   the 2013 EPJE void-penetration model, the 2024 Advanced Powder Technology paper. What I say about them
   comes from abstracts and search excerpts.
 
@@ -20,9 +20,10 @@ note says what I read, what I could not read, and where my results stand against
   - Experiments: Knight et al. 1996 (upflow decays exponentially with depth), Clément et al. 1992, Gallas
     et al. 1992, Garcimartín et al. 2002.
   - Knight 1997: net downward shear at rough vertical walls; with outward-tilted walls the rolls reverse.
-  - Lan & Rosato 1997 (DEM): rolls come from wall friction together with an **asymmetry of the wall
-    collision rate over the cycle**. This is the closest older statement of my "lag in flight, give-back at
-    landing" picture. From the abstract it is qualitative: no split into two phases with sizes, no law.
+  - ~~Lan & Rosato 1997 (DEM): rolls come from wall friction together with an asymmetry of the wall
+    collision rate over the cycle.~~ **Wrong attribution** (from a search excerpt): the paper, read since
+    (§4), says nothing about a collision-rate asymmetry. The closest older two-stage pictures are
+    Taguchi 1992 and Gallas et al. 1992 (§4).
   - Schröter et al. 2006: shear from the walls spreads into the bed while it moves up, and the wall grains
     feel stronger shear while it moves down.
 - **The bed is dragged by the walls during flight.** Pastor et al. 2007 fit the bed's flight with an extra
@@ -65,19 +66,16 @@ None of the papers I read or whose abstracts I saw has:
 - **What looks new is the quantitative part:** the two-phase split with numbers, the give-back law, the
   landing crossover, and a blind-tested law. No paper I could reach turns the old picture into a speed
   you can compute.
-- **Caveats.** Several key papers were not read in full. Lan & Rosato 1997 is the most likely to overlap
-  (the cycle asymmetry). Anyone publishing this must read it first. Lan's thesis has since been read
-  (§4): it does not overlap.
+- **Caveats.** Several key papers were not read in full. Lan & Rosato 1997 and Lan's thesis have since
+  been read (§4): neither overlaps with the quantitative results.
 - **So a theory that derives law v8's constants (29, 1.25, the exponent 0.25 on depth, κ(μw)) from
   contact physics would be new,** as far as I can tell. That is the next step (note 34).
 
 ## 4. Addendum (25 November): Lan's 1994 thesis, read in full
 Y. Lan, *Particle dynamics modeling of vibrating granular beds*, PhD thesis, NJIT, 1994 (advisor
 A. D. Rosato), 195 pages. It is open access at NJIT Digital Commons (dissertations/1078). The site's
-bot check blocks scripted downloads, so I read it in a browser. It is the basis of Lan & Rosato 1997.
-Lan & Rosato 1997 itself (Phys. Fluids 9, 3615) is still behind a paywall. Its abstract adds a wide-bed
-result (narrow vortices near the walls, nothing clear in the middle) and a pressure pattern that repeats
-every two cycles.
+bot check blocks scripted downloads, so I read it in a browser. It is the basis of Lan & Rosato 1997,
+which is behind a paywall; a copy was supplied (kept out of git in `lit/`). Both are summarised here.
 
 What the thesis has on convection (chapter 5, 9 pages; 3D DEM, μ = μw = 0.8, Γ = 10, cells 6–100 d long):
 - convection needs both rough walls and a large enough amplitude. At Γ = 10, A = 0.25 d gives almost
@@ -99,3 +97,31 @@ give-back, no landing crossover, no law. The thesis is qualitative and shows mea
   here μw ≤ 0.1 gives none at Γ = 3 (note 05).
 - **Prior result for note 36:** grain friction can change the rolls qualitatively (reversal at μ = 0 in
   3D). Here, 3D μ = 0.2 rolls are faster and 2D μ = 0.1 rolls stop. μ → 0 in 3D is not tested yet.
+
+What Lan & Rosato 1997 adds (3D DEM, beds 10–12 d deep, cells 6, 20 and 100 d wide and 1–3 d thick,
+f = 7 Hz, Γ = 3–10, a/d = 0.1–3, μ, μw = 0–0.9):
+- **Amplitude, not only Γ, controls the onset.** At fixed Γ (3, 5, 10) the mean roll speed falls with a/d
+  and drops sharply below a/d ≈ 0.25. They propose (a/d)·Γ = a²ω²/(dg) as the controlling number, read as
+  the energy given by the floor. In this work's units that is (Aω)². Law v8 agrees in direction (lag ∝ A at
+  fixed Γ, and E falls with H·Aω), but they give no law, only this suggestion.
+- **Smooth walls reverse the rolls** (μw = 0, μ = 0.8: down in the middle, up at the walls). This
+  contradicts the thesis, where μw = 0 kept the usual sense and μ = 0, μw = 0.8 reversed it. I cannot
+  tell which is right.
+- Wide cells: vortices 8–10 d wide stay at the walls; the middle has cells of opposite sense that cancel
+  on average. Periodic side walls give no lasting rolls.
+- At Γ = 10 the bed does not move as one block: parts hit the floor at different times, arches form,
+  the pressure pattern repeats every two cycles (period doubling), and flight times are bimodal.
+- Two-stage pictures they discuss: Taguchi 1992 (pressed together while the floor pushes, vertical
+  pressure released in flight while the walls keep the horizontal one) and Gallas et al. 1992 (downward
+  wall drag from the pressure of the compressed packing). They find no sign of Taguchi's retained
+  horizontal pressure.
+- A large intruder rises at the roll speed and is trapped at the surface if the downward wall stream is
+  narrower than it.
+
+**Overlap with this work:** none of the quantitative results (§2). The closest ideas are qualitative:
+- that the rolls scale with amplitude at fixed Γ (law v8's lag ∝ A);
+- that wall drag acts while the bed is compressed (Gallas), close to note 09's static kick at the stop;
+- a two-stage cycle (Taguchi), but with a different mechanism (horizontal pressure, not a flight lag and
+  a landing give-back).
+Their regime is also different: Γ = 10 with period doubling and arching, cells 1–3 d thick, against
+Γ ≈ 3, a bed that lands as one block, and 5 d slabs here.

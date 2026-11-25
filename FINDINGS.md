@@ -27,7 +27,7 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   - it is steeper in Γ than their fit, and it has no container-radius term.
 - **Novelty (note 33):** the mechanism (wall friction, an up/down asymmetry over the cycle) is in papers from
   1992–2007. A speed law with numbers, tested blind, the give-back law and the landing crossover were found
-  nowhere. Two papers that may overlap (Lan & Rosato 1997, Lan's thesis) could not be read.
+  nowhere. The two papers most likely to overlap (Lan & Rosato 1997, Lan's 1994 thesis) were read since: they do not.
 - **Theory (note 34):** the give-back is local. At height z, (lag kept)/(lag given back) = z·Aω/13.5, the
   same in 2D and 3D. Law v8's 29 and 1.25 are just this law averaged over the bed's middle. It also
   predicts how the wall speed rises with height (×0.98 on 36 runs), which brings law v8 to ×0.71 of Yamada &
@@ -409,7 +409,7 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [30](notes/30_seed_scatter_2d.md) (the same 2D settings with other seeds: drift scatter ×1.16, twice the quoted errors; two outliers are chance, two are real) →
 [31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect) →
 [32](notes/32_law_v8_vs_experiments.md) (law v8 against two 3D experiments: depth collapse reproduced, speed size within ×0.7–1.0, Γ and radius trends off) →
-[33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis not read) →
+[33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis, read later, do not overlap) →
 [34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted) →
 [35](notes/35_stop_timing_and_muwH.md) (the stop does not travel at a fixed speed and the give-back starts before it: ℓ0 not from the stop; the lag is not a function of μw·H, so not friction-limited; a deep low-friction bed keeps its bottom on the floor and gives back nothing; short 100-cycle runs that record every cycle measure as well as long ones).
 [36](notes/36_giveback_and_grain_friction.md) (wall friction switched off by phase window: the give-back does not need it, and wall friction at the stop opposes it; floor friction and restitution do not matter; grain friction μ < 0.3 raises the give-back in 2D but leaves part of the bottom layer on the floor and kills it in 3D).
