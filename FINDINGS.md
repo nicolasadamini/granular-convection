@@ -33,6 +33,10 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   predicts how the wall speed rises with height (×0.98 on 36 runs), which brings law v8 to ×0.71 of Yamada &
   Katsuragi's peak speeds. The constant 13.5 and the lag's friction function κ(μw) are still fitted. A
   Coulomb-friction model of the wall layer gets the lag's size but not its depth dependence.
+- **Tests of the theory (note 35):** the give-back constant does not come from the stop travelling up the bed,
+  and the lag is not limited by the wall's friction force (μw·H test, predicted before the runs). The local
+  give-back law holds on new runs, except a deep bed with low wall friction, which keeps its bottom on the
+  floor. New ideas are now screened with short runs (about 2 min) before long runs validate them.
 
 ![summary](results/summary_figure.png)
 
@@ -401,5 +405,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [31](notes/31_width_scan_outliers.md) (the two real 2D outliers persist in wide boxes: not a depth-to-width effect) →
 [32](notes/32_law_v8_vs_experiments.md) (law v8 against two 3D experiments: depth collapse reproduced, speed size within ×0.7–1.0, Γ and radius trends off) →
 [33](notes/33_literature_review.md) (literature review: the mechanism is known since 1992–2007; the two-phase split with numbers, the give-back law, the landing crossover and a blind-tested speed law were found nowhere; Lan & Rosato 1997 and Lan's thesis not read) →
-[34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted).
+[34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted) →
+[35](notes/35_stop_timing_and_muwH.md) (the stop does not travel at a fixed speed and the give-back starts before it: ℓ0 not from the stop; the lag is not a function of μw·H, so not friction-limited; a deep low-friction bed keeps its bottom on the floor and gives back nothing; short 100-cycle runs that record every cycle measure as well as long ones).
 Code and reproduction: [README.md](README.md).

@@ -39,7 +39,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/landmap.py` | where the landing turns from sharp to spread: pre-registered ω and stiffness series (`results/landmap_predictions.json`), every Γ = 3 run sorted by X = H·ω/√kn, law v5 against law v6 (note 22) |
 | `analysis/gb3d.py` | give-back of sharp 3D landings against depth (predictions in `results/gb3d_predictions.json`); law v6 and two cap forms on every 3D run (note 24) |
 | `analysis/blind3.py` | blind tests of law v6: `blind3.py blind3`, `blind4` (3D) or `blind5` (2D, kn per run) compares `results/<set>_predictions.json`, committed before the runs, with runs/<set> (notes 23, 25, 26) |
-| `analysis/lagrangian.py` | lag and give-back measured on the grains from `.pstrobe` frames (`sim/dem` or `dem3d` with `pstrobe_every=K`, K = 5 or 7: no common factor with a bed period of 2 or 3), against the Eulerian split (note 27) |
+| `analysis/lagrangian.py` | lag and give-back measured on the grains from `.pstrobe` frames (`sim/dem` or `dem3d` with `pstrobe_every=K`, K = 1, 5 or 7: no common factor with a bed period of 2 or 3; K = 1 with 100 cycles is the quick mode of note 35), against the Eulerian split (note 27) |
 | `analysis/law_v7_check.py` | law v6, v7 (note 26) and v8 (note 27) on every run with a tracked drift |
 | `analysis/blind6.py` | blind test of law v8 (note 28): `results/blind6_predictions.json` against `runs/blind6`, with the lag and give-back measured on the grains |
 | `analysis/grain_pool.py` | law v8's lag and give-back share against every valid grain budget (`lagrangian.json` incl. `runs/lagr_k5`, and blind6), with a refit (note 29) |
@@ -47,6 +47,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/experiments_v8.py` | law v8 at the conditions of Yamada & Katsuragi 2014 (against their fit and one stated value) and of Garcimartín et al. 2002 (depth collapse), note 32 |
 | `analysis/giveback_profile.py` | the give-back share by height band on the sharp grain budgets → `results/giveback_profile.json`, note 34 |
 | `analysis/theory_giveback.py` | note 34: local give-back law E(z) = 1/(1 + z·Aω/ℓ0), its band mean vs law v8, drift scores, lag by height, Coulomb-block lag model, height profile of the wall speed, Yamada peak correction |
+| `analysis/stop_front.py` | runs with `pnph=480`: when each height stops at landing and when its give-back starts → `results/stop_front.json`, note 35 |
+| `analysis/muwH_test.py` | the μw·H lag test (predictions in `results/muwH_predictions.json`) → `results/muwH_test.json`, note 35 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |

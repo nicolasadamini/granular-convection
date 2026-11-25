@@ -32,9 +32,11 @@ def frames(r, m):
     i0 = 1 if m.get("D", 0) > 0 else 0
     cyc = []
     for c in np.unique(np.floor(t + 1e-6)):
-        k = np.where((t >= c - 1e-6) & (t <= c + 1 + 1e-6))[0]
-        if len(k) == NPH + 1 and abs(t[k[-1]] - (c + 1)) < 1e-6:
-            cyc.append(xy[k, i0:])
+        k = np.where((t >= c - 1e-6) & (t < c + 1 - 1e-6))[0]           # the cycle's phase bins
+        k = k[np.unique(t[k], return_index=True)[1]]                      # K = 1: the previous end repeats the start
+        e = np.where(np.abs(t - (c + 1)) < 1e-6)[0]                       # its end (with K = 1 also the next start)
+        if len(k) == NPH and len(e):
+            cyc.append(xy[np.r_[k, e[0]], i0:])
     return np.array(cyc)                      # (cycles, 49, N, 2)
 
 
