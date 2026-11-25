@@ -42,11 +42,12 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   for grain friction μ ≥ 0.3. Slippery grains break it differently by dimension: in 2D the bed gives back
   more and the rolls slow (μ = 0.1 stops them); in 3D part of the bottom layer stays on the floor, the bed lands slowly onto it, nothing is given back
   and the rolls get faster. Law v8's sharp/spread rule misses these landings.
-- **Landing type (note 37):** a bed that leaves part of its bottom layer on the floor at take-off gives
-  nothing back (all 6 such runs among 115, and 8 new ones). Law v8's X rule misses the cases caused by low
-  wall or grain friction. A fitted replacement failed its blind test (2 settings wrong, 1 right, 1 split).
-  One setting gave both landing types with two seeds, drifts ×2.8 apart: near the edge the landing type is
-  not set by the settings alone.
+- **Landing type (note 37):** the beds that give nothing back, other than spread landings, are beds that
+  skip flights. In whole cycles the bed stays on the floor while its stretched top packs down. Often this
+  is an exact 3-cycle pattern, already at Γ = 3, when wall or grain friction is low or the bed is deep or
+  soft. Law v8's X rule misses the low-friction cases, and a fitted replacement failed its blind test. One
+  setting ran once every cycle and once in the 3-cycle pattern (two seeds, drifts ×2.8 apart). So near the
+  edge the motion's period, not the settings alone, sets the speed.
 
 ![summary](results/summary_figure.png)
 
@@ -418,5 +419,5 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted) →
 [35](notes/35_stop_timing_and_muwH.md) (the stop does not travel at a fixed speed and the give-back starts before it: ℓ0 not from the stop; the lag is not a function of μw·H, so not friction-limited; a deep low-friction bed keeps its bottom on the floor and gives back nothing; short 100-cycle runs that record every cycle measure as well as long ones).
 [36](notes/36_giveback_and_grain_friction.md) (wall friction switched off by phase window: the give-back does not need it, and wall friction at the stop opposes it; floor friction and restitution do not matter; grain friction μ < 0.3 raises the give-back in 2D but leaves part of the bottom layer on the floor and kills it in 3D).
-[37](notes/37_left_behind_landing.md) (beds that leave part of their bottom layer on the floor give nothing back; what removes it in 3D; a rule fitted with wall friction fails blind; one setting shows two landing states).
+[37](notes/37_left_behind_landing.md) (beds that skip flights, often in a 3-cycle pattern at Γ = 3, give nothing back; low wall or grain friction and depth cause it; a rule fitted with wall friction fails blind; one setting shows both the 1-cycle and the 3-cycle motion).
 Code and reproduction: [README.md](README.md).

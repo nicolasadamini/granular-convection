@@ -1,4 +1,4 @@
-# 37 — Beds that leave part of their bottom layer on the floor give nothing back
+# 37 — Beds that skip flights (period 3 or irregular) give nothing back
 
 Note 36 found that slippery grains in 3D (μ = 0.2) give back almost nothing at landing. The landing
 classifier of note 22 called that landing "between". This note looks at what actually happens, finds the
@@ -9,6 +9,27 @@ it measures, per run:
 - **left:** the grains in the bottom 1 d at their fewest over the cycle, as a share of the count at rest;
 - **flight load:** the floor's mean load over bins 22–38 (late flight), in units of its cycle mean;
 - the impact bin and peak, and the lag, give-back E and drift from the grain budgets.
+
+## 0. Correction (read first): no grains are left behind; whole flights are skipped
+§1–§5 below read the cycle-averaged `.phase` file. Read cycle by cycle from the grain frames, the
+"left-behind" runs do something else. In whole cycles the bed is still on the floor at mid-flight, and in
+the other cycles it flies normally. The average of those cycles looks like "28% of the bottom layer stays
+on the floor". Two examples:
+- 3D μw = 0.25, H = 26 and 3D μ = 0.2, H = 19: an exact 3-cycle pattern. (1) A big flight: the
+  centre of mass rises 2.9 d, and the bed stretches by 0.65 d, since the top rises more than the bottom.
+  (2) The bottom lands, but the stretched bed above keeps falling and packing down through the whole next
+  cycle, so the bottom cannot take off. (3) A small flight, 0.9 d. Then the pattern repeats.
+- 2D μw = 0.3, H = 45, seed 1: one flight every cycle until cycle 67, then the same 3-cycle pattern.
+  Seed 2 flies every cycle throughout. The two "states" are a 1-cycle and a 3-cycle motion of the bed.
+- Deep or soft beds (2D H = 58; 3D H = 36; 2D μw = 0.25, H = 59) skip flights irregularly rather than every
+  third cycle.
+
+So the beds that give nothing back are beds whose motion does not repeat every cycle. This is the
+bouncing-ball route: period doubling, and windows of other periods, as the drive grows. Notes 26 and 29
+met this only above Γ ≈ 3.6. Here it appears at Γ = 3 when wall friction or grain friction is low, or the
+bed is deep or soft. The words "left behind" and "left" in the rest of this note mean this
+cycle-averaged measure. `analysis/left_behind.py` measures the average; a per-cycle measure comes next
+(note 38).
 
 ## 1. What the 3D μ = 0.2 bed does
 | | μ = 0.5 | μ = 0.2 |
