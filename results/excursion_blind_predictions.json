@@ -1,0 +1,18 @@
+{
+ "note": "43",
+ "written": "2026-11-26, before runs/ex43 were run",
+ "rule": "lag = 1.29 * lag_v8 * excursion / gap_ball, with excursion measured in the run (analysis/band_excursion.py) and 1.29 the median of results/band_excursion.json. Law v8 alone is the reference.",
+ "runs": {
+  "e1_G2_k5e5_H66": "Gamma 2, kn 5e5, N 1360",
+  "e2_G2_k1e5_H33": "Gamma 2, kn 1e5, N 680",
+  "e3_G2_k2e5_H22": "Gamma 2, kn 2e5, N 455",
+  "e4_G2.25_k2e5_H66": "Gamma 2.25, kn 2e5, N 1360",
+  "e5_G2_w3_k2e5_H44": "Gamma 2, omega 3, kn 2e5, N 910",
+  "e6_G2_k2e5_H44_muw1": "Gamma 2, kn 2e5, N 910, muw 1",
+  "e7_G2_k2e5_H44_s2": "Gamma 2, kn 2e5, N 910, seed 2 (repeat of gx40 X0.20)",
+  "e8_G3.5_k2e5_H66": "Gamma 3.5, kn 2e5, N 1360"
+ },
+ "common": "2D, W 20, omega 2 unless stated, mu 0.5, muw 0.5 unless stated, e 0.8, 100 cycles, avg_from 60, pstrobe_every 1",
+ "P_blind": "The rule is within x0.8-1.25 of the measured lag in at least 6 of the 8 runs, and its rms log error over the 8 is smaller than law v8's.",
+ "otherwise": "reported as it is"
+}
