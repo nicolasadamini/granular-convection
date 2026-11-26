@@ -1,0 +1,16 @@
+sim/dem N=310 kn=5e5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N310_k5e5
+sim/dem N=620 kn=5e5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N620_k5e5
+sim/dem N=930 kn=5e5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N930_k5e5
+sim/dem N=1240 kn=5e5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N1240_k5e5
+sim/dem3d N=1025 kn=5e5 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N1025_k5e5
+sim/dem3d N=2050 kn=5e5 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N2050_k5e5
+sim/dem3d N=3075 kn=5e5 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N3075_k5e5
+sim/dem3d N=4100 kn=5e5 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N4100_k5e5
+sim/dem N=310 kn=2e6 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N310_k2e6
+sim/dem N=620 kn=2e6 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N620_k2e6
+sim/dem N=930 kn=2e6 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N930_k2e6
+sim/dem N=1240 kn=2e6 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d2_N1240_k2e6
+sim/dem3d N=1025 kn=2e6 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N1025_k2e6
+sim/dem3d N=2050 kn=2e6 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N2050_k2e6
+sim/dem3d N=3075 kn=2e6 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N3075_k2e6
+sim/dem3d N=4100 kn=2e6 Ly=5 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop39/d3_N4100_k2e6

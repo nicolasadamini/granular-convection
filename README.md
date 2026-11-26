@@ -54,6 +54,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/skips.py` | per recorded cycle: skipped or flown, flight height, stretch, free-fall rate g_eff, takeoff delay against an inelastic ball; per run: skipped share, pattern, lag-1 correlation of flight heights → `results/skips.json`, note 38 |
 | `analysis/ball_models.py` | ball on a sinusoidal plate with restitution e, or inelastic with a settle time τ: skipped share, flight-height correlation, height, note 38 |
 | `analysis/drop_test.py` | drop tests (`sim/dem`/`dem3d` with `Gamma=0 drop=h`, `runs/drop38`): impact speed, rebound of the centre of mass and of the bottom half → `results/drop_test.json`, note 38 |
+| `analysis/landing_time.py` | drop-test stopping time vs H/√kn in 2D and 3D (`runs/drop39`); one landing-time threshold against law v8's X rule on `results/landmap.json` → `results/landing_time.json` (predictions: `results/landing_time_predictions.json`), note 39 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
