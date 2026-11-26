@@ -4,7 +4,7 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–43).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–44).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
@@ -83,6 +83,11 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     (6 of 8 within ±25%; law v8 2 of 8). That includes a second seed whose middle moved less, and lagged
     less.
   - Predicting the excursion from the settings is still open.
+- **A driven soft column predicts the excursion (note 44):** the bed is modelled as a 1D chain of layers,
+  with its stiffness taken from drop tests only, driven by the plate only while in contact. It predicts how
+  much the bed's middle outruns its bottom across 86 runs (r = 0.75, 91% within ±18%; at Γ < 3, r = 0.77).
+  It runs 13% high at Γ = 3. Used in note 43's rule, it halves law v8's lag error at Γ < 3 (looked at after
+  the fact, so a blind test is next).
 
 ![summary](results/summary_figure.png)
 
@@ -460,5 +465,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [40](notes/40_landing_threshold_vs_gamma.md) (the sharp/spread threshold is not the same at every Γ: 0.20–0.29 at Γ = 2, and at Γ = 2.5 not a function of X alone; both pre-registered hypotheses fail). →
 [41](notes/41_giveback_per_cycle_and_low_gamma_lag.md) (per cycle, half the lost give-back is lag hidden by averaging; at Γ = 2 deep or soft beds lag ×2 law v8, building up before takeoff). →
 [42](notes/42_what_makes_soft_beds_lag_at_low_gamma.md) (the extra lag builds mostly in flight, as if κ doubled; none of the three pre-registered mechanisms fits all runs). →
-[43](notes/43_lag_follows_the_bed_middle.md) (the wall layer slips by a fixed share of how far the bed's middle moves; that distance, not κ, grows in soft deep beds at Γ = 2; blind test on 8 runs passed).
+[43](notes/43_lag_follows_the_bed_middle.md) (the wall layer slips by a fixed share of how far the bed's middle moves; that distance, not κ, grows in soft deep beds at Γ = 2; blind test on 8 runs passed). →
+[44](notes/44_driven_column_model.md) (a soft column with drop-test stiffness, driven only in contact, predicts the middle's excursion with no fit on shaken runs).
 Code and reproduction: [README.md](README.md).
