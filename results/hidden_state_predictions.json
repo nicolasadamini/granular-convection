@@ -1,0 +1,27 @@
+{
+ "note": "45",
+ "written": "2026-11-26, before any state variable was computed",
+ "question": "Runs with identical settings and different seeds lag, give back and drift differently (note 30: drift rms x1.16; note 43: gx40 X0.20 lag 0.34 vs ex43 e7 lag 0.23). Which measurable state of the bed goes with the difference?",
+ "groups": {
+  "seeds2d (7 settings x 3 seeds)": "blind5_b5_3, b6_1, stiff_k_3e6, depth_w3_g_N400, sweep_s_ref, depth_h_N750, sweep_s_G2.5: original run (as analysis/seed_scatter.py ORIG) + seeds 101, 102",
+  "G2 X0.20 pair": "gx40/g2_k2e5_X0.20 (seed 1) + ex43/e7_G2_k2e5_H44_s2 (seed 2)",
+  "lt muw1 H58 pair": "lt37/lt_2d_muw1_H58_s1, s2",
+  "lt muw0.3 H45 group": "lt37/lt_2d_muw03_H45_s1, s2 + bi37 s3-s8",
+  "3D runs": "left out (packing measures below are 2D)"
+ },
+ "outcomes": "per run: lag = -lag_L, E = E_L, drift_tracked (analysis/lagrangian.one); excursion = max - min of the band's cycle-averaged box-frame displacement (analysis/early_lag.one, as note 43)",
+ "state_variables": {
+  "phi_c, phi_w": "area fraction (sum of pi r^2 of grains whose centre is in the region / region area) at phase 0 of every recorded cycle, averaged; core = 2 d from each wall inward, 20-80% of the bed height; wall = the 2 d bands on each side, same heights",
+  "Z_c, Z_w": "grain-grain contacts per grain (centre distance < r_i + r_j) at phase 0, same regions",
+  "psi6_c, psi6_w": "mean over grains of |psi6| (neighbours: gap < 0.1 d), same regions; 1 = perfect hexagonal order",
+  "H_rest": "2 x mean grain height at phase 0 (N fixed, so it also measures the whole bed's packing)",
+  "U_c": "roll strength: mean net rise per cycle of the core grains (frame 48 minus frame 0)"
+ },
+ "P0_real": "The seed spread of the lag inside a group is real: median over groups of (sd of lag between seeds) / (median block error lag_L_sd) >= 1.5. If this fails, there is nothing for a state variable to explain and the other tests are reported but not read.",
+ "P1_packing": "Looser beds lag more and their middle moves further. Pooled within-group (each group's mean removed) correlation of log lag with phi_c is <= -0.5, and with Z_c is <= -0.5; the same signs hold for log excursion (r <= -0.4).",
+ "P1_pair": "In the G2 X0.20 pair, the run with the larger excursion (gx40, 0.95 against 0.68) has the lower phi_c and the lower Z_c.",
+ "P2_order": "More ordered beds lag less: pooled within-group correlation of log lag with psi6_c <= -0.4.",
+ "P3_roll": "Seed differences in drift are mostly lag differences, not give-back differences: pooled within-group correlation of drift with -lag is >= 0.6. (If instead drift follows U_c and not lag, the hidden state is the roll, not the landing.)",
+ "exploratory": "every other pairing (wall-band variables, E, H_rest, U_c) is reported but counts as exploratory; a variable found here must pass a later test on new seeds",
+ "otherwise": "reported as it is"
+}
