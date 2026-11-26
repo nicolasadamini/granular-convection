@@ -1,0 +1,10 @@
+{
+ "note": "42",
+ "written": "2026-11-26, before splitting the motion",
+ "question": "At Gamma = 2, in deep soft beds (runs/gx40 g2_k2e5 X >= 0.20), the wall layer sinks relative to the bulk from about 20 deg to 90 deg while the bed's bottom is still on the plate (note 41). Which part moves?",
+ "measure": "From the .pstrobe frames, box frame, grains picked as lagrangian.one (20-80% of the bed height at phase 0): mean vertical displacement since phase 0 of the wall grains (w) and of all grains in the band (b), at 90 deg; D_L = w - b. Compared with the stiff Gamma = 2 bed (lagr2d/sweep_s_G2). Wall contacts (.wallc) over the same heights and phases: share sliding, and the sign of the wall's vertical force on the grains.",
+ "M_a_held_wall": "The bulk rises (dilates) and the wall holds its layer: b > 0, |w| < |D_L|/3; wall contacts mostly stuck, wall force on the grains downward. Prior 0.40.",
+ "M_b_wall_slides": "The wall layer slides down, the bulk stays: |b| < |D_L|/3, w < 0; sliding contacts with the wall force on the grains upward. Prior 0.25.",
+ "M_c_compaction": "Both sink (the bed is still compacting after the previous landing), the wall layer more: b < 0 and w < b. Prior 0.35.",
+ "otherwise": "reported as it is"
+}
