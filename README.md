@@ -58,6 +58,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/gamma_threshold.py` | landing type by the floor load's rise time (Γ-independent), lag, give-back and drift for `runs/gx40` (Γ = 2, 2.5, 3) → `results/gamma_threshold.json` (predictions: `results/gamma_threshold_predictions.json`), note 40 |
 | `analysis/cycle_giveback.py` | per-cycle lag and give-back, the give-back with each cycle's lag measured on its own (E_agg) → `results/cycle_giveback.json`, note 41 |
 | `analysis/flight_gap.py` | measured flight gap vs the inelastic ball's, lag vs law v8's lag → `results/flight_gap.json`, note 41 |
+| `analysis/early_lag.py` | wall-layer vs bulk displacement in the box frame before takeoff, the bed's stretch, lag in excess of law v8 → `results/early_lag.json`, note 42 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |

@@ -73,7 +73,7 @@ tests covered this corner (Γ = 2, X ≥ 0.15).
 - The measured gap (the bed's bottom) is 0.64–1.01 times the ball's everywhere. The Γ = 2 beds that lag
   twice as much do not fly higher.
 
-**It builds up before the bed leaves the plate.** D_L is the wall grains' sinking relative to the bulk
+**Part of it builds up before the bed leaves the plate** (most of it in flight, note 42). D_L is the wall grains' sinking relative to the bulk
 (×100 d), at phases 0°, 45°, 90°, 135°, 180°, 225° and 270°. The gap is in brackets (×100 d).
 
 | run | 0° | 45° | 90° | 135° | 180° | 225° | 270° |
@@ -84,7 +84,8 @@ tests covered this corner (Γ = 2, X ≥ 0.15).
 
 - In the stiff bed the wall layer starts sinking only once the gap has opened.
 - In the soft deep beds it sinks from about 20° on, while the bottom is still within 0.1 d of the plate.
-  By 90°, a third of the lag is already there.
+  By 90°, 14–25% of the lag is already there. (Correction, note 42: I first wrote "a third". Most of the
+  extra lag builds during the flight, at about twice the stiff bed's rate.)
 - It gives back little at landing.
 
 The bed's height (top minus bottom) does not show a clear extra expansion over those phases, so the
