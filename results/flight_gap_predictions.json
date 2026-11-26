@@ -1,0 +1,9 @@
+{
+ "note": "41",
+ "written": "2026-11-26, after seeing that law v8's lag is x1.1-2.2 too small in the deep or soft runs of runs/gx40 at Gamma = 2-2.5, before any flight gap was measured",
+ "idea": "Law v8's lag is 0.89*kappa*g(Gamma)*A*(H/30)^0.25, where g(Gamma)*A is the largest bed-plate gap of a completely inelastic ball. If the lag is set by the bed's actual flight, then lag/lag_v8 equals gap/gap_ball, where gap is the measured largest gap between the bed's bottom (5th percentile of grain heights, box frame) and its rest height, averaged over cycles.",
+ "runs": "runs/gx40 and the Gamma = 3 sets with consecutive cycles (quick, q36, b37, lt37, bi37, v36), mu >= 0.3 (mu = 0.1-0.2 change the give-back, not the flight; kept out as in note 36).",
+ "P_gap": "Over these runs, log(lag/lag_v8) and log(gap/gap_ball) correlate with r >= 0.7, and (lag/lag_v8)/(gap/gap_ball) lies within x0.8-1.25 of its median in at least 80% of runs.",
+ "if_pass": "The landing constants are not needed to explain the extra drift of deep, soft or low-Gamma beds: they fly higher than an inelastic ball, so they lag more. The open problem becomes predicting the bed's flight from its settings.",
+ "if_fail": "The extra lag is not from a higher flight; report as it is."
+}
