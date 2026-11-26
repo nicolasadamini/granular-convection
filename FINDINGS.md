@@ -4,7 +4,7 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–44).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–45).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
@@ -88,6 +88,14 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   much the bed's middle outruns its bottom across 86 runs (r = 0.75, 91% within ±18%; at Γ < 3, r = 0.77).
   It runs 13% high at Γ = 3. Used in note 43's rule, it halves law v8's lag error at Γ < 3 (looked at after
   the fact, so a blind test is next).
+- **Same settings, different runs: the hidden variable is the flight (note 45):**
+  - Between seeds the lag barely differs; the give-back does.
+  - Packing, contacts and order do not explain the differences, and compaction is a trace of past high
+    flights.
+  - What differs is how high the bed flies. Per cycle, lag and drift follow the flight height (r up to
+    0.94), with a lag per unit of flight set by the wall friction.
+  - The Γ = 2 pair of note 43 is one seed flying 1.4 times higher.
+  - Next: what sets the flight-height distribution.
 
 ![summary](results/summary_figure.png)
 
@@ -466,5 +474,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [41](notes/41_giveback_per_cycle_and_low_gamma_lag.md) (per cycle, half the lost give-back is lag hidden by averaging; at Γ = 2 deep or soft beds lag ×2 law v8, building up before takeoff). →
 [42](notes/42_what_makes_soft_beds_lag_at_low_gamma.md) (the extra lag builds mostly in flight, as if κ doubled; none of the three pre-registered mechanisms fits all runs). →
 [43](notes/43_lag_follows_the_bed_middle.md) (the wall layer slips by a fixed share of how far the bed's middle moves; that distance, not κ, grows in soft deep beds at Γ = 2; blind test on 8 runs passed). →
-[44](notes/44_driven_column_model.md) (a soft column with drop-test stiffness, driven only in contact, predicts the middle's excursion with no fit on shaken runs).
+[44](notes/44_driven_column_model.md) (a soft column with drop-test stiffness, driven only in contact, predicts the middle's excursion with no fit on shaken runs) →
+[45](notes/45_same_settings_different_runs.md) (seeds differ by how high the bed flies, not by its packing; per cycle the lag follows the flight).
 Code and reproduction: [README.md](README.md).

@@ -63,6 +63,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/band_excursion.py` | lag vs the excursion of the bed's middle → `results/band_excursion.json`, note 43 |
 | `analysis/excursion_blind.py` | blind test of the excursion rule on `runs/ex43` → `results/excursion_blind.json`, note 43 |
 | `sim/chain.c` + `analysis/column_model.py` | 1D chain of layers on the plate (repulsive spring–dashpot contacts), calibrated on the 2D drop tests, predicts the middle's excursion over the bottom's → `results/column_model.json`, note 44 |
+| `analysis/hidden_state.py` | same settings, different seeds: packing, contacts, order and flight height against lag and give-back → `results/hidden_state.json`, note 45 |
+| `analysis/compaction_time.py` | does compaction lead or follow the give-back, cycle by cycle in `runs/bi37` → `results/compaction_time.json`, note 45 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
