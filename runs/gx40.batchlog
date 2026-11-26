@@ -1,0 +1,12 @@
+sim/dem N=455 kn=2e5 Gamma=3 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g3_k2e5_X0.10
+sim/dem N=680 kn=2e5 Gamma=3 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g3_k2e5_X0.15
+sim/dem N=455 kn=2e5 Gamma=2.5 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2.5_k2e5_X0.10
+sim/dem N=680 kn=2e5 Gamma=2.5 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2.5_k2e5_X0.15
+sim/dem N=910 kn=2e5 Gamma=2.5 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2.5_k2e5_X0.20
+sim/dem N=1360 kn=2e5 Gamma=2.5 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2.5_k2e5_X0.30
+sim/dem N=680 kn=2e5 Gamma=2 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2_k2e5_X0.15
+sim/dem N=910 kn=2e5 Gamma=2 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2_k2e5_X0.20
+sim/dem N=1360 kn=2e5 Gamma=2 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2_k2e5_X0.30
+sim/dem N=1815 kn=2e5 Gamma=2 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2_k2e5_X0.40
+sim/dem N=1080 kn=5e5 Gamma=2.5 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2.5_k5e5_X0.15
+sim/dem N=1435 kn=5e5 Gamma=2.5 W=20 omega=2 mu=0.5 muw=0.5 e=0.8 ew=0.8 polyd=0.1 cycles=100 avg_from=60 pstrobe_every=1 seed=1 out=runs/gx40/g2.5_k5e5_X0.20

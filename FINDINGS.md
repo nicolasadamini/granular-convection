@@ -4,7 +4,7 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–39).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–40).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
@@ -62,6 +62,10 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   2D bed at the same H/√kn. The prediction that one stopping-time threshold sorts both (written before the
   runs) failed. It put X*_3D at 0.083, just under the measured 0.084–0.116, and it misclassified 8 landings
   against law v8's 2. Only the depth-dependent part of the stop matters, which is X itself.
+- **The landing threshold depends on Γ (note 40):** law v8 uses X* = 0.12 (2D) at every Γ, but it was only
+  measured at Γ = 3. At Γ = 2 beds land sharp up to X = 0.20 (threshold 0.20–0.29). At Γ = 2.5, X alone
+  does not sort them: at equal X the deeper, stiffer bed spreads first. Both the law v8 rule and a
+  rest-window rule written before the runs fail. Law v8 overestimates the drift of low-Γ deep or soft beds.
 
 ![summary](results/summary_figure.png)
 
@@ -435,5 +439,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [36](notes/36_giveback_and_grain_friction.md) (wall friction switched off by phase window: the give-back does not need it, and wall friction at the stop opposes it; floor friction and restitution do not matter; grain friction μ < 0.3 raises the give-back in 2D but makes the 3D bed skip flights and kills it there).
 [37](notes/37_left_behind_landing.md) (beds that skip flights, often in a 3-cycle pattern at Γ = 3, give nothing back; low wall or grain friction and depth cause it; a rule fitted with wall friction fails blind; one setting shows both the 1-cycle and the 3-cycle motion) →
 [38](notes/38_skipped_flights_bouncing_bed.md) (free fall in flight, so no wall-drag Γ; skips follow late landings; all beds remember the previous flight; drop test: the rebound does not separate the skippers; their earlier takeoff does). →
-[39](notes/39_reasoning_and_landing_time.md) (reasoning pass over law v8's fitted numbers; one landing-time threshold for 2D and 3D, predicted before the runs, fails: the 3D bed stops 1.5 times more slowly, but that does not reach the measured 3D threshold).
+[39](notes/39_reasoning_and_landing_time.md) (reasoning pass over law v8's fitted numbers; one landing-time threshold for 2D and 3D, predicted before the runs, fails: the 3D bed stops 1.5 times more slowly, but that does not reach the measured 3D threshold). →
+[40](notes/40_landing_threshold_vs_gamma.md) (the sharp/spread threshold is not the same at every Γ: 0.20–0.29 at Γ = 2, and at Γ = 2.5 not a function of X alone; both pre-registered hypotheses fail).
 Code and reproduction: [README.md](README.md).
