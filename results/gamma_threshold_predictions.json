@@ -1,0 +1,11 @@
+{
+ "written": "2026-11-26, before the runs in runs/gx40 were started (they did not exist when this was committed)",
+ "question": "Does the sharp/spread landing threshold X* = H*omega/sqrt(kn) depend on Gamma? Law v8 uses X* = 0.12 (2D) at every Gamma, but it was only measured at Gamma = 3 (note 22).",
+ "hypotheses": {
+  "H0_law_v8": "X* = 0.12 at Gamma = 2, 2.5 and 3: runs at X >= 0.15 land spread at every Gamma.",
+  "H1_rest_window": "X* grows as Gamma falls: X* >= 0.2 at Gamma = 2.5 and >= 0.3 at Gamma = 2, so runs at X = 0.15-0.20 land sharp there. Reasons: an inelastic ball rests on the plate 93 degrees before the next takeoff at Gamma = 2, 51 at 2.5, 18 at 3; and at lower Gamma the bed lands while the plate accelerates upward (about 1.8 g at Gamma = 2), which loads the floor faster."
+ },
+ "classifier": "Gamma-independent, calibrated on the 92 kn >= 5e5 Gamma = 3 runs of results/landmap.json before these runs: rise = (bin of the floor-load peak - bin where the floor load first exceeds half its cycle mean) mod 48, from the .phase file. Sharp if rise <= 6 bins, spread if rise >= 11, between otherwise. At Gamma = 3 this gives sharp 3-6 for all 56 sharp runs and 11-19 for all 25 spread runs. Secondary outcome: give-back E (mid band) against the local law E_loc (note 34).",
+ "runs": "runs/gx40, 2D, W = 20, omega = 2, mu = muw = 0.5, e = ew = 0.8, polyd = 0.1, 100 cycles, avg_from = 60, pstrobe_every = 1, seed 1. kn = 2e5: Gamma = 3 at X = 0.10, 0.15 (controls: expect sharp, spread); Gamma = 2.5 at X = 0.10, 0.15, 0.20, 0.30; Gamma = 2 at X = 0.15, 0.20, 0.30, 0.40. kn = 5e5: Gamma = 2.5 at X = 0.15, 0.20 (same X, stiffer grains).",
+ "decision": "H0 holds if, at Gamma = 2 and 2.5, the runs with measured X >= 0.15 are spread (or between). H1 holds if the runs at X = 0.15-0.20 are sharp at both Gamma = 2 and 2.5. Anything else is reported as it is."
+}
