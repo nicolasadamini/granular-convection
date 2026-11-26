@@ -1,0 +1,9 @@
+{
+ "note": "43",
+ "written": "2026-11-26, after seeing in 5 runs (stiff and soft Gamma = 2, q_ref) that the middle of a soft deep bed moves up to 2.3 x its bottom's gap; before computing it on the other runs",
+ "idea": "The wall layer's slide is set by how far the bed's middle moves past the walls in flight, not by the bottom's gap that law v8's g(Gamma)*A stands for.",
+ "measure": "excursion = largest minus smallest box-frame displacement of the band's grains (20-80% of the bed height at phase 0) over the cycle-averaged curve (.pstrobe). Compared with gap_ball = g(Gamma)*A (law v8).",
+ "runs": "2D, mu >= 0.3, muw >= 0.5: gx40, quick, q36, b37, lt37, bi37, lagr2d (as in results/wall_pull.json), leaving out lagr2d/stiff_k_3e6 (period-2 run sampled every 4th cycle, note 27).",
+ "P_excursion": "log(lag/lag_v8) and log(excursion/gap_ball) correlate with r >= 0.6, and (lag/lag_v8)/(excursion/gap_ball) lies within x0.8-1.25 of its median in at least 80% of the runs, including all gx40 Gamma = 2 runs.",
+ "otherwise": "reported as it is"
+}
