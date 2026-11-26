@@ -1,0 +1,11 @@
+{
+ "note": "41",
+ "written": "2026-11-26, before any per-cycle give-back was computed",
+ "question": "When a bed gives back less than the local law (E/E_loc low), is the loss spread evenly over every landing, or concentrated in some cycles (the ones following a high flight or a late landing)?",
+ "measure": "Per recorded cycle: D_L(phase) of the wall grains (lagrangian.one's definition, one cycle); lag_c = largest drop of D_L within the cycle (non-periodic); E_c = (drift_c - lag_c)/(-lag_c); the cycle's flight rise and skipped flag from skips.cycles. Runs: runs/gx40 (Gamma = 2, 2.5, 3; every cycle recorded) and the Gamma = 3 sets of skips.json with consecutive cycles (quick, q36, b37, lt37, bi37, v36).",
+ "noise_reference": "Runs with E/E_loc >= 0.8 give the per-cycle scatter of E_c due to measurement alone (sd_ref).",
+ "H_cycles": "Loss concentrated in some cycles. In runs with E/E_loc < 0.5, the per-cycle sd of E_c is at least 1.5 x sd_ref, and E_c correlates with the rise of the same or previous cycle with |r| >= 0.4 in at least half of those runs.",
+ "H_every_landing": "Loss spread evenly. In runs with E/E_loc < 0.5, the sd of E_c is below 1.5 x sd_ref, and |r| < 0.4 with the rise of the same and previous cycle in most of them.",
+ "otherwise": "reported as it is",
+ "why_it_matters": "H_cycles: the landing constants (X*, spread factor 0.75) are a dynamical effect of the bed's cycle-to-cycle motion, to be derived from a bouncing-bed map. H_every_landing: they are a property of each impact, to be derived from how the impact spreads through the bed."
+}
