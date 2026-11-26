@@ -59,6 +59,9 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/cycle_giveback.py` | per-cycle lag and give-back, the give-back with each cycle's lag measured on its own (E_agg) → `results/cycle_giveback.json`, note 41 |
 | `analysis/flight_gap.py` | measured flight gap vs the inelastic ball's, lag vs law v8's lag → `results/flight_gap.json`, note 41 |
 | `analysis/early_lag.py` | wall-layer vs bulk displacement in the box frame before takeoff, the bed's stretch, lag in excess of law v8 → `results/early_lag.json`, note 42 |
+| `analysis/wall_pull.py` | wall normal force in flight, slip profile across the width → `results/wall_pull.json`, note 43 |
+| `analysis/band_excursion.py` | lag vs the excursion of the bed's middle → `results/band_excursion.json`, note 43 |
+| `analysis/excursion_blind.py` | blind test of the excursion rule on `runs/ex43` → `results/excursion_blind.json`, note 43 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
