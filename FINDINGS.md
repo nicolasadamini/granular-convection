@@ -65,7 +65,7 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
 - **The landing threshold depends on Γ (note 40):** law v8 uses X* = 0.12 (2D) at every Γ, but it was only
   measured at Γ = 3. At Γ = 2 beds land sharp up to X = 0.20 (threshold 0.20–0.29). At Γ = 2.5, X alone
   does not sort them: at equal X the deeper, stiffer bed spreads first. Both the law v8 rule and a
-  rest-window rule written before the runs fail. Law v8 gives back too much for low-Γ deep or soft beds (but see note 41).
+  rest-window rule written before the runs fail. Law v8's give-back is off for low-Γ deep or soft beds, and so is their lag (note 41): their drift is up to ×2 law v8's.
 - **Half the "lost give-back" is hidden lag; law v8 fails at Γ = 2 for deep or soft beds (note 41):**
   - In beds whose cycles differ, averaging over cycles hides part of the lag. Measured per cycle, they
     give back about half as much as regular beds, not a tenth.

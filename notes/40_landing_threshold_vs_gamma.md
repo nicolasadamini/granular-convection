@@ -65,8 +65,10 @@ the give-back are not the same switch.
 
 ## 3. What this changes
 - **Law v8's landing rule is wrong away from Γ = 3.** At Γ = 2 it calls beds with X = 0.12–0.2 spread.
-  They land sharp and give back about half of what the local law gives. So law v8 makes their drift too
-  large. That concerns low-Γ, deep or soft beds, a small part of the settings the law covers. The direction
+  They land sharp and give back about half of what the local law gives. (Correction, note 41: I first wrote
+  that law v8 therefore makes their drift too large. Measured directly, their drift is larger than law v8's,
+  up to ×2, because their lag is up to twice law v8's.) That concerns low-Γ, deep or soft beds, a small part
+  of the settings the law covers. The direction
   (the threshold rises as Γ falls) is the one the rest-window argument gave, but neither hypothesis passed
   as written.
 - **No derived constant comes out of it.** The threshold is a function of Γ, not one number, and at
