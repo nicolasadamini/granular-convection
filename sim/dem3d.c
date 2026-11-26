@@ -43,6 +43,7 @@ static CList *cold, *cnew;
 static double W = 20, Ly = 5, Gam = 3.0, om = 2.0, mu = 0.5, muw = 0.5, e_pp = 0.8, e_w = 0.8;
 static double kn = 5e5, ktr = 2.0 / 7.0, polyd = 0.1, g = 1.0, Hbin = 1.0, tcdiv = 30.0;
 static double e_floor = -1, mu_floor = -1;
+static double drop_h = 0;   /* > 0: after settling, lift every grain by drop_h (drop test; use with Gamma=0) */
 static double Rc = 0;   /* > 0: cylinder of radius Rc (axis at x = y = Rc) instead of the slab; no periodic depth */
 
 static int ncx, ncy, ncz, *head, *nxt;
@@ -263,7 +264,7 @@ static void set_param(const char *kv) {
     if (sscanf(kv, "%63[^=]=%lf", k, &v) != 2) return;
 #define P(name, var) if (!strcmp(k, name)) { var = v; return; }
     P("W", W) P("Ly", Ly) P("Gamma", Gam) P("omega", om) P("mu", mu) P("muw", muw) P("e", e_pp) P("ew", e_w)
-    P("R", Rc) P("kn", kn) P("polyd", polyd) P("Hbin", Hbin) P("tcdiv", tcdiv) P("muf", mu_floor) P("ef", e_floor)
+    P("R", Rc) P("kn", kn) P("polyd", polyd) P("Hbin", Hbin) P("tcdiv", tcdiv) P("muf", mu_floor) P("ef", e_floor) P("drop", drop_h)
 #undef P
 }
 
@@ -343,6 +344,7 @@ int main(int argc, char **argv) {
                 "Hbin %g\nNPH %d\nNYB %d\nmuf %g\nef %g\nmass %g\nR %g\n",
             N, N, W, Ly, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, dt, spc, ncyc, avg_from, seed, Hbin,
             NPH, NYB, mu_floor, e_floor, mass, Rc);
+    if (drop_h > 0) fprintf(fm, "drop %g\n", drop_h);           /* only when set: default meta unchanged */
     fprintf(fm, "radii");
     for (int i = 0; i < N; i++) fprintf(fm, " %.6f", r[i]);
     fprintf(fm, "\n"); fclose(fm);
@@ -355,6 +357,8 @@ int main(int argc, char **argv) {
         }
         step();
     }
+    if (drop_h > 0)                 /* drop test: the settled bed starts drop_h above its rest position, at rest */
+        for (int i = 0; i < N; i++) { z[i] += drop_h; vx[i] = vy[i] = vz[i] = wx[i] = wy[i] = wz[i] = 0; }
     snprintf(fn, sizeof fn, "%s.strobe", prefix); FILE *fs = fopen(fn, "wb");
     snprintf(fn, sizeof fn, "%s.log", prefix); FILE *fl = fopen(fn, "w");
     FILE *fps = NULL;

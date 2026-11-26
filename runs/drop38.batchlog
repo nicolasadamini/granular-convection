@@ -1,0 +1,46 @@
+sim/dem N=1200 W=20 mu=0.5 muw=0.25 e=0.8 ew=0.8 kn=8e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/l2_m025_N1200_k8e6_d1
+sim/dem N=1200 W=20 mu=0.5 muw=0.25 e=0.8 ew=0.8 kn=8e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/l2_m025_N1200_k8e6_d2
+sim/dem N=600 W=20 mu=0.5 muw=0.25 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/l2_m025_N600_k2e6_d1
+sim/dem N=600 W=20 mu=0.5 muw=0.25 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/l2_m025_N600_k2e6_d2
+sim/dem N=1200 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/l2_m05_N1200_k2e6_d1
+sim/dem N=1200 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/l2_m05_N1200_k2e6_d2
+sim/dem3d N=1000 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu02N1000_d1
+sim/dem3d N=1000 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu02N1000_d2
+sim/dem3d N=2050 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=4e+06 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu02k4e6_d1
+sim/dem3d N=2050 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=4e+06 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu02k4e6_d2
+sim/dem3d N=2050 W=20 mu=0.2 muw=1 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu02muw1_d1
+sim/dem3d N=2050 W=20 mu=0.2 muw=1 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu02muw1_d2
+sim/dem3d N=2050 W=20 mu=0.3 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu03_d1
+sim/dem3d N=2050 W=20 mu=0.3 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu03_d2
+sim/dem3d N=2050 W=20 mu=0.8 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu08_d1
+sim/dem3d N=2050 W=20 mu=0.8 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu08_d2
+sim/dem N=930 W=20 mu=0.5 muw=0.3 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/bi_2d_muw03_H45_d1
+sim/dem N=930 W=20 mu=0.5 muw=0.3 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/bi_2d_muw03_H45_d2
+sim/dem N=930 W=20 mu=0.5 muw=0.3 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/lt_2d_muw03_H45_d1
+sim/dem N=930 W=20 mu=0.5 muw=0.3 e=0.8 ew=0.8 kn=2e+06 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/lt_2d_muw03_H45_d2
+sim/dem N=1200 W=20 mu=0.5 muw=1 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/lt_2d_muw1_H58_d1
+sim/dem N=1200 W=20 mu=0.5 muw=1 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/lt_2d_muw1_H58_d2
+sim/dem3d N=2730 W=20 mu=0.5 muw=0.25 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/lt_3d_muw025_H24_d1
+sim/dem3d N=2730 W=20 mu=0.5 muw=0.25 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/lt_3d_muw025_H24_d2
+sim/dem3d N=4100 W=20 mu=0.5 muw=1 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/lt_3d_muw1_H36_d1
+sim/dem3d N=4100 W=20 mu=0.5 muw=1 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/lt_3d_muw1_H36_d2
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.5 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/e05_d1
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.5 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/e05_d2
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.95 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/e095_d1
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.95 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/e095_d2
+sim/dem N=600 W=20 mu=0.1 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/mu01_d1
+sim/dem N=600 W=20 mu=0.1 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/mu01_d2
+sim/dem N=600 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/mu02_d1
+sim/dem N=600 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/mu02_d2
+sim/dem N=600 W=20 mu=0.3 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/mu03_d1
+sim/dem N=600 W=20 mu=0.3 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/mu03_d2
+sim/dem N=600 W=20 mu=0.8 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/mu08_d1
+sim/dem N=600 W=20 mu=0.8 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/mu08_d2
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=9.555 seed=1 out=runs/drop38/w14_ref_d1
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=9.555 seed=2 out=runs/drop38/w14_ref_d2
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q_ref_d1
+sim/dem N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q_ref_d2
+sim/dem3d N=2050 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu02_d1
+sim/dem3d N=2050 W=20 mu=0.2 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu02_d2
+sim/dem3d N=2050 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=1 out=runs/drop38/q3d_mu05_d1
+sim/dem3d N=2050 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 kn=500000 polyd=0.1 Ly=5 R=0 Gamma=0 omega=8 cycles=8 avg_from=0 pstrobe_every=1 drop=4.682 seed=2 out=runs/drop38/q3d_mu05_d2

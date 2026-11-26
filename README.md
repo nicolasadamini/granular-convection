@@ -11,8 +11,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 ## Layout
 | path | what |
 |---|---|
-| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder; phase × height accumulators; `.wallc` stuck/sliding wall contacts |
-| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17) |
+| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder, drop test (`drop=h`); phase × height accumulators; `.wallc` stuck/sliding wall contacts |
+| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17); `drop=h` drop test (note 38) |
 | `sim/batch.py` | runs many configurations in parallel (resumable); `--sim dem3d` for 3D |
 | `analysis/lib.py` | loaders; roll flux Ψ; wall-layer drift; stroboscopic velocity fields |
 | `analysis/field.py`, `phase.py`, `phasemap.py` | field plots, phase-resolved wall forces and slip |
@@ -51,6 +51,9 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/muwH_test.py` | the μw·H lag test (predictions in `results/muwH_predictions.json`) → `results/muwH_test.json`, note 35 |
 | `analysis/friction_windows.py` | quick runs grouped by setting (wall-friction windows, μ, floor, e): lag, give-back, drift, give-back by height → `results/friction_windows*.json`, note 36 |
 | `analysis/left_behind.py` | per run: share of the bottom layer left on the floor in flight, floor load in late flight, impact bin and peak, lag, E, drift → `results/left_behind.json` (predictions: `results/left_predictions.json`), note 37 |
+| `analysis/skips.py` | per recorded cycle: skipped or flown, flight height, stretch, free-fall rate g_eff, takeoff delay against an inelastic ball; per run: skipped share, pattern, lag-1 correlation of flight heights → `results/skips.json`, note 38 |
+| `analysis/ball_models.py` | ball on a sinusoidal plate with restitution e, or inelastic with a settle time τ: skipped share, flight-height correlation, height, note 38 |
+| `analysis/drop_test.py` | drop tests (`sim/dem`/`dem3d` with `Gamma=0 drop=h`, `runs/drop38`): impact speed, rebound of the centre of mass and of the bottom half → `results/drop_test.json`, note 38 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |

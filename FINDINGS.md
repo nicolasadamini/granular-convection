@@ -4,7 +4,7 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–37).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–38).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
@@ -49,6 +49,14 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
   the edge the bed switches in bursts between the 1-cycle and 3-cycle motion. Over 280 cycles the averages
   are still set by the settings (seed spread ×1.09), but a 40-cycle quick run can catch a burst (drift
   ×1.8 off).
+- **Skipped flights (note 38):** the flying bed's centre of mass falls freely (g_eff = 1.00), so wall drag
+  does not lower an effective Γ. A skip follows a flight that lands 80–160° late. Every bed at Γ = 3 has a
+  cycle-to-cycle memory (consecutive flight heights correlate at about −0.5), which an inelastic ball
+  needing 40–60° to settle reproduces and a ball with restitution does not. A new drop test (`drop=h`)
+  shows every bed rebounds like a spring (0.2–0.4 of its impact speed), but the beds that skip rebound no
+  more than the others. What separates them is the takeoff. Beds that do not skip mostly leave 3.5–14° later
+  than an inelastic ball. Beds that skip leave on time or early. That is a measurement in the run, not yet a
+  prediction from the settings.
 
 ![summary](results/summary_figure.png)
 
@@ -420,5 +428,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [34](notes/34_theory_attempt.md) (theory attempt: the give-back is local, (kept)/(given back) = z·Aω/13.5, the same in 2D and 3D; law v8's 29 and 1.25 are its mean over the bed's middle; it predicts the wall speed's height profile; ℓ0 and κ(μw) still fitted) →
 [35](notes/35_stop_timing_and_muwH.md) (the stop does not travel at a fixed speed and the give-back starts before it: ℓ0 not from the stop; the lag is not a function of μw·H, so not friction-limited; a deep low-friction bed keeps its bottom on the floor and gives back nothing; short 100-cycle runs that record every cycle measure as well as long ones).
 [36](notes/36_giveback_and_grain_friction.md) (wall friction switched off by phase window: the give-back does not need it, and wall friction at the stop opposes it; floor friction and restitution do not matter; grain friction μ < 0.3 raises the give-back in 2D but makes the 3D bed skip flights and kills it there).
-[37](notes/37_left_behind_landing.md) (beds that skip flights, often in a 3-cycle pattern at Γ = 3, give nothing back; low wall or grain friction and depth cause it; a rule fitted with wall friction fails blind; one setting shows both the 1-cycle and the 3-cycle motion).
+[37](notes/37_left_behind_landing.md) (beds that skip flights, often in a 3-cycle pattern at Γ = 3, give nothing back; low wall or grain friction and depth cause it; a rule fitted with wall friction fails blind; one setting shows both the 1-cycle and the 3-cycle motion) →
+[38](notes/38_skipped_flights_bouncing_bed.md) (free fall in flight, so no wall-drag Γ; skips follow late landings; all beds remember the previous flight; drop test: the rebound does not separate the skippers; their earlier takeoff does).
 Code and reproduction: [README.md](README.md).

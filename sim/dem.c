@@ -47,6 +47,7 @@ static double Hbin = 1.0;      /* height bin size */
 static double rough_floor = 0; /* unused placeholder */
 static double rwall = 0;       /* rough walls: radius of fixed half-grains centred on each wall line, touching (0 = flat) */
 static double e_floor = -1; /* floor restitution (default = ew) */
+static double drop_h = 0;   /* > 0: after settling, lift every grain by drop_h (drop test; use with Gamma=0) */
 static double mu_floor = -1; /* floor friction (default = muw) */
 static double Ifac = 1.0; /* multiplies moment of inertia (large = no spin) */
 static double tcdiv = 30.0; /* time steps per collision time */
@@ -351,7 +352,7 @@ static void usage_set(const char *kv) {
 #define P(name, var) if (!strcmp(k, name)) { var = v; return; }
     P("W", W) P("Gamma", Gam) P("omega", om) P("mu", mu) P("muw", muw) P("e", e_pp) P("ew", e_w)
     P("kn", kn) P("polyd", polyd) P("D", D_intr) P("rhoI", rho_intr) P("yI", y_intr0)
-    P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac) P("rwall", rwall)
+    P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac) P("rwall", rwall) P("drop", drop_h)
 #undef P
     if (!strcmp(k, "periodic")) { periodic = (int)v; return; }
     if (!strcmp(k, "rough")) { rough_floor = v; return; }
@@ -457,6 +458,7 @@ int main(int argc, char **argv) {
             N, Nsmall, W, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, D_intr, rho_intr,
             periodic, wall_tilt, dt, spc, ncyc, avg_from, seed, Hbin, NPH, NYB, wph1, wph2, mu_floor, e_floor, rwall, Ifac);
     if (pnph != NPH) fprintf(fm, "pnph %d\n", pnph);                /* only when set: default meta unchanged */
+    if (drop_h > 0) fprintf(fm, "drop %g\n", drop_h);
     fprintf(fm, "radii");
     for (int i = 0; i < N; i++) fprintf(fm, " %.6f", r[i]);
     fprintf(fm, "\n");
@@ -475,6 +477,8 @@ int main(int argc, char **argv) {
             x[i] += vx[i] * dt; y[i] += vy[i] * dt;
         }
     }
+    if (drop_h > 0)                 /* drop test: the settled bed starts drop_h above its rest position, at rest */
+        for (int i = 0; i < N; i++) { y[i] += drop_h; vx[i] = vy[i] = w[i] = 0; }
 
     snprintf(fn, sizeof fn, "%s.strobe", prefix);
     FILE *fs = fopen(fn, "wb");
