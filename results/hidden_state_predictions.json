@@ -23,5 +23,7 @@
  "P2_order": "More ordered beds lag less: pooled within-group correlation of log lag with psi6_c <= -0.4.",
  "P3_roll": "Seed differences in drift are mostly lag differences, not give-back differences: pooled within-group correlation of drift with -lag is >= 0.6. (If instead drift follows U_c and not lag, the hidden state is the roll, not the landing.)",
  "exploratory": "every other pairing (wall-band variables, E, H_rest, U_c) is reported but counts as exploratory; a variable found here must pass a later test on new seeds",
- "otherwise": "reported as it is"
+ "otherwise": "reported as it is",
+ "P4_time_added": "2026-11-26, after the run-level results (give-back, not lag, differs between seeds; looser beds give back less) and before this test",
+ "P4_time": "Cause or symptom? In bi37 (6 seeds x 300 cycles, every cycle recorded), per cycle: Hmin_c = 2 x the lowest mean grain height over the cycle's 48 bins (how compact the bed gets), drift_c and skipped_c. Within each run, standardise and pool. If compaction causes the give-back, corr(Hmin_c, drift_{c+k}) is more negative for k = +1..+3 (compaction now, drift later) than for k = -3..-1 (drift now, compaction later), by at least 0.1 in the mean over k. If it is a symptom, the reverse."
 }
