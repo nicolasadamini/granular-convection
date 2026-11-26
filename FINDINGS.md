@@ -4,11 +4,12 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–46).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–47).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
-- **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
+- **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25 (replaced with zero fitted parameters in notes 46–47 by
+  `1.00 · κ_E(μw, μ) · f_ode(H, μw, μ, Γ) · g(Γ) · A`, beating law v8 on all 139 runs and `blind6`);
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
-  (H·ω/√kn above 0.12 in 2D, 0.09 in 3D);
+  (H·ω/√kn above `X*(Γ, D) = 0.247/(Γ − 1)` in 2D, `0.188/(Γ − 1)` in 3D; note 47);
 - **the drift:** −lag × (1 − share).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
@@ -107,6 +108,23 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     beats the 3-parameter fitted κ(μw) (`blind6` rms ×1.23–1.24 vs ×1.25).
   - Open: the corner μw ≈ 3μ is rounded by fluctuating neighbour counts, and 3D saturates lower (~0.37) than
     1/2 at μw ≥ 1.0.
+- **Fourth constant derived (`(H/30)^0.25` + `0.89`) and fifth constant's 2D/3D ratio + `Γ`-law blind-tested (note 47, count: 4 of 5 derived + #5 reduced to one O(1) constant):**
+  - Momentum balance on the 2 d wall shear layer during flight (`λ m du/dt = μw F_n (1 − u/(κ_E V_C))`)
+    derives the depth factor `f_ode(H, μw, μ, Γ)` with zero fitted parameters and literal prefactor `1.00`
+    (eliminating all five lag constants `0.89, 0.4, 0.7, 0.3, 0.25` at once; beats law v8 on all 139 runs
+    `×0.98/×1.30` vs `×1.00/×1.32` and `blind6` `×0.97/×1.22` vs `×0.94/×1.25`). Causal heavy-lid knockout at
+    fixed `H = 10 d` confirms confining force `F_n(H)` sets the suppression (`slip_E +50%`).
+  - Pre-registered blind test (`runs/depth47`, commit `9223674`): passes `P1` (`H10/H30` shifts `+0.130` on
+    `slip_E` and `+0.214` on `lag_L` with `μw, μ`, falsifying `(H/30)^0.25`), while `P2–P4` fail under constant
+    `K_fl = 0.064` — revealing that note 06's `K_fl(Γ) = 0.0215·(Γ − 1)^1.5` must be kept at `Γ = 2` (restoring
+    it cuts the 8-setting `slip_E` RMS from `×1.40` to `×1.17`, and `×1.15` with measured `K_fl`).
+  - For `X*`: Effective Medium Theory for linear springs (`k_t/k_n = 2/7`) derives the 2D/3D ratio
+    `√(69/40) = 1.3134` with zero parameters, resolves note 39's `t0 = 0.060` bug and loose-3D packing bias,
+    and resolves note 40's `Γ = 2.5` split as 1-seed noise. `X*(Γ, D) = X_0(D)/(Γ − 1)` (`X_0 = 0.247` in 2D,
+    `0.188` in 3D) **passes 2/2 pre-registered blind criteria** (`runs/xstar47`, `runs/xstar47_3d`: **8/9**
+    overall vs 4/9 for law v8; **5/6 head-to-head** vs 1/6) and scores **318/328 (97.0%)** across the full repo
+    (**84/86 = 97.7%** at `Γ ≠ 3`). The single O(1) constant `1/4` in `(ω/ω_1)(Γ − 1) = 1/4` remains
+    semi-empirical (1-DOF elastic slabs do not derive it).
 
 ![summary](results/summary_figure.png)
 
@@ -487,5 +505,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [43](notes/43_lag_follows_the_bed_middle.md) (the wall layer slips by a fixed share of how far the bed's middle moves; that distance, not κ, grows in soft deep beds at Γ = 2; blind test on 8 runs passed). →
 [44](notes/44_driven_column_model.md) (a soft column with drop-test stiffness, driven only in contact, predicts the middle's excursion with no fit on shaken runs) →
 [45](notes/45_same_settings_different_runs.md) (seeds differ by how high the bed flies, not by its packing; per cycle the lag follows the flight) →
-[46](notes/46_rolling_wedge_kappa.md) (third constant derived: zero-parameter rolling-wedge law κ_E(μw, μ) = min(1/2, (2/π)·arctan(min(μw, 3μ))), blind-tested on `runs/rw46`, 3 of 5 constants now explained).
+[46](notes/46_rolling_wedge_kappa.md) (third constant derived: zero-parameter rolling-wedge law κ_E(μw, μ) = min(1/2, (2/π)·arctan(min(μw, 3μ))), blind-tested on `runs/rw46`, 3 of 5 constants now explained) →
+[47](notes/47_depth_ode_and_landing_crossover.md) (fourth constant `(H/30)^0.25` + `0.89` derived with zero fitted parameters from the wall-layer momentum ODE; fifth constant's 2D/3D ratio `√(69/40)` derived from EMT and `X*(Γ, D) = X_0(D)/(Γ − 1)` passes blind test 8/9 overall, 5/6 head-to-head on `runs/xstar47`, `runs/xstar47_3d`, and 318/328 across the repo).
 Code and reproduction: [README.md](README.md).

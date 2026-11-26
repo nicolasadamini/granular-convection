@@ -66,6 +66,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/hidden_state.py` | same settings, different seeds: packing, contacts, order and flight height against lag and give-back → `results/hidden_state.json`, note 45 |
 | `analysis/compaction_time.py` | does compaction lead or follow the give-back, cycle by cycle in `runs/bi37` → `results/compaction_time.json`, note 45 |
 | `analysis/kappa_rolling_wedge.py` | zero-parameter rolling-wedge derivation of κ(μw, μ), scored on pre-registered blind runs `runs/rw46` and `runs/rw46_3d` (predictions `results/kappa_rw_predictions.json`), existing sweeps, and all 139 + `blind6` runs → `results/kappa_rolling_wedge.json`, note 46 |
+| `analysis/depth_and_xstar.py` | zero-parameter wall-layer momentum ODE for `(H/30)^0.25` (+ `0.89`) and EMT 2D/3D + `X*(Γ, D)` landing crossover, scored on pre-registered blind runs `runs/depth47`, `runs/xstar47`, `runs/xstar47_3d` (predictions `results/note47_predictions.json`), `runs/drop39`, all 139 + `blind6`, and all 328 clear landings → `results/depth_and_xstar.json`, note 47 |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |
