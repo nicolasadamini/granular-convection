@@ -1,0 +1,13 @@
+{
+ "written": "2026-11-26, before the runs in runs/drop39 were started (they did not exist when this was committed)",
+ "idea": "The landing is spread when the bed takes longer than a fixed share of the cycle to stop after its bottom hits the floor. That stopping time is a property of the bed's contacts, measured on its own in a drop test (sim/dem, dem3d with Gamma=0 drop=h). If this is right, one phase threshold theta* = omega * t_land sorts 2D and 3D landings, and the different X* in 2D (0.12) and 3D (about 0.10) of law v8 follow from how fast each bed stops, not from two fitted numbers.",
+ "runs": "runs/drop39: mu = 0.5, muw = 0.5, e = ew = 0.8, polyd = 0.1, W = 20 (3D: Ly = 5), drop = 4.682 (impact speed of an inelastic ball landing at Gamma = 3, omega = 2), omega = 8, cycles = 8, pstrobe_every = 1, seed 1. 2D: N = 310, 620, 930, 1240 (H about 15, 30, 45, 60). 3D: N = 1025, 2050, 3075, 4100 (H about 9, 18, 27, 36). Each at kn = 5e5 and 2e6.",
+ "measure": "t_land = t_decel of analysis/drop_test.py (time from the bottom's first contact until the centre of mass falls slower than 5% of its impact speed). Fit t_land = s * H / sqrt(kn) + t0 separately in 2D and 3D.",
+ "rough_values_from_runs_drop38": "2D s about 5.4, 3D s about 8.2 (mixed friction settings, t0 not fitted)",
+ "predictions": {
+  "P1": "t_land grows in proportion to H/sqrt(kn) in each dimension (a fit of the form above has rms below 15%), and the 3D bed stops more slowly at the same H/sqrt(kn): s_3D / s_2D between 1.2 and 1.8.",
+  "P2": "theta* is set from 2D alone: theta* = omega * t_land(2D fit) at X = 0.123 (the middle of the 2D gap between the last sharp run, 0.122, and the first spread run, 0.124, results/landmap.json). Applying the same theta* in 3D gives X*_3D. Pass if X*_3D lies in [0.084, 0.116], the gap between the last sharp and the first spread 3D run (results/landmap.json). Fail if it lies outside.",
+  "P3": "On every Gamma = 3, muw = 0.5, kn >= 5e5 run of results/landmap.json, the rule 'spread if omega * t_land(H, kn, dim) > theta*' misclassifies no more clear (sharp or spread) runs than law v8's two-threshold X rule (X* = 0.12 in 2D, 0.10 in 3D)."
+ },
+ "not_tested_here": "Whether theta* depends on Gamma (the time an inelastic ball rests on the plate before the next takeoff shrinks from 93 degrees at Gamma = 2 to 18 at Gamma = 3). Law v8 assumes X* is the same at every Gamma; it was only measured at Gamma = 3."
+}
