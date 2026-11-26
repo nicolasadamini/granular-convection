@@ -1,0 +1,33 @@
+{
+  "note": 46,
+  "title": "Zero-parameter rolling-wedge derivation of kappa(muw, mu): pre-registered blind test (runs/rw46)",
+  "formula": "kappa_E(muw, mu) = min(0.5, (2/pi) * arctan(min(muw, 3*mu)))",
+  "derivation_summary": [
+    "Pure rolling between flat wall (velocity vw) and stationary bulk (0) caps wall-grain centre velocity at v = vw/2 (kappa_max = 1/2).",
+    "Force and torque equilibrium (sum F = 0, sum tau = 0) of a wall grain rolling past a bulk obstacle at angle theta in [0, pi/2] gives critical wall friction mu_crit(theta) = tan(theta/2).",
+    "Under isotropic in-flight stress (sigma_xx = sigma_yy, note 06), 1 bulk neighbour + 2 co-rotating vertical wall-layer neighbours supply maximum spin-braking torque 3*mu*Fn*R (same factor 3 in 3D, where side-by-side y-neighbours lie on the rotation axis so omega x r = 0), capping steady-state mobilised wall friction at min(muw, 3*mu).",
+    "Averaging over isotropic lower-quadrant obstacle angles theta in [0, pi/2] (identical in 2D and 3D) gives kappa_E(muw, mu) = min(1/2, (2/pi) * arctan(min(muw, 3*mu))) with zero fitted parameters."
+  ],
+  "rival_models": {
+    "law_v8": "kappa_v8(muw) / 0.81 = (0.4/0.81) * tanh(muw/0.7) * min(1, sqrt(muw/0.3)) (3 fitted parameters, no mu dependence)",
+    "no_vertical_torque_3": "(arctan(muw) + arctan(min(muw, mu))) / pi (capped at 0.5; assumes 1 bulk contact only without vertical co-rotating torque cap 3*mu)"
+  },
+  "runs_2d": [
+    {"name": "rw_mw075_mu008", "dim": 2, "muw": 0.75, "mu": 0.08, "seeds": [11, 12], "pred_rw": 0.150, "pred_rival_1c": 0.230, "pred_v8": 0.390},
+    {"name": "rw_mw075_mu015", "dim": 2, "muw": 0.75, "mu": 0.15, "seeds": [11, 12], "pred_rw": 0.269, "pred_rival_1c": 0.252, "pred_v8": 0.390},
+    {"name": "rw_mw040_mu015", "dim": 2, "muw": 0.40, "mu": 0.15, "seeds": [11, 12], "pred_rw": 0.242, "pred_rival_1c": 0.168, "pred_v8": 0.252},
+    {"name": "rw_mw040_mu050", "dim": 2, "muw": 0.40, "mu": 0.50, "seeds": [11, 12], "pred_rw": 0.242, "pred_rival_1c": 0.242, "pred_v8": 0.252},
+    {"name": "rw_mw090_mu030", "dim": 2, "muw": 0.90, "mu": 0.30, "seeds": [11, 12], "pred_rw": 0.466, "pred_rival_1c": 0.326, "pred_v8": 0.422}
+  ],
+  "runs_3d": [
+    {"name": "rw3d_mw035_mu050", "dim": 3, "muw": 0.35, "mu": 0.50, "seeds": [11], "pred_rw": 0.214, "pred_v8": 0.228},
+    {"name": "rw3d_mw150_mu050", "dim": 3, "muw": 1.50, "mu": 0.50, "seeds": [11], "pred_rw": 0.500, "pred_v8": 0.480}
+  ],
+  "criteria": {
+    "P1": "2D blind RMSE of (kap_E - pred_rw) <= 0.045 and <= 0.5 * RMSE(law_v8)",
+    "P2": "Sharp kink separation at (muw=0.90, mu=0.30): measured kap_E >= 0.40 (favouring 3*mu prediction 0.466 over 1-contact rival 0.326)",
+    "P3": "Wall-limited plateau at muw=0.40: |kap_E(0.40, 0.15) - kap_E(0.40, 0.50)| <= 0.05 and both within +-0.05 of 0.242",
+    "P4": "Bulk-torque drop at muw=0.75: kap_E(0.75, 0.08) < kap_E(0.75, 0.15) < 0.35, each within +-0.05 of pred_rw (0.150, 0.269)",
+    "P5_exploratory_3d": "Check whether 3D at muw=1.50 reaches ~0.45-0.50 or saturates lower (reported honestly without pass/fail)"
+  }
+}
