@@ -1,0 +1,53 @@
+{
+  "title": "Note 47 pre-registered blind predictions for depth factor f_ode(H, muw, mu, Gamma) and landing crossover X*(Gamma, D)",
+  "committed_before_runs": true,
+  "model_constant_4_depth": {
+    "formula": "dU/dphi = (H / H0) * (1 - U / V(phi)), H0 = lam * kappa_E(muw, mu) / (muw * K_fl), f_ode = int(U dphi) / int(V dphi), lag = 1.00 * kappa_E * f_ode * gap_ball",
+    "parameters": {
+      "lam": 2.0,
+      "K_fl": 0.064,
+      "v_scale": 0.82,
+      "prefactor": 1.0,
+      "fitted_on_lag_or_depth": 0
+    },
+    "rival": "Law v8 power law (H / 30)^0.25 (identical H10/H30 = 0.762 and H50/H30 = 1.137 for all muw, mu, Gamma)",
+    "criteria": {
+      "P1_muw_mu_shift": "slip_E(dB_H10)/slip_E(dB_H30) - slip_E(dA_H10)/slip_E(dA_H30) >= +0.10 (predicted +0.189; power law predicts 0.000)",
+      "P2_gamma_shift": "slip_E(dC_H10)/slip_E(dC_H30) - slip_E(dA_H10)/slip_E(dA_H30) >= +0.06 (predicted +0.125; power law predicts 0.000)",
+      "P3_deep_saturation": "slip_E(dA_H50)/slip_E(dA_H30) > slip_E(dB_H50)/slip_E(dB_H30) and slip_E(dB_H50)/slip_E(dB_H30) <= 1.09 (predicted 1.167 vs 1.048; power law predicts 1.137 for both)",
+      "P4_absolute_accuracy": "Across all 8 depth47 settings (2-seed means), zero-parameter ODE predicts slip_E = kappa_E * f_ode with rms multiplicative error <= 1.25 and beats Law v8 lag_v8 rms on lag_L"
+    },
+    "runs": [
+      {"name": "dA_H10", "dim": 2, "G": 3.0, "om": 2.0, "muw": 0.30, "mu": 0.50, "kn": 5e5, "N": 200, "W": 20, "H_est": 9.8,  "kE": 0.186, "H0": 19.3, "f_ode": 0.414, "slip_pred": 0.077, "lag_ode": 0.137},
+      {"name": "dA_H30", "dim": 2, "G": 3.0, "om": 2.0, "muw": 0.30, "mu": 0.50, "kn": 5e5, "N": 600, "W": 20, "H_est": 29.0, "kE": 0.186, "H0": 19.3, "f_ode": 0.723, "slip_pred": 0.134, "lag_ode": 0.238},
+      {"name": "dA_H50", "dim": 2, "G": 3.0, "om": 2.0, "muw": 0.30, "mu": 0.50, "kn": 2e6, "N": 1000, "W": 20, "H_est": 48.5, "kE": 0.186, "H0": 19.3, "f_ode": 0.843, "slip_pred": 0.156, "lag_ode": 0.278},
+      {"name": "dB_H10", "dim": 2, "G": 3.0, "om": 2.0, "muw": 1.20, "mu": 0.15, "kn": 5e5, "N": 200, "W": 20, "H_est": 9.8,  "kE": 0.269, "H0": 7.0,  "f_ode": 0.704, "slip_pred": 0.189, "lag_ode": 0.337},
+      {"name": "dB_H30", "dim": 2, "G": 3.0, "om": 2.0, "muw": 1.20, "mu": 0.15, "kn": 5e5, "N": 600, "W": 20, "H_est": 29.0, "kE": 0.269, "H0": 7.0,  "f_ode": 0.922, "slip_pred": 0.248, "lag_ode": 0.441},
+      {"name": "dB_H50", "dim": 2, "G": 3.0, "om": 2.0, "muw": 1.20, "mu": 0.15, "kn": 2e6, "N": 1000, "W": 20, "H_est": 48.5, "kE": 0.269, "H0": 7.0,  "f_ode": 0.967, "slip_pred": 0.260, "lag_ode": 0.462},
+      {"name": "dC_H10", "dim": 2, "G": 2.0, "om": 2.0, "muw": 0.50, "mu": 0.50, "kn": 5e5, "N": 200, "W": 20, "H_est": 9.8,  "kE": 0.295, "H0": 18.4, "f_ode": 0.613, "slip_pred": 0.181, "lag_ode": 0.114},
+      {"name": "dC_H30", "dim": 2, "G": 2.0, "om": 2.0, "muw": 0.50, "mu": 0.50, "kn": 5e5, "N": 600, "W": 20, "H_est": 29.0, "kE": 0.295, "H0": 18.4, "f_ode": 0.876, "slip_pred": 0.259, "lag_ode": 0.164}
+    ]
+  },
+  "model_constant_5_xstar": {
+    "formula": "X*(Gamma, D) = X0(D) / (Gamma - 1), X0(2D) = (pi/8)*(c_2D/sqrt(kn)) = 0.247, X0(3D) = X0(2D) / sqrt(69/40) = 0.188",
+    "emt_ratio_2d_over_3d": 1.31339255365637,
+    "rival": "Law v8 constant X* = 0.12 (2D) and 0.09 (3D), independent of Gamma",
+    "classification_rule": "Gamma-independent rise time (Note 40): rise <= 7 bins = sharp, rise >= 11 bins = spread, 8-10 = between",
+    "criteria": {
+      "P5_overall_accuracy": "X*(Gamma, D) correctly classifies >= 8/10 blind settings (excluding any between) and beats Law v8 by >= +4 correct calls",
+      "P6_head_to_head": "On the 6 head-to-head opposite-prediction settings (x2_G18_sharp, x2_G22_sharp, x2_G36_spread, x3_G18_sharp, x3_G20_sharp, x3_G36_spread), X*(Gamma, D) scores >= 5/6 (Law v8 scores <= 1/6)"
+    },
+    "runs": [
+      {"name": "x2_G18_sharp",  "dim": 2, "G": 1.8, "om": 2.0, "kn": 2e5, "N": 900,  "W": 20, "H_est": 43.5, "X_est": 0.195, "Xstar_ours": 0.309, "pred_ours": "sharp",  "pred_v8": "spread", "head_to_head": true},
+      {"name": "x2_G18_spread", "dim": 2, "G": 1.8, "om": 3.0, "kn": 2e5, "N": 1150, "W": 20, "H_est": 55.5, "X_est": 0.372, "Xstar_ours": 0.309, "pred_ours": "spread", "pred_v8": "spread", "head_to_head": false},
+      {"name": "x2_G22_sharp",  "dim": 2, "G": 2.2, "om": 2.0, "kn": 2e5, "N": 720,  "W": 20, "H_est": 34.8, "X_est": 0.156, "Xstar_ours": 0.206, "pred_ours": "sharp",  "pred_v8": "spread", "head_to_head": true},
+      {"name": "x2_G22_spread", "dim": 2, "G": 2.2, "om": 2.0, "kn": 2e5, "N": 1200, "W": 20, "H_est": 58.0, "X_est": 0.259, "Xstar_ours": 0.206, "pred_ours": "spread", "pred_v8": "spread", "head_to_head": false},
+      {"name": "x2_G36_sharp",  "dim": 2, "G": 3.6, "om": 2.0, "kn": 2e6, "N": 1000, "W": 20, "H_est": 48.5, "X_est": 0.069, "Xstar_ours": 0.095, "pred_ours": "sharp",  "pred_v8": "sharp",  "head_to_head": false},
+      {"name": "x2_G36_spread", "dim": 2, "G": 3.6, "om": 2.0, "kn": 5e5, "N": 840,  "W": 20, "H_est": 40.6, "X_est": 0.115, "Xstar_ours": 0.095, "pred_ours": "spread", "pred_v8": "sharp",  "head_to_head": true},
+      {"name": "x3_G18_sharp",  "dim": 3, "G": 1.8, "om": 3.0, "kn": 2e5, "N": 2200, "W": 20, "Ly": 5, "H_est": 20.5, "X_est": 0.138, "Xstar_ours": 0.235, "pred_ours": "sharp",  "pred_v8": "spread", "head_to_head": true},
+      {"name": "x3_G20_sharp",  "dim": 3, "G": 2.0, "om": 3.0, "kn": 2e5, "N": 2100, "W": 20, "Ly": 5, "H_est": 19.6, "X_est": 0.131, "Xstar_ours": 0.188, "pred_ours": "sharp",  "pred_v8": "spread", "head_to_head": true},
+      {"name": "x3_G20_spread", "dim": 3, "G": 2.0, "om": 4.0, "kn": 2e5, "N": 2800, "W": 20, "Ly": 5, "H_est": 26.1, "X_est": 0.233, "Xstar_ours": 0.188, "pred_ours": "spread", "pred_v8": "spread", "head_to_head": false},
+      {"name": "x3_G36_spread", "dim": 3, "G": 3.6, "om": 2.5, "kn": 5e5, "N": 2600, "W": 20, "Ly": 5, "H_est": 24.2, "X_est": 0.086, "Xstar_ours": 0.072, "pred_ours": "spread", "pred_v8": "sharp",  "head_to_head": true}
+    ]
+  }
+}
