@@ -69,8 +69,9 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
 - **Half the "lost give-back" is hidden lag; law v8 fails at Γ = 2 for deep or soft beds (note 41):**
   - In beds whose cycles differ, averaging over cycles hides part of the lag. Measured per cycle, they
     give back about half as much as regular beds, not a tenth.
-  - At Γ = 2 with X ≥ 0.15, the lag and the drift are up to twice law v8's. They build up while the bed is
-    still on the plate, not from a higher flight (tested, r = 0.15).
+  - At Γ = 2 with X ≥ 0.15, the lag and the drift are up to twice law v8's. 14–25% of the extra lag
+    builds while the bed is still on the plate, the rest in flight (note 42). It is not from a higher flight
+    (tested, r = 0.15).
 - **What makes soft deep beds lag more at Γ = 2 (note 42):** in flight their wall layer slips about twice as
   much per unit of gap, as if κ doubled. They stay more in contact in flight than stiff beds. The
   bed-stretch idea does not explain it (r = 0.19). Next: how thick the layer that follows the wall is.
