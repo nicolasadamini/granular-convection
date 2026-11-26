@@ -1,0 +1,12 @@
+{
+ "note": "44",
+ "written": "2026-11-26, before the model was coded or run on any shaken setting",
+ "graft": "Acoustics of a driven column: the bed as a 1D chain of layers (masses joined by springs with dashpots, one layer per d, unilateral spring contact with the plate, gravity) that the plate drives only while it is in contact.",
+ "calibration": "From the 2D drop tests only (runs/drop39, mu = muw = 0.5, no shaking): the layer stiffness k_eff = alpha * kn and the dashpot are set so that a dropped chain reproduces (a) the stopping time t_land = 3.89 H/sqrt(kn) + 0.06 (same definition: COM downward speed below 5% of the impact speed) and (b) the mean 2D drop e_eff of runs/drop39. No constant is fitted on shaken runs.",
+ "prediction": "For every shaken 2D run in results/band_excursion.json and results/excursion_blind.json, the chain is shaken at the run's Gamma, omega and H (layers = round(H)), 60 cycles, last 30 averaged. amp = range over the cycle of the mean position of layers in 20-80% of H, divided by the range of the bottom layer, both box frame, cycle-averaged.",
+ "P1": "log(amp_model) and log(amp_measured) correlate with r >= 0.6 over all runs.",
+ "P2": "amp_model is within x0.85-1.18 of amp_measured in at least 70% of runs.",
+ "P3": "The model gives amp >= 1.35 for the Gamma = 2 runs with X >= 0.18 (gx40 X0.20/0.30/0.40, ex43 e1, e4, e6) and amp <= 1.25 for the Gamma = 3 runs with X <= 0.1.",
+ "prior": "about 1 in 3 (resonance alone gives 1.1-1.3 by a quick estimate; the long contact at low Gamma is the extra ingredient)",
+ "otherwise": "reported as it is"
+}
