@@ -1,0 +1,12 @@
+{
+ "note": "43",
+ "written": "2026-11-26, before measuring",
+ "question": "Soft deep beds at Gamma = 2 slip about twice as much at the wall per unit of flight gap (note 42), as if kappa doubled. Does the wall pull harder in flight, or is a thicker layer dragged?",
+ "measures": {
+  "f_flight": "Total wall normal force on the bed (sum of FnW over heights, .phase), mean over the flight bins divided by its mean over the cycle. Flight bins: the bed's bottom (5th percentile, .pstrobe) more than 30% of its largest gap above rest.",
+  "profile": "From .pstrobe, over the flight bins: each grain's vertical displacement, minus the mean of the centre grains (more than 5 d from both walls), binned by distance to the nearest wall (1 d bins), mid band 20-80%. S0 = first bin; delta = sum over bins of S / S0 (d)."
+ },
+ "P_wall_pull": "Over the runs with muw >= 0.5 (gx40, Gamma = 3 sets, lagr2d), log(lag/lag_v8) and log(f_flight) correlate with r >= 0.6; and the gx40 Gamma = 2 beds with X >= 0.2 have f_flight >= 1.5 x that of the stiff Gamma = 2 bed (lagr2d/sweep_s_G2). Prior 0.5.",
+ "P_thick_layer": "delta of the gx40 Gamma = 2 beds with X >= 0.2 is >= 1.5 x that of the stiff Gamma = 2 bed. Prior 0.3.",
+ "otherwise": "reported as it is"
+}
