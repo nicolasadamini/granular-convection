@@ -10,6 +10,7 @@ sim/dem3d_c
 sim/dem_v1
 sim/column
 sim/couette_kappa
+sim/couette3d
 sim/slab1d
 sim/dem_v2_backup.c
 results/stress_tmp.png
