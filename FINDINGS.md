@@ -14,18 +14,20 @@ the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 
 Notes 46–50 replace most of law v8's fitted pieces with simpler physical models: 2D and 3D rolling-wedge
 κ(μw, μ, D), a wall-layer momentum balance for depth using note 06's K_fl(Γ), a 2D/3D + Γ landing threshold
 X*(Γ, D) = X0(D)/(Γ − 1), and an overburden-weighted Janssen + flight cage-breaking give-back law
-`1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`. Put together, they beat note 34 / law v8 on the height
-bands (158 interior bands `0.1054` vs `0.1133`; all 232 bands `0.1111` vs `0.1242`) and on `blind6` (`×1.17`
-vs `×1.25`, at note 30's `×1.16` seed scatter), tie law v8 on big drifts (`×1.16` vs `×1.16`) and 3D runs
-(`×1.32` with fixed K_fl = 0.064), and sit within 0.02–0.05 on all 139 runs (`×1.34` with K_fl = 0.064,
-`×1.37` with K_fl(Γ) due to pre-takeoff lag on 7 deep Γ ≤ 2.2 runs, vs `×1.32` for law v8). They are **not**
-completely parameter-free: they still use measured or literature inputs (wall layer width λ = 2 d, bulk speed
-share 0.82, note 06's flight-stress law K_fl(Γ), internal friction μs = 0.35 with K0 = 0.507) and two
-un-derived factors (the 1/4 prefactor in X0 and the 0.75 spread-landing factor). Overall, **four of the five
-pieces are now backed by pre-registered blind tests** (κ in 2D and 3D, depth ODE across Γ in 2D and 3D, the
-Γ and 2D/3D form of X*, and give-back ℓ0 on both shifts and absolute amplitude in 2D and 3D, with a residual
-~0.11–0.20 shortfall at μ ≤ 0.15), while **the 0.75 spread factor (plus the 1/4 prefactor of X0) remains
-empirical**.
+`1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`. Taken together as one coherent model (note 49's K_fl(Γ)
+and κ_3D with note 50's give-back), it beats note 34 / law v8 on the height bands (158 interior bands `0.1054`
+vs `0.1133`; all 232 bands `0.1111` vs `0.1242`) and on `blind6` (`×1.17` vs `×1.25`, at note 30's `×1.16`
+seed scatter), ties law v8 on large drifts (`|drift| ≥ 0.15`, n = 80: `×1.16` vs `×1.16`), and remains
+slightly worse than law v8 across all 139 runs (`×0.98 / ×1.37`, `2D ×1.35`, `3D ×1.40` vs law v8's
+`×1.00 / ×1.32`, `2D ×1.32`, `3D ×1.32`; reverting to fixed `K_fl = 0.064` gives `×1.34` and `3D ×1.32`
+only because it cancels missing pre-takeoff lag on 7 deep Γ ≤ 2.2 runs). It is **not** completely
+parameter-free: it still uses measured or literature inputs (wall layer width λ = 2 d, bulk speed share 0.82,
+note 06's flight-stress law K_fl(Γ), internal friction μs = 0.35 with K0 = 0.507) and two un-derived factors
+(the 1/4 prefactor in X0 and the 0.75 spread-landing factor). Across the five pieces of law v8 (flight
+kinematics g(Γ), κ, depth, give-back ℓ0, and landing crossover X* + 0.75), **four are now backed by exact
+kinematics or pre-registered blind tests in 2D and 3D** (with ~0.10 absolute give-back errors remaining in 3D
+and ~0.11–0.20 at μ ≤ 0.15), while **one piece (X* + 0.75) remains partial** because its 1/4 prefactor and
+0.75 spread factor are still empirical.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
@@ -188,10 +190,11 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     `0.50` to `0.15` raises `E_L` by `+0.286` at `H = 18` and `+0.386` at `H = 38` (4-setting RMSE `0.084` vs
     `0.192` and `0.269`). Across all 9 settings, mid-bed RMSE is **`0.0766`** (note 48 `0.1505`, note 34
     `0.1980`), with `E_L = 0.253` vs `0.243` at `H = 48, ω = 3`.
-  - Across the repo: beats note 34 and note 48 on 158 interior bands (`0.1054` vs `0.1133`) and all 232 bands
-    (`0.1111` vs `0.1242`), cuts low-`μ` (`μ < 0.25`, n = 15) RMSE from `0.318` to `0.200`, and improves
-    `blind6` to `×1.17` (`all139` `×1.34` with K = 0.064, `×1.37` with K_n06(Γ)). At `μ ≤ 0.15`, predictions
-    still sit `~0.11–0.20` below measured `E_L`.
+  - Across the repo (coherent note 49 + 50 model with K_fl(Γ) and κ_3D): beats note 34 and note 48 on 158
+    interior bands (`0.1054` vs `0.1133`), all 232 bands (`0.1111` vs `0.1242`), and `blind6` (`×1.17` vs
+    `×1.25`), cuts low-`μ` (`μ < 0.25`, n = 15) RMSE from `0.318` to `0.200`, and gives `×1.37` on all 139
+    runs (`2D ×1.35`, `3D ×1.40` vs law v8 `×1.32`). Absolute give-back errors remain ~0.10 in 3D (`gb50_3d`
+    RMSE `0.096`) and ~0.11–0.20 at `μ ≤ 0.15`.
 
 ![summary](results/summary_figure.png)
 

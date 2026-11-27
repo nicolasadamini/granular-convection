@@ -105,32 +105,32 @@ Nine new settings (7 in 2D × 2 seeds + 2 in 3D × 1 seed = 16 runs, 100 cycles,
 
 ## 4. Existing height bands, varying-`μ` pool, and full 139-run corpus
 
-| benchmark | Note 34 / Law v8 | Note 48 (`K = 0.064`) | **Note 50 (`K = 0.064`)** | **Note 50 (`K_n06(Γ)`)** |
+| benchmark | Note 34 / Law v8 | Note 48 (`K = 0.064`) | Note 50 (`K = 0.064`) | **Note 50 (`K_n06(Γ)`, coherent)** |
 |---|---:|---:|---:|---:|
-| 158 interior height bands (RMSE) | `0.1133` | `0.1136` | **`0.1067`** | **`0.1054`** |
-| All 232 valid height bands (RMSE) | `0.1242` | `0.1293` | **`0.1117`** | **`0.1111`** |
+| 158 interior height bands (RMSE) | `0.1133` | `0.1136` | `0.1067` | **`0.1054`** |
+| All 232 valid height bands (RMSE) | `0.1242` | `0.1293` | `0.1117` | **`0.1111`** |
 | Low-`μ` pool (`μ < 0.25`, n = 15) | `0.4663` | `0.3176` | — | **`0.1995`** |
 | All varying-`μ` pool (n = 28) | `0.3448` | `0.2382` | — | **`0.1584`** |
-| All 139 corpus runs (`med / rms`) | `×1.00 / ×1.32` | `×0.99 / ×1.36` | **`×0.97 / ×1.34`** (`3D ×1.32`) | `×0.98 / ×1.37` |
-| Big drifts `|drift| ≥ 0.05` (n = 80) | `×1.22` | `×1.21` | **`×1.21`** | `×1.23` |
-| Big drifts `|drift| ≥ 0.15` (n = 40) | `×1.16` | `×1.18` | **`×1.16`** | **`×1.16`** |
-| `blind6` (9 runs, `med / rms`) | `×0.94 / ×1.25` | `×0.96 / ×1.21` | **`×0.89 / ×1.17`** | **`×0.89 / ×1.17`** |
+| All 139 corpus runs (`med / rms`) | `×1.00 / ×1.32` | `×0.99 / ×1.36` | `×0.97 / ×1.34` (`3D ×1.32`) | **`×0.98 / ×1.37`** (`2D ×1.35`, `3D ×1.40`) |
+| Big drifts `|drift| ≥ 0.05` (n = 115) | `×1.22` | `×1.21` | `×1.21` | **`×1.23`** |
+| Big drifts `|drift| ≥ 0.15` (n = 80) | `×1.16` | `×1.18` | `×1.16` | **`×1.16`** |
+| `blind6` (9 runs, `med / rms`) | `×0.94 / ×1.25` | `×0.96 / ×1.21` | `×0.89 / ×1.17` | **`×0.89 / ×1.17`** |
 
-With zero new fitted parameters, Note 50 beats law v8 / note 34 on the 158 interior bands (`0.1054` vs `0.1133`), on all 232 height bands (`0.1111` vs `0.1242`), on `blind6` (`×1.17` vs `×1.25`, at note 30's `×1.16` 2D seed-scatter floor), and ties law v8 on big drifts (`×1.16`) and 3D corpus runs (`×1.32`).
+With zero new fitted parameters, the coherent Notes 46–50 model (`K_n06(Γ)` + `κ_3D` + overburden-Janssen `E`) beats law v8 / note 34 on the 158 interior bands (`0.1054` vs `0.1133`), on all 232 height bands (`0.1111` vs `0.1242`), and on `blind6` (`×1.17` vs `×1.25`, at note 30's `×1.16` 2D seed-scatter floor), and ties law v8 on large drifts (`|drift| ≥ 0.15`, `×1.16`). Across all 139 runs (`×1.37`, `3D ×1.40`), it remains slightly worse than law v8 (`×1.32`), because using the physical `K_fl(Γ)` exposes missing pre-takeoff lag on the 7 deep `Γ ≤ 2.2` runs (note 49); keeping fixed `K = 0.064` reaches `×1.34` (`3D ×1.32`) only by accidental cancellation on those low-`Γ` runs.
 
 ---
 
-## 5. Honest limits and updated 5-constant tally
+## 5. Honest limits and updated 5-piece tally
 
 **What still remains open:**
-1. **Very slippery grains (`μ ≤ 0.15`):** Note 50 cuts the low-`μ` error sharply (`0.318 → 0.200` on existing `q36`/`rw46` runs; `0.192 → 0.084` on `gb50_mu15`), but still runs `~0.11–0.20` below measured `E_L` at `μ = 0.08–0.15` (`0.808` vs `0.927` at `H = 18`; `0.640` vs `0.751` at `H = 38`). Two measured effects explain that residual: at `μ ≤ 0.15`, wall friction during impact stays positive (pushing the wall layer upward instead of braking it down, as in `ko48_land/ld_mw05_mu00`), and at small `lag < d/2`, cage survival stays slightly higher than `1/(1 + s/(d/2))`.
+1. **Very slippery grains (`μ ≤ 0.15`) and 3D amplitude residual:** Note 50 cuts the low-`μ` error sharply (`0.318 → 0.200` on existing `q36`/`rw46` runs; `0.192 → 0.084` on `gb50_mu15`), but still runs `~0.11–0.20` below measured `E_L` at `μ = 0.08–0.15` (`0.808` vs `0.927` at `H = 18`; `0.640` vs `0.751` at `H = 38`). Two measured effects explain that residual: at `μ ≤ 0.15`, wall friction during impact stays positive (pushing the wall layer upward instead of braking it down, as in `ko48_land/ld_mw05_mu00`), and at small `lag < d/2`, cage survival stays slightly higher than `1/(1 + s/(d/2))`. In 3D (`gb50_3d`), absolute `E_L` predictions also remain ~`0.10` high (`0.787` vs `0.706` at `H = 12`, `0.435` vs `0.326` at `H = 30`, RMSE `0.096`).
 2. **Inputs still measured, earlier-fitted, or empirical:** the full combined model (notes 46–50) is still not strictly zero-parameter. It uses measured `λ = 2 d` and `v_scale = 0.82` (note 43), note 06's flight-stress law `K_fl(Γ)`, literature internal friction `μ_s = 0.35` (with `K_0 = K_a(arctan 0.35) = 0.507`), and two empirical factors: the `1/4` prefactor of `X_0` (note 47) and the `0.75` spread-landing factor (note 27).
 
-**Updated status of law v8's 5 fitted pieces (note 39):**
-1. **`κ(μw, μ, D)`** (notes 46, 49) — **backed by blind tests in 2D and 3D.**
-2. **Depth `0.89·(H/30)^0.25`** (notes 47, 49) — **backed by blind test in 2D and 3D.**
-3. **Landing crossover `X*(Γ, D)`** (note 47) — **2D/3D ratio and `Γ`-form backed by blind test** (`1/4` prefactor empirical).
-4. **Give-back length `ℓ0 = 13.5`** (notes 48, 50) — **now backed by blind tests in 2D and 3D on both shifts and absolute amplitude** (`4/4` on `gb48`, `4/4` on `gb50`/`gb50_3d` with RMSE `0.077` vs `0.198`; beats note 34 on all 158 and 232 height bands; residual `~0.11–0.20` at `μ ≤ 0.15`).
-5. **Spread-landing factor `0.75`** (notes 27, 47) — **empirical** (per-cycle `E_agg/E_loc ≈ 0.64–0.76`, not derived from grain properties).
+**Updated status across the five pieces of law v8 (same 5-piece breakdown as note 48):**
+1. **Flight gap `g(Γ)·A`** (notes 05, 18) — **exact inelastic bouncing-ball kinematics** (breaks on soft deep beds at `Γ ≈ 2`, notes 41–44).
+2. **Friction share `κ(μw, μ, D)`** (notes 46, 49) — **backed by blind tests in 2D and 3D.**
+3. **Depth factor `0.89·(H/30)^0.25`** (notes 47, 49) — **backed by blind test in 2D and 3D** (degrades 7 deep low-`Γ` corpus runs where pre-takeoff slip is still unmodelled).
+4. **Give-back length `ℓ0 = 13.5`** (notes 48, 50) — **backed by blind tests in 2D and 3D on both shifts and absolute amplitude** (`4/4` on `gb48`, `4/4` on `gb50`/`gb50_3d` with RMSE `0.0766` vs `0.1980`; beats note 34 on all 158 and 232 height bands; residuals ~`0.10` in 3D and ~`0.11–0.20` at `μ ≤ 0.15`).
+5. **Landing crossover `X*(Γ, D)` + spread factor `0.75`** (note 47) — **partial:** 2D/3D EMT ratio `√(69/40)` and `1/(Γ − 1)` form passed blind (`8/9` overall, `5/6` head-to-head; `97.0%` on 328 repo runs), while the `1/4` prefactor of `X_0` and the `0.75` spread-landing factor stay empirical.
 
-Overall: **4 of 5 pieces are now backed by pre-registered blind tests** (with the `0.75` spread factor and the `1/4` prefactor of `X*` still empirical).
+Overall: **4 of 5 pieces are now backed by exact kinematics or pre-registered blind tests, and 1 piece (`X* + 0.75`) remains partial.**

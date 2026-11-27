@@ -117,7 +117,7 @@ Notice the honest caveat on P1–P4: the pre-registered criteria mainly tested t
 
 ## 4. Combined model (notes 46–48) across the full corpus
 
-| model | 158 interior bands (2D / 3D) | all 232 bands (2D / 3D) | all 139 runs (med / rms) | |drift| ≥ 0.05 (80) | |drift| ≥ 0.15 (40) | `blind6` (9) |
+| model | 158 interior bands (2D / 3D) | all 232 bands (2D / 3D) | all 139 runs (med / rms) | |drift| ≥ 0.05 (115) | |drift| ≥ 0.15 (80) | `blind6` (9) |
 |---|---:|---:|---:|---:|---:|---:|
 | Law v8 (notes 27, 34) | `0.1133` (`0.128 / 0.085`) | `0.1242` (`0.137 / 0.099`) | `×1.00 / ×1.32` | `×1.22` | `×1.16` | `×0.94 / ×1.25` |
 | Notes 46+47 + Note 34 (ℓ0 = 13.5) | `0.1133` (`0.128 / 0.085`) | `0.1242` (`0.137 / 0.099`) | `×0.98 / ×1.34` | `×1.21` | `×1.18` | `×0.92 / ×1.24` |
