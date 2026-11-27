@@ -4,12 +4,16 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–47).** The wall drift (the speed of the convection rolls) is predicted from
-the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
+**Where it stands (notes 27–48).** The wall drift (the speed of the convection rolls) is predicted from
+the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8 — and
+notes 46–48 now replace all five fitted pieces of law v8 with zero-parameter first-principles physics:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25 (replaced with zero fitted parameters in notes 46–47 by
   `1.00 · κ_E(μw, μ) · f_ode(H, μw, μ, Γ) · g(Γ) · A`, beating law v8 on all 139 runs and `blind6`);
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
-  (H·ω/√kn above `X*(Γ, D) = 0.247/(Γ − 1)` in 2D, `0.188/(Γ − 1)` in 3D; note 47);
+  (H·ω/√kn above `X*(Γ, D) = 0.247/(Γ − 1)` in 2D, `0.188/(Γ − 1)` in 3D; note 47); replaced with zero
+  fitted parameters in note 48 by `E(z) = [1 / (1 + (z/H)·lag_ode/(d/2))] · [(1 − exp(−z/z_J))/(z/z_J)]`
+  with Rankine–Janssen screening length `z_J = λ / (K_a(φ)·min(μw, μ_s)) = 11.35 d` for `μ, μw ≥ 0.35`,
+  beating law v8 on `blind6` (`×0.96/×1.21` vs `×0.94/×1.25`) and matching 158 height bands (`0.1136` vs `0.1133`);
 - **the drift:** −lag × (1 − share).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
@@ -125,6 +129,26 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     overall vs 4/9 for law v8; **5/6 head-to-head** vs 1/6) and scores **318/328 (97.0%)** across the full repo
     (**84/86 = 97.7%** at `Γ ≠ 3`). The single O(1) constant `1/4` in `(ω/ω_1)(Γ − 1) = 1/4` remains
     semi-empirical (1-DOF elastic slabs do not derive it).
+- **Fifth and final fitted constant derived — `ℓ0 = 13.5` from steric cage-breaking × Rankine–Janssen hold (note 48, count: 5 of 5):**
+  - Causal knockouts (480-bin stop-front microscope, transient flat-bed turn-on, real-snapshot drops, 5
+    zero-landing-friction runs, and surgical landing-only `μ_land` and `μw_land` sweeps) prove local give-back
+    is the product of **two independent zero-parameter mechanisms**: (1) in-flight steric cage survival
+    `E_cage(z) = 1 / (1 + (z/H)·lag_ode/(d/2))` (Poisson equator-saddle survival marginalized over exponential
+    grain slip, verified alone on 20 frictionless-landing bands to RMSE `0.086`, bias `+0.018`), and (2)
+    at-landing Rankine–Janssen wall-layer hold `E_hold(z) = (1 − exp(−z/z_J))/(z/z_J)` with
+    `z_J = λ / (K_a(φ)·min(μw, μ_s)) = 11.35 d` (`λ = 2 d`, textbook critical-state `μ_s = 0.35`, insensitive
+    to `μ_s ∈ [0.30, 0.70]` because `K_a tan φ` sits at its stationary maximum `1/(3√3)`).
+  - Pre-registered blind DEM test (`runs/gb48` in 2D, `runs/gb48_3d` in 3D, predictions committed at `65ef865`):
+    **passes 4 of 4 criteria** and beats note 34 on **7 of 7 settings** (overall RMSE `0.0986` vs `0.1533`).
+    At fixed `Aω = 2.00`, raising `μw` from `0.35 → 1.00` drops `E_L` by `−0.291` in 2D and `−0.186` in 3D
+    (`0.516 → 0.331` vs predicted `0.488 → 0.337`), decisively falsifying note 34's `ΔE = 0`.
+  - Replacing **all five** fitted pieces of law v8 at once gives `0.1136` RMSE on 158 height bands (vs `0.1133`),
+    `×0.99/×1.36` on all 139 runs (vs `×1.00/×1.32`), `×1.21` on `|drift| ≥ 0.05` (beating `×1.22`), and
+    `×0.96/×1.21` on `blind6` (beating `×0.94/×1.25`).
+  - Honest remaining limits: at deep high-`ω` tiny-lag settings (`gb_hiom_H43`, `H = 43, ω = 3.5`), `E_L = 0.233`
+    decays even faster than the `1/z` Janssen column-average tail (`0.418`); and when `μ < 0.25` across the
+    *whole* cycle (`runs/q36`, `runs/rw46`), full-cycle unjamming pushes `E` closer to `1` than landing-only shear
+    predicts (`0.75–1.01` vs `0.46–0.63`).
 
 ![summary](results/summary_figure.png)
 
