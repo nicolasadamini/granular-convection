@@ -50,6 +50,10 @@ static double e_floor = -1; /* floor restitution (default = ew) */
 static double drop_h = 0;   /* > 0: after settling, lift every grain by drop_h (drop test; use with Gamma=0) */
 static double mu_floor = -1; /* floor friction (default = muw) */
 static double Ifac = 1.0; /* multiplies moment of inertia (large = no spin) */
+static double top_mult = 1.0; /* > 1: multiplies mass and inertia of top W grains (heavy lid, note 47) */
+static double mu_land = -1.0, mu_base = 0.5, muw_land = -1.0; /* landing-window friction overrides (bins 36..47, 0..3; note 48) */
+static double vimp_drop = 0.0, g_drop = -1.0; /* snapshot drop velocity and gravity override (note 48) */
+static char *snap_file = NULL; /* optional pre-landing snapshot file (x y r per grain; note 48) */
 static double tcdiv = 30.0; /* time steps per collision time */
 static double wph1 = -1, wph2 = -1; /* wall friction only for phase in [wph1,wph2) (rad, may wrap) */
 static double muw_eff = 0.5;  /* current wall friction (gated) */
@@ -352,7 +356,7 @@ static void usage_set(const char *kv) {
 #define P(name, var) if (!strcmp(k, name)) { var = v; return; }
     P("W", W) P("Gamma", Gam) P("omega", om) P("mu", mu) P("muw", muw) P("e", e_pp) P("ew", e_w)
     P("kn", kn) P("polyd", polyd) P("D", D_intr) P("rhoI", rho_intr) P("yI", y_intr0)
-    P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac) P("rwall", rwall) P("drop", drop_h)
+    P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac) P("top_mult", top_mult) P("rwall", rwall) P("drop", drop_h)
 #undef P
     if (!strcmp(k, "periodic")) { periodic = (int)v; return; }
     if (!strcmp(k, "rough")) { rough_floor = v; return; }
@@ -373,6 +377,11 @@ int main(int argc, char **argv) {
             else if (!strcmp(k, "strobe_every")) strobe_every = atoi(sv);
             else if (!strcmp(k, "pstrobe_every")) pstrobe_every = atoi(sv);
             else if (!strcmp(k, "pnph")) pnph = atoi(sv);
+            else if (!strcmp(k, "mu_land")) mu_land = atof(sv);
+            else if (!strcmp(k, "muw_land")) muw_land = atof(sv);
+            else if (!strcmp(k, "vimp_drop")) vimp_drop = atof(sv);
+            else if (!strcmp(k, "g_drop")) g_drop = atof(sv);
+            else if (!strcmp(k, "snap")) snap_file = strdup(sv);
             else if (!strcmp(k, "out")) prefix = strdup(sv);
             else usage_set(argv[a]);
         }
@@ -458,15 +467,43 @@ int main(int argc, char **argv) {
             N, Nsmall, W, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, D_intr, rho_intr,
             periodic, wall_tilt, dt, spc, ncyc, avg_from, seed, Hbin, NPH, NYB, wph1, wph2, mu_floor, e_floor, rwall, Ifac);
     if (pnph != NPH) fprintf(fm, "pnph %d\n", pnph);                /* only when set: default meta unchanged */
+    if (top_mult != 1.0) {
+        fprintf(fm, "top_mult %g\n", top_mult);
+        int ntop = (int)W; if (ntop > N / 2) ntop = N / 2;
+        int *ord = malloc(N * sizeof *ord);
+        for (int i = 0; i < N; i++) ord[i] = i;
+        for (int k = 0; k < ntop; k++) {
+            int best = k;
+            for (int j = k + 1; j < N; j++) if (y[ord[j]] > y[ord[best]]) best = j;
+            int tmp = ord[k]; ord[k] = ord[best]; ord[best] = tmp;
+            int idx = ord[k];
+            m[idx] *= top_mult; I[idx] *= top_mult;
+        }
+        free(ord);
+    }
+    if (mu_land >= 0) fprintf(fm, "mu_land %g\n", mu_land);
+    if (muw_land >= 0) fprintf(fm, "muw_land %g\n", muw_land);
     if (drop_h > 0) fprintf(fm, "drop %g\n", drop_h);
     fprintf(fm, "radii");
     for (int i = 0; i < N; i++) fprintf(fm, " %.6f", r[i]);
     fprintf(fm, "\n");
     fclose(fm);
 
-    muw_eff = muw;
+    mu_base = mu; muw_eff = muw;
     /* settle with box at rest and extra damping */
-    int nset = (int)(settle / dt);
+    int nset = snap_file ? 0 : (int)(settle / dt);
+    if (snap_file) {
+        FILE *fsnap = fopen(snap_file, "r");
+        if (!fsnap) { fprintf(stderr, "cannot open snap file %s\n", snap_file); return 1; }
+        int ns = 0; fscanf(fsnap, "%d", &ns);
+        for (int i = 0; i < ns && i < N; i++) {
+            double rx; fscanf(fsnap, "%lf %lf %lf", &x[i], &y[i], &rx);
+            r[i] = rx; m[i] = (4.0 / M_PI) * M_PI * rx * rx; I[i] = Ifac * 0.5 * m[i] * rx * rx;
+            vx[i] = 0; vy[i] = -vimp_drop; w[i] = 0;
+        }
+        fclose(fsnap);
+        if (g_drop >= 0) g = g_drop;
+    }
     for (int s = 0; s < nset; s++) {
         compute_forces();
         for (int i = 0; i < N; i++) {
@@ -518,11 +555,13 @@ int main(int argc, char **argv) {
                 fwrite(buf, sizeof(float), 2 * N + 1, fps);
             }
             cur_ph = (s * NPH) / spc;
+            if (mu_land >= 0) mu = (cur_ph >= 36 || cur_ph < 4) ? mu_land : mu_base;
             if (wph1 >= 0) {
                 double phs = 2 * M_PI * (double)s / spc;
                 int on = (wph1 <= wph2) ? (phs >= wph1 && phs < wph2) : (phs >= wph1 || phs < wph2);
                 muw_eff = on ? muw : 0.0;
             } else muw_eff = muw;
+            if (muw_land >= 0 && (cur_ph >= 36 || cur_ph < 4)) muw_eff = muw_land;
             int samp = do_acc && (s % sample_every == 0);
             int keep = do_acc;
             do_acc = samp;

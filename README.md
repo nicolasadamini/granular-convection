@@ -11,8 +11,10 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 ## Layout
 | path | what |
 |---|---|
-| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder, drop test (`drop=h`); phase × height accumulators; `.wallc` stuck/sliding wall contacts |
+| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), landing-window friction (`mu_land/muw_land`), heavy top lid (`top_mult`), snapshot drop (`snap`, `vimp_drop`, `g_drop`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder, drop test (`drop=h`); phase × height accumulators; `.wallc` stuck/sliding wall contacts |
 | `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17); `drop=h` drop test (note 38) |
+| `sim/couette_kappa.c` | 2D zero-gravity planar Couette cell at fixed φ used to check the 1/2 rolling ceiling of κ and rough-wall break (note 46) |
+| `sim/slab1d.c` | 1-DOF unilateral elastic slab on a vibrating plate, negative test for the 1/4 prefactor of X* (note 47) |
 | `sim/batch.py` | runs many configurations in parallel (resumable); `--sim dem3d` for 3D |
 | `analysis/lib.py` | loaders; roll flux Ψ; wall-layer drift; stroboscopic velocity fields |
 | `analysis/field.py`, `phase.py`, `phasemap.py` | field plots, phase-resolved wall forces and slip |
@@ -65,9 +67,10 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `sim/chain.c` + `analysis/column_model.py` | 1D chain of layers on the plate (repulsive spring–dashpot contacts), calibrated on the 2D drop tests, predicts the middle's excursion over the bottom's → `results/column_model.json`, note 44 |
 | `analysis/hidden_state.py` | same settings, different seeds: packing, contacts, order and flight height against lag and give-back → `results/hidden_state.json`, note 45 |
 | `analysis/compaction_time.py` | does compaction lead or follow the give-back, cycle by cycle in `runs/bi37` → `results/compaction_time.json`, note 45 |
-| `analysis/kappa_rolling_wedge.py` | zero-parameter rolling-wedge derivation of κ(μw, μ), scored on pre-registered blind runs `runs/rw46` and `runs/rw46_3d` (predictions `results/kappa_rw_predictions.json`), existing sweeps, and all 139 + `blind6` runs → `results/kappa_rolling_wedge.json`, note 46 |
-| `analysis/depth_and_xstar.py` | zero-parameter wall-layer momentum ODE for `(H/30)^0.25` (+ `0.89`) and EMT 2D/3D + `X*(Γ, D)` landing crossover, scored on pre-registered blind runs `runs/depth47`, `runs/xstar47`, `runs/xstar47_3d` (predictions `results/note47_predictions.json`), `runs/drop39`, all 139 + `blind6`, and all 328 clear landings → `results/depth_and_xstar.json`, note 47 |
-| `analysis/giveback_l0.py` | zero-parameter two-mechanism derivation of `ℓ0 = 13.5` (in-flight steric cage survival `E_cage(z)` × at-landing Rankine–Janssen wall-layer hold `E_hold(z)`), scored on pre-registered blind runs `runs/gb48` and `runs/gb48_3d` (predictions `results/note48_predictions.json`), 158 height bands, and full zero-parameter Law v8 across all 139 + `blind6` runs → `results/giveback_l0.json`, note 48 |
+| `analysis/kappa_rolling_wedge.py` | rolling-wedge model for κ(μw, μ), scored on pre-registered blind runs `runs/rw46` and `runs/rw46_3d` (predictions `results/kappa_rw_predictions.json`), existing sweeps, and all 139 + `blind6` runs → `results/kappa_rolling_wedge.json`, note 46 |
+| `analysis/depth_and_xstar.py` | wall-layer momentum ODE for `(H/30)^0.25` (+ `0.89`) and EMT 2D/3D + `X*(Γ, D)` landing crossover, scored on pre-registered blind runs `runs/depth47`, `runs/xstar47`, `runs/xstar47_3d` (predictions `results/note47_predictions.json`), `runs/drop39`, all 139 + `blind6`, and all 328 clear landings → `results/depth_and_xstar.json`, note 47 |
+| `analysis/giveback_l0.py` | two-part model for `ℓ0 = 13.5` (flight cage survival `E_cage(z)` × Rankine–Janssen wall hold `E_hold(z)`), scored on pre-registered blind runs `runs/gb48` and `runs/gb48_3d` (predictions `results/note48_predictions.json`), 158 and 232 height bands, and combined model across all 139 + `blind6` runs → `results/giveback_l0.json`, note 48 |
+| `analysis/knockouts_46_48.py` | reproducible check of every causal knockout cited in notes 46–48 (`runs/ko46_pre`, `runs/ko47_h10`, `runs/ko47_lid`, `runs/ko47_g25`, `runs/ko48_land`, `sim/couette_constP.c`, `sim/slab1d.c`) → `results/knockouts_46_48.json` |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |
 | `analysis/wall_contacts.py` | stuck vs sliding wall contacts per phase, from the DEM's `.wallc` output (note 10) |

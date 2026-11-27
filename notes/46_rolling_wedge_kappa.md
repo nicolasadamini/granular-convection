@@ -19,9 +19,10 @@ to the bulk (v_bulk = 0) and the in-flight contact stress is nearly isotropic (�
 1. **Pure-rolling ceiling (κ_max = 1/2).** A disk or sphere rolling without slip between a flat wall moving
    at v_w and a stationary bulk (v_g + ωR = v_w, v_g − ωR = 0) has centre velocity v_g = v_w/2. Thus the
    Eulerian slip share of the flight excursion, κ_E = −lag / excursion, cannot exceed **1/2** on a flat wall.
-   - Checked in a zero-gravity, zero-shaking 2D planar Couette cell at the in-flight packing fraction
-     (φ = 0.82): the wall layer localises to 1–2 d and saturates at v_1/v_w = 0.494–0.495 for μw = 1.0–1.5,
-     independent of wall speed v_w (×6) and normal stress (×34).
+   - Checked in a zero-gravity, zero-shaking 2D planar Couette cell (`sim/couette_kappa.c`, checked by
+     `analysis/knockouts_46_48.py`) at the in-flight packing fraction (φ = 0.82): the wall layer localises to
+     1–2 d and saturates near v_1/v_w ≈ 0.50 for μw = 1.0–1.5 (with μ = 0.5), whereas rough walls (`rwall = 0.5`)
+     jump to 0.93–0.94.
    - Causal check: rough walls (`runs/rough`, rwall = 0.5, pockets block rolling) break straight through 1/2
      to κ_E = 0.78 (shaken) and 0.94 (Couette).
    - In law v8's inelastic-ball gap units (excursion/gap_ball ≈ 0.81–0.85), 1/2 × 0.81 = 0.405 reproduces law
@@ -93,10 +94,10 @@ Verdict on the pre-registered criteria:
   0.364 is the shallower H = 20, and part is a genuine 3D saturation near ~0.40 (spheres rolling out of the
   x–z plane around lateral obstacles), which remains open.
 
-Exploratory 2D checks run before pre-registration (7 additional (μw, μ) pairs, 2 seeds each) also confirmed
-the 1/2 ceiling at (μw = 1.5, μ = 1.5) (κ_E = **0.496** vs 0.500), the drop with μ at μw = 1.5
-(0.496 → 0.481 → 0.356 → 0.205 for μ = 1.5, 0.5, 0.2, 0.1), and spin-up decoupling at μ = 0, μw = 1.0
-(κ_E = 0.093, residual spin-up transient only).
+Exploratory 2D checks run before pre-registration (`runs/ko46_pre`, 7 additional (μw, μ) pairs, 2 seeds each,
+scored by `analysis/knockouts_46_48.py`) also confirmed the 1/2 ceiling at (μw = 1.5, μ = 1.5) (κ_E = **0.496**
+vs 0.500), the drop with μ at μw = 1.5 (0.496 → 0.481 → 0.356 → 0.205 for μ = 1.5, 0.5, 0.2, 0.1), and
+spin-up decoupling at μ = 0, μw = 1.0 (κ_E = 0.093, residual spin-up transient only).
 
 ## 3. Existing corpus and replacement inside law v8
 - **Existing 2D μw sweep** (`mw`, `sweep`, n = 9, μ = 0.5, μw = 0.1–1.5): 0-param κ_rw RMSE = **0.021**

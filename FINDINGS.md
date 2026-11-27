@@ -5,16 +5,24 @@ for every regime. I did get a mechanism, a scaling law and a set of predictions.
 causally in an independent grain simulator, and each fails in places that I list below.
 
 **Where it stands (notes 27–48).** The wall drift (the speed of the convection rolls) is predicted from
-the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8 — and
-notes 46–48 now replace all five fitted pieces of law v8 with zero-parameter first-principles physics:
-- **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25 (replaced with zero fitted parameters in notes 46–47 by
-  `1.00 · κ_E(μw, μ) · f_ode(H, μw, μ, Γ) · g(Γ) · A`, beating law v8 on all 139 runs and `blind6`);
+the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
+- **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
-  (H·ω/√kn above `X*(Γ, D) = 0.247/(Γ − 1)` in 2D, `0.188/(Γ − 1)` in 3D; note 47); replaced with zero
-  fitted parameters in note 48 by `E(z) = [1 / (1 + (z/H)·lag_ode/(d/2))] · [(1 − exp(−z/z_J))/(z/z_J)]`
-  with Rankine–Janssen screening length `z_J = λ / (K_a(φ)·min(μw, μ_s)) = 11.35 d` for `μ, μw ≥ 0.35`,
-  beating law v8 on `blind6` (`×0.96/×1.21` vs `×0.94/×1.25`) and matching 158 height bands (`0.1136` vs `0.1133`);
+  (H·ω/√kn above X* = 0.12 in 2D, 0.09 in 3D);
 - **the drift:** −lag × (1 − share).
+
+Notes 46–48 replace most of law v8's fitted pieces with simpler physical models (rolling-wedge κ(μw, μ),
+a wall-layer momentum balance for depth, a 2D/3D + Γ landing threshold X*(Γ, D) = X0(D)/(Γ − 1), and a
+two-part give-back from flight slip past d/2 and Janssen wall hold). Put together, they match law v8 about
+as well with fewer fitted numbers: slightly worse on all 139 runs (rms ×1.36 vs ×1.32) and on all 232
+height bands (0.129 vs 0.124), tied on the 158 interior bands (0.1136 vs 0.1133) and on drifts ≥ 0.05
+(×1.21 vs ×1.22), and slightly better on the 9-run blind6 set (×1.21 vs ×1.25, inside the ×1.16 seed
+scatter). They are **not** completely parameter-free: they still use measured or literature inputs (wall
+layer width λ = 2 d, bulk speed share 0.82, note 06's flight-stress law K_fl(Γ), internal friction μs = 0.35)
+and two un-derived factors (the 1/4 prefactor in X0 and the 0.75 spread-landing factor). Overall, three
+pieces are backed by blind tests (κ(μw, μ), the Γ and 2D/3D form of X*, and the μw drop in give-back) and
+two are partial (depth, which needed a post-hoc K_fl(Γ) fix, and the absolute give-back at extreme depths
+and low μ).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
@@ -101,54 +109,50 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     0.94), with a lag per unit of flight set by the wall friction.
   - The Γ = 2 pair of note 43 is one seed flying 1.4 times higher.
   - Next: what sets the flight-height distribution.
-- **Third constant derived — κ(μw, μ) with zero fitted parameters (note 46, count: 3 of 5):**
-  - Force and torque balance on a wall grain rolling between a flat wall and a bulk obstacle, capped by the
-    spin-braking torque of 1 bulk + 2 co-rotating vertical neighbours under isotropic flight stress, gives
-    κ_E(μw, μ) = min(1/2, (2/π)·arctan(min(μw, 3μ))) with no fitted parameters.
-  - The 1/2 ceiling is pure rolling (v = v_w/2), verified at μw = μ = 1.5 (0.496), in a zero-gravity Couette
-    cell (0.495), and causally by rough walls breaking past 1/2 to 0.78–0.94.
-  - Pre-registered 2D blind test on 5 new (μw, μ) settings (`runs/rw46`, 7cb4462): passes 3 of 4 criteria,
-    RMSE 0.038 vs 0.138 for law v8 (×3.6 better). Inside law v8 on all 139 runs and `blind6`, it matches or
-    beats the 3-parameter fitted κ(μw) (`blind6` rms ×1.23–1.24 vs ×1.25).
-  - Open: the corner μw ≈ 3μ is rounded by fluctuating neighbour counts, and 3D saturates lower (~0.37) than
-    1/2 at μw ≥ 1.0.
-- **Fourth constant derived (`(H/30)^0.25` + `0.89`) and fifth constant's 2D/3D ratio + `Γ`-law blind-tested (note 47, count: 4 of 5 derived + #5 reduced to one O(1) constant):**
-  - Momentum balance on the 2 d wall shear layer during flight (`λ m du/dt = μw F_n (1 − u/(κ_E V_C))`)
-    derives the depth factor `f_ode(H, μw, μ, Γ)` with zero fitted parameters and literal prefactor `1.00`
-    (eliminating all five lag constants `0.89, 0.4, 0.7, 0.3, 0.25` at once; beats law v8 on all 139 runs
-    `×0.98/×1.30` vs `×1.00/×1.32` and `blind6` `×0.97/×1.22` vs `×0.94/×1.25`). Causal heavy-lid knockout at
-    fixed `H = 10 d` confirms confining force `F_n(H)` sets the suppression (`slip_E +50%`).
-  - Pre-registered blind test (`runs/depth47`, commit `9223674`): passes `P1` (`H10/H30` shifts `+0.130` on
-    `slip_E` and `+0.214` on `lag_L` with `μw, μ`, falsifying `(H/30)^0.25`), while `P2–P4` fail under constant
-    `K_fl = 0.064` — revealing that note 06's `K_fl(Γ) = 0.0215·(Γ − 1)^1.5` must be kept at `Γ = 2` (restoring
-    it cuts the 8-setting `slip_E` RMS from `×1.40` to `×1.17`, and `×1.15` with measured `K_fl`).
-  - For `X*`: Effective Medium Theory for linear springs (`k_t/k_n = 2/7`) derives the 2D/3D ratio
-    `√(69/40) = 1.3134` with zero parameters, resolves note 39's `t0 = 0.060` bug and loose-3D packing bias,
-    and resolves note 40's `Γ = 2.5` split as 1-seed noise. `X*(Γ, D) = X_0(D)/(Γ − 1)` (`X_0 = 0.247` in 2D,
-    `0.188` in 3D) **passes 2/2 pre-registered blind criteria** (`runs/xstar47`, `runs/xstar47_3d`: **8/9**
-    overall vs 4/9 for law v8; **5/6 head-to-head** vs 1/6) and scores **318/328 (97.0%)** across the full repo
-    (**84/86 = 97.7%** at `Γ ≠ 3`). The single O(1) constant `1/4` in `(ω/ω_1)(Γ − 1) = 1/4` remains
-    semi-empirical (1-DOF elastic slabs do not derive it).
-- **Fifth and final fitted constant derived — `ℓ0 = 13.5` from steric cage-breaking × Rankine–Janssen hold (note 48, count: 5 of 5):**
-  - Causal knockouts (480-bin stop-front microscope, transient flat-bed turn-on, real-snapshot drops, 5
-    zero-landing-friction runs, and surgical landing-only `μ_land` and `μw_land` sweeps) prove local give-back
-    is the product of **two independent zero-parameter mechanisms**: (1) in-flight steric cage survival
-    `E_cage(z) = 1 / (1 + (z/H)·lag_ode/(d/2))` (Poisson equator-saddle survival marginalized over exponential
-    grain slip, verified alone on 20 frictionless-landing bands to RMSE `0.086`, bias `+0.018`), and (2)
-    at-landing Rankine–Janssen wall-layer hold `E_hold(z) = (1 − exp(−z/z_J))/(z/z_J)` with
-    `z_J = λ / (K_a(φ)·min(μw, μ_s)) = 11.35 d` (`λ = 2 d`, textbook critical-state `μ_s = 0.35`, insensitive
-    to `μ_s ∈ [0.30, 0.70]` because `K_a tan φ` sits at its stationary maximum `1/(3√3)`).
-  - Pre-registered blind DEM test (`runs/gb48` in 2D, `runs/gb48_3d` in 3D, predictions committed at `65ef865`):
-    **passes 4 of 4 criteria** and beats note 34 on **7 of 7 settings** (overall RMSE `0.0986` vs `0.1533`).
-    At fixed `Aω = 2.00`, raising `μw` from `0.35 → 1.00` drops `E_L` by `−0.291` in 2D and `−0.186` in 3D
-    (`0.516 → 0.331` vs predicted `0.488 → 0.337`), decisively falsifying note 34's `ΔE = 0`.
-  - Replacing **all five** fitted pieces of law v8 at once gives `0.1136` RMSE on 158 height bands (vs `0.1133`),
-    `×0.99/×1.36` on all 139 runs (vs `×1.00/×1.32`), `×1.21` on `|drift| ≥ 0.05` (beating `×1.22`), and
-    `×0.96/×1.21` on `blind6` (beating `×0.94/×1.25`).
-  - Honest remaining limits: at deep high-`ω` tiny-lag settings (`gb_hiom_H43`, `H = 43, ω = 3.5`), `E_L = 0.233`
-    decays even faster than the `1/z` Janssen column-average tail (`0.418`); and when `μ < 0.25` across the
-    *whole* cycle (`runs/q36`, `runs/rw46`), full-cycle unjamming pushes `E` closer to `1` than landing-only shear
-    predicts (`0.75–1.01` vs `0.46–0.63`).
+- **Rolling-wedge model for κ(μw, μ) (note 46, backed by blind test):**
+  - Force and torque balance on a wall grain rolling between a flat wall and a bulk neighbour, with spin
+    braking from 1 bulk + 2 vertical wall neighbours under isotropic flight stress, gives
+    κ_E(μw, μ) = min(1/2, (2/π)·arctan(min(μw, 3μ))).
+  - The 1/2 ceiling is pure rolling (v = v_w/2), checked at μw = μ = 1.5 (0.496, `runs/ko46_pre`), in a
+    zero-gravity shear cell (~0.50, `sim/couette_kappa.c`), and with rough walls that break past 1/2
+    (0.78–0.94).
+  - Blind test on 5 new 2D (μw, μ) settings (`runs/rw46`, predictions committed at `7cb4462`): passes 3 of 4
+    criteria, RMSE 0.038 vs 0.138 for law v8. Used inside law v8 on the 139 runs without the depth ODE, it
+    gives rms ×1.38 unless scaled by one fitted factor 0.76 (then ×1.32, matching law v8).
+  - Open: the corner μw ≈ 3μ is rounded, and 3D saturates lower (~0.37) than 1/2 at μw ≥ 1.0.
+- **Depth factor and landing threshold X*(Γ, D) (note 47: X* backed by blind test, depth partial):**
+  - A momentum balance on the 2 d wall layer during flight (`λ m du/dt = μw F_n (1 − u/(κ_E V_C))`), using
+    measured λ = 2 d, bulk speed share 0.82, and note 06's K_fl = 0.064 at Γ = 3, reproduces the shape of
+    `0.89·(H/30)^0.25` without refitting the five lag constants (`×0.98/×1.30` on 139 runs vs law v8's
+    `×1.00/×1.32`). Putting heavy grains on top of a shallow H = 10 d bed (`runs/ko47_lid`, `top_mult = 10`)
+    doubles F_n and raises wall slip by 50%, confirming confining force drives the depth effect.
+  - Blind test for depth (`runs/depth47`, committed at `9223674`): passes only 1 of 4 criteria with fixed
+    K_fl = 0.064 (P1 passes: H10/H30 shifts +0.130 with μw and μ, ruling out a universal `(H/30)^0.25`; P2–P4
+    fail, mainly because K_fl drops at Γ = 2). Restoring note 06's fitted K_fl(Γ) = 0.0215·(Γ − 1)^1.5 after
+    the fact lowers the 8-setting slip RMS from ×1.40 to ×1.17, so the Γ side of the depth model still needs
+    a fresh blind test.
+  - For X*: fixing a 0.065 early-trigger bug in note 39's drop analysis removes t0 = 0.060. Effective Medium
+    Theory for linear springs (k_t/k_n = 2/7) gives the 2D/3D wave-speed ratio √(69/40) = 1.313, and extra
+    seeds (`runs/ko47_g25`) show note 40's Γ = 2.5 split was 1-seed noise. The threshold
+    X*(Γ, D) = X0(D)/(Γ − 1) (X0 = 0.247 in 2D, 0.188 in 3D) passes 2 of 2 blind criteria (`runs/xstar47`,
+    `runs/xstar47_3d`: 8/9 overall vs 4/9 for law v8; 5/6 head-to-head vs 1/6) and classifies 318/328 (97.0%)
+    of clear runs in the repo. The 1/4 prefactor in X0 and the 0.75 spread factor remain empirical.
+- **Two-part model for the give-back length ℓ0 = 13.5 (note 48: μw dependence backed by blind test, amplitude partial):**
+  - Phase-switched friction tests (`sim/dem.c` with `mu_land`, `muw_land`; `runs/ko48_land`, verified by
+    `analysis/knockouts_46_48.py`) separate two effects at landing: (1) grains that slipped past d/2 during
+    flight change neighbours and do not snap back even with zero friction at landing (5 frictionless-landing
+    runs, 20 interior bands: RMSE 0.086 for `1 / (1 + (z/H)·lag/(d/2))`); (2) when both μ and μw are active
+    at landing, wall-layer shear brakes the upward push with Janssen average `(1 − exp(−z/z_J))/(z/z_J)`,
+    giving z_J = 11.35 d for λ = 2 d and literature internal friction μs = 0.35.
+  - Blind test (`runs/gb48`, `runs/gb48_3d`, predictions committed at `65ef865`): passes 4 of 4 criteria and
+    is closer than note 34 on all 7 settings (RMSE 0.0986 vs 0.1533). At fixed Aω = 2.00, raising μw from
+    0.35 to 1.00 drops E_L by 0.291 in 2D and 0.186 in 3D (note 34 predicted 0). However, the criteria mainly
+    tested the direction and size of these shifts, and absolute errors still reach 0.15 (`gb_mid_mw035`) and
+    0.19 (`gb_hiom_H43`, where E_L = 0.233 falls faster than the 1/z Janssen tail).
+  - Combined with notes 46–47, the full model matches law v8 about as well with fewer fitted numbers
+    (158 interior bands 0.1136 vs 0.1133; all 232 bands 0.129 vs 0.124; 139 runs ×0.99/×1.36 vs ×1.00/×1.32;
+    blind6 ×0.96/×1.21 vs ×0.94/×1.25). When μ < 0.25 over the whole cycle (`runs/q36`, `runs/rw46`), the bed
+    unjams and E climbs to 0.75–1.01, well above the model (0.46–0.63).
 
 ![summary](results/summary_figure.png)
 
@@ -529,6 +533,7 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [43](notes/43_lag_follows_the_bed_middle.md) (the wall layer slips by a fixed share of how far the bed's middle moves; that distance, not κ, grows in soft deep beds at Γ = 2; blind test on 8 runs passed). →
 [44](notes/44_driven_column_model.md) (a soft column with drop-test stiffness, driven only in contact, predicts the middle's excursion with no fit on shaken runs) →
 [45](notes/45_same_settings_different_runs.md) (seeds differ by how high the bed flies, not by its packing; per cycle the lag follows the flight) →
-[46](notes/46_rolling_wedge_kappa.md) (third constant derived: zero-parameter rolling-wedge law κ_E(μw, μ) = min(1/2, (2/π)·arctan(min(μw, 3μ))), blind-tested on `runs/rw46`, 3 of 5 constants now explained) →
-[47](notes/47_depth_ode_and_landing_crossover.md) (fourth constant `(H/30)^0.25` + `0.89` derived with zero fitted parameters from the wall-layer momentum ODE; fifth constant's 2D/3D ratio `√(69/40)` derived from EMT and `X*(Γ, D) = X_0(D)/(Γ − 1)` passes blind test 8/9 overall, 5/6 head-to-head on `runs/xstar47`, `runs/xstar47_3d`, and 318/328 across the repo).
+[46](notes/46_rolling_wedge_kappa.md) (rolling-wedge model for κ(μw, μ), blind-tested on `runs/rw46`: 3/4 criteria, RMSE 0.038 vs 0.138 for law v8; 3D ceiling ~0.37 open) →
+[47](notes/47_depth_ode_and_landing_crossover.md) (wall-layer momentum ODE for depth: 1/4 blind criteria with fixed K_fl, post-hoc fix via note 06's K_fl(Γ); EMT 2D/3D ratio √(69/40) and X*(Γ, D) = X0(D)/(Γ − 1) pass blind test 8/9 overall, 5/6 head-to-head on `runs/xstar47`, `runs/xstar47_3d`, 318/328 = 97.0% on the repo; 1/4 prefactor and 0.75 spread factor remain empirical) →
+[48](notes/48_giveback_cage_and_janssen.md) (two-part model for ℓ0 = 13.5 from flight cage slip past d/2 and Janssen wall hold z_J = 11.35 d: 4/4 blind shift criteria on `runs/gb48`, `runs/gb48_3d`, RMSE 0.0986 vs 0.1533 for note 34; combined model matches law v8 about as well with fewer fitted numbers, ×1.36 vs ×1.32 on 139 runs).
 Code and reproduction: [README.md](README.md).
