@@ -39,8 +39,19 @@ To see why single-mechanism theories failed in notes 34–39, we added optional 
    Dropping a real pre-landing snapshot (`runs/ko48_land/snap_w1.txt`, `w1d_v10_mu0`) onto a floor at small speed v_imp = 1.0 with μ = μw = 0 reproduces the height decay (1.06 → 0.62 → 0.53 → 0.42 → 0.17), showing that the first mechanism is already set by the grain positions before impact. Doubling H from 29 to 57 d at zero landing friction (`ld0_w2_H58`) leaves E_L = 0.65 (instead of 0.24 with friction on).
 5. **Landing-only friction sweeps (identical flight μ = μw = 0.5, Γ = 3, ω = 2, H ≈ 29 d; `runs/ko48_land`):**
    - Varying `mu_land` (with `muw_land = 0.5`): E_L = 0.823 (0.00), 0.629 (0.10), 0.499 (0.15), 0.489 (0.25), 0.356 (0.35), 0.338 (0.50).
-   - Varying `muw_land` (with `mu_land = 0.5`): E_L = 0.605 (0.00), 0.476 (0.02), 0.449 (0.08), 0.392 (0.20), 0.338 (0.50), 0.440 (1.50).
+   - Varying `muw_land` (with `mu_land = 0.5`): E_L = 0.605 (0.00), 0.476 (0.02), 0.449 (0.08), 0.392 (0.20), 0.338 (0.50), 0.440 (1.50; not reproduced, see below).
    - Both μ and μw at landing are needed to hold the wall layer down. If `mu_land = 0`, wall grains spin freely and get squeezed upward by the landing bulk (v_w = +0.31, E_L = 0.823). If `muw_land = 0`, the wall layer is also squeezed upward (v_w = +0.21, E_L = 0.605). With both active, v_w stays ≤ 0 and the stop-time gap `t_stop_bulk(z) − t_stop_wall(z)` shrinks with height z, saturating above μ, μw ≈ 0.35.
+6. **Which simulator made these runs.** Of the 23 archived runs in `runs/ko48_land`, only `verify_ld0` was made with the committed `sim/dem.c`. The other 22 come from earlier builds that did not write the landing-friction setting into their `.meta` files: for example `lmu2_015`, `lmu2_035` and `lmw3_150` have identical `.meta` files, and the `ld0_*` runs switched the wall friction off with `wph1/wph2` (wall friction on only from 30° to 270°). Their run names are the only record of the landing setting. Fresh controls with the committed `sim/dem.c` (same seed, time step and settings as `verify_ld0`, landing setting recorded in `.meta`; checked by `analysis/knockouts_46_48.py`):
+
+| control run | landing setting | E_L fresh | E_L archived |
+|---|---|---:|---:|
+| `verify_ref` | none (μ = μw = 0.5) | 0.344 | 0.338 (`swap_ref05`) |
+| `verify_ld0` | `mu_land = muw_land = 0` | 0.690 | 0.700 (`ld_mw0_mu00`) |
+| `verify_lmu015` | `mu_land = 0.15` | 0.534 | 0.499 (`lmu2_015`) |
+| `verify_lmw000` | `muw_land = 0` | 0.587 | 0.605 (`ld_mw0_mu05`) |
+| `verify_lmw150` | `muw_land = 1.5` | 0.356 | 0.440 (`lmw3_150`) |
+
+   Four of five agree within 0.035. The rise at `muw_land = 1.5` is not reproduced: the fresh run stays at the reference value, which fits the saturation above μw ≈ 0.35 better. The flight lag of these controls stays within 0.376–0.432 (reference 0.419), so the landing window (bins 36–47 and 0–3, which also covers the first bins of the takeoff push) changes the flight only slightly.
 
 ### Rejected hypotheses
 1. *Inward corner motion during landing:* inward shift happens during flight, not landing.

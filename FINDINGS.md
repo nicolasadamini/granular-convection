@@ -114,8 +114,8 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     braking from 1 bulk + 2 vertical wall neighbours under isotropic flight stress, gives
     κ_E(μw, μ) = min(1/2, (2/π)·arctan(min(μw, 3μ))).
   - The 1/2 ceiling is pure rolling (v = v_w/2), checked at μw = μ = 1.5 (0.496, `runs/ko46_pre`), in a
-    zero-gravity shear cell (~0.50, `sim/couette_kappa.c`), and with rough walls that break past 1/2
-    (0.78–0.94).
+    zero-gravity shear cell (0.45 at μw = 1.0, 0.51 at μw = 1.5, `sim/couette_kappa.c`), and with rough
+    walls that break past 1/2 (0.78 shaken, 0.98 in the shear cell).
   - Blind test on 5 new 2D (μw, μ) settings (`runs/rw46`, predictions committed at `7cb4462`): passes 3 of 4
     criteria, RMSE 0.038 vs 0.138 for law v8. Used inside law v8 on the 139 runs without the depth ODE, it
     gives rms ×1.38 unless scaled by one fitted factor 0.76 (then ×1.32, matching law v8).
@@ -125,7 +125,8 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     measured λ = 2 d, bulk speed share 0.82, and note 06's K_fl = 0.064 at Γ = 3, reproduces the shape of
     `0.89·(H/30)^0.25` without refitting the five lag constants (`×0.98/×1.30` on 139 runs vs law v8's
     `×1.00/×1.32`). Putting heavy grains on top of a shallow H = 10 d bed (`runs/ko47_lid`, `top_mult = 10`)
-    doubles F_n and raises wall slip by 50%, confirming confining force drives the depth effect.
+    raises F_n and wall slip (+50% in the archived pair, +38% in a fresh matched pair with the committed
+    simulator), confirming confining force drives most of the depth effect.
   - Blind test for depth (`runs/depth47`, committed at `9223674`): passes only 1 of 4 criteria with fixed
     K_fl = 0.064 (P1 passes: H10/H30 shifts +0.130 with μw and μ, ruling out a universal `(H/30)^0.25`; P2–P4
     fail, mainly because K_fl drops at Γ = 2). Restoring note 06's fitted K_fl(Γ) = 0.0215·(Γ − 1)^1.5 after
@@ -143,7 +144,9 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     flight change neighbours and do not snap back even with zero friction at landing (5 frictionless-landing
     runs, 20 interior bands: RMSE 0.086 for `1 / (1 + (z/H)·lag/(d/2))`); (2) when both μ and μw are active
     at landing, wall-layer shear brakes the upward push with Janssen average `(1 − exp(−z/z_J))/(z/z_J)`,
-    giving z_J = 11.35 d for λ = 2 d and literature internal friction μs = 0.35.
+    giving z_J = 11.35 d for λ = 2 d and literature internal friction μs = 0.35. Only one of the 23
+    archived landing runs was made with the committed simulator; fresh controls reproduce 4 of 5 checked
+    settings within 0.035 (the odd rise at landing wall friction 1.5 is not reproduced).
   - Blind test (`runs/gb48`, `runs/gb48_3d`, predictions committed at `65ef865`): passes 4 of 4 criteria and
     is closer than note 34 on all 7 settings (RMSE 0.0986 vs 0.1533). At fixed Aω = 2.00, raising μw from
     0.35 to 1.00 drops E_L by 0.291 in 2D and 0.186 in 3D (note 34 predicted 0). However, the criteria mainly

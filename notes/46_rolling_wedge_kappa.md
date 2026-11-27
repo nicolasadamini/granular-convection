@@ -21,10 +21,11 @@ to the bulk (v_bulk = 0) and the in-flight contact stress is nearly isotropic (�
    Eulerian slip share of the flight excursion, κ_E = −lag / excursion, cannot exceed **1/2** on a flat wall.
    - Checked in a zero-gravity, zero-shaking 2D planar Couette cell (`sim/couette_kappa.c`, checked by
      `analysis/knockouts_46_48.py`) at the in-flight packing fraction (φ = 0.82): the wall layer localises to
-     1–2 d and saturates near v_1/v_w ≈ 0.50 for μw = 1.0–1.5 (with μ = 0.5), whereas rough walls (`rwall = 0.5`)
-     jump to 0.93–0.94.
+     1–2 d with v_1/v_w = 0.45 at μw = 1.0 and 0.51 at μw = 1.5 (with μ = 0.5), whereas rough walls (`rwall = 0.5`)
+     jump to 0.98. The archived check runs one wall speed and one normal stress; the earlier claim that the
+     ceiling does not depend on wall speed (×6) or normal stress (×34) has no archived run.
    - Causal check: rough walls (`runs/rough`, rwall = 0.5, pockets block rolling) break straight through 1/2
-     to κ_E = 0.78 (shaken) and 0.94 (Couette).
+     to κ_E = 0.78 (shaken) and 0.98 (Couette).
    - In law v8's inelastic-ball gap units (excursion/gap_ball ≈ 0.81–0.85), 1/2 × 0.81 = 0.405 reproduces law
      v8's fitted asymptote 0.40.
 
@@ -98,6 +99,9 @@ Exploratory 2D checks run before pre-registration (`runs/ko46_pre`, 7 additional
 scored by `analysis/knockouts_46_48.py`) also confirmed the 1/2 ceiling at (μw = 1.5, μ = 1.5) (κ_E = **0.496**
 vs 0.500), the drop with μ at μw = 1.5 (0.496 → 0.481 → 0.356 → 0.205 for μ = 1.5, 0.5, 0.2, 0.1), and
 spin-up decoupling at μ = 0, μw = 1.0 (κ_E = 0.093, residual spin-up transient only).
+Two of the seven pairs fit less well: at (μw = 0.2, μ = 1.5) κ_E = 0.081 against 0.126 predicted (−36%), and
+at (μw = 0.2, μ = 0.2) 0.114 against 0.126. Both are low-μw settings, where the wall layer slides more
+than the wedge allows.
 
 ## 3. Existing corpus and replacement inside law v8
 - **Existing 2D μw sweep** (`mw`, `sweep`, n = 9, μ = 0.5, μw = 0.1–1.5): 0-param κ_rw RMSE = **0.021**

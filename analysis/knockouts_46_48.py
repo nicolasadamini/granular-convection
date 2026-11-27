@@ -2,7 +2,7 @@
 """Reproducible verification of all causal knockouts cited in Notes 46, 47, and 48.
 
 Reads archived knockout runs in runs/ko46_pre, runs/ko47_h10, runs/ko47_lid, runs/ko47_g25,
-and runs/ko48_land, and runs the standalone C probes sim/couette_constP.c and sim/slab1d.c.
+and runs/ko48_land, and runs the standalone C probes sim/couette_kappa.c and sim/slab1d.c.
 
 usage: python3 analysis/knockouts_46_48.py   (writes results/knockouts_46_48.json)
 """
@@ -157,6 +157,10 @@ def check_note48():
         ("ld_mw0_mu05", "muw_land=0.00"), ("lmw3_002", "muw_land=0.02"),
         ("lmw3_008", "muw_land=0.08"), ("lmw3_020", "muw_land=0.20"),
         ("lmw3_150", "muw_land=1.50"),
+        # fresh controls, committed sim/dem.c, landing setting recorded in .meta
+        ("verify_ref", "fresh ref"), ("verify_ld0", "fresh mu_land=muw_land=0"),
+        ("verify_lmu015", "fresh mu_land=0.15"), ("verify_lmw000", "fresh muw_land=0.00"),
+        ("verify_lmw150", "fresh muw_land=1.50"),
     ]:
         pre = os.path.join(RUNS, "ko48_land", nm)
         if not os.path.exists(pre + ".phase"):
