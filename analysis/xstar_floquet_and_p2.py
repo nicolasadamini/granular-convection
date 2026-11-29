@@ -283,12 +283,26 @@ def score_partB(pred):
     )
 
 
+# Frozen Note 51 run-directory scope so future batches (note 52+) do not alter Note 51's 450-run count.
+NOTE51_RUN_DIRS = (
+    "b37", "base", "base2", "bi37", "blind", "blind2", "blind3", "blind4", "blind5", "blind6",
+    "cap", "causal", "cyl", "d3", "depth", "depth47", "depth49", "depth49_3d", "depth_w3",
+    "ex43", "finestop", "gb3d", "gb48", "gb48_3d", "gb50", "gb50_3d", "gx40", "intruder",
+    "intruder_stiff", "kick", "knockout", "ko46_pre", "ko47_g25", "ko47_h10", "ko47_lid",
+    "ko48_land", "ko50_gb", "ko51_xstar", "lagr2d", "lagr3d", "lagr_k5", "landmap2d",
+    "landmap3d", "landmap_kn", "lt37", "muwH", "mw", "numerics", "q36", "quick", "rot",
+    "rough", "rw46", "rw46_3d", "seeds", "seeds2d", "smallA", "stiff", "stress", "sweep",
+    "tilt", "v36", "wallc", "width", "width2d", "xstar47", "xstar47_3d", "xstar51", "xstar51_3d",
+)
+
+
 def score_all_repo_landings():
     rows = []
-    for f in sorted(glob.glob(os.path.join(RUNS, "*/*.phase"))):
+    phase_files = []
+    for d in NOTE51_RUN_DIRS:
+        phase_files.extend(sorted(glob.glob(os.path.join(RUNS, d, "*.phase"))))
+    for f in phase_files:
         p = f[:-6]
-        if any(tag in p for tag in ("/test", "/drop")):
-            continue
         try:
             m = load_meta(p)
         except Exception:
