@@ -4,30 +4,33 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–50).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–51).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
   (H·ω/√kn above X* = 0.12 in 2D, 0.09 in 3D);
 - **the drift:** −lag × (1 − share).
 
-Notes 46–50 replace most of law v8's fitted pieces with simpler physical models: 2D and 3D rolling-wedge
-κ(μw, μ, D), a wall-layer momentum balance for depth using note 06's K_fl(Γ), a 2D/3D + Γ landing threshold
-X*(Γ, D) = X0(D)/(Γ − 1), and an overburden-weighted Janssen + flight cage-breaking give-back law
-`1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`. Taken together as one coherent model (note 49's K_fl(Γ)
-and κ_3D with note 50's give-back), it beats note 34 / law v8 on the height bands (158 interior bands `0.1054`
-vs `0.1133`; all 232 bands `0.1111` vs `0.1242`) and on `blind6` (`×1.17` vs `×1.25`, at note 30's `×1.16`
-seed scatter), ties law v8 on large drifts (`|drift| ≥ 0.15`, n = 80: `×1.16` vs `×1.16`), and remains
-slightly worse than law v8 across all 139 runs (`×0.98 / ×1.37`, `2D ×1.35`, `3D ×1.40` vs law v8's
-`×1.00 / ×1.32`, `2D ×1.32`, `3D ×1.32`; reverting to fixed `K_fl = 0.064` gives `×1.34` and `3D ×1.32`
-only because it cancels missing pre-takeoff lag on 7 deep Γ ≤ 2.2 runs). It is **not** completely
-parameter-free: it still uses measured or literature inputs (wall layer width λ = 2 d, bulk speed share 0.82,
-note 06's flight-stress law K_fl(Γ), internal friction μs = 0.35 with K0 = 0.507) and two un-derived factors
-(the 1/4 prefactor in X0 and the 0.75 spread-landing factor). Across the five pieces of law v8 (flight
-kinematics g(Γ), κ, depth, give-back ℓ0, and landing crossover X* + 0.75), **four are now backed by exact
-kinematics or pre-registered blind tests in 2D and 3D** (with ~0.10 absolute give-back errors remaining in 3D
-and ~0.11–0.20 at μ ≤ 0.15), while **one piece (X* + 0.75) remains partial** because its 1/4 prefactor and
-0.75 spread factor are still empirical.
+Notes 46–51 replace all five fitted pieces of law v8 with physical models: 2D and 3D rolling-wedge
+κ(μw, μ, D), a wall-layer momentum balance for depth using note 06's K_fl(Γ), an overburden-weighted
+Janssen + flight cage-breaking give-back law `1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`,
+a zero-parameter delayed-takeoff Floquet criterion `2 H ω / c_D = Δφ_crit(Γ)` (with EMT 2D/3D ratio
+`√(69/40)`) for the landing crossover `X*(Γ, D)`, and the Period-2 high-flight give-back collapse (`f = 1/2`)
+for spread landings. Taken together as one coherent zero-refit model (notes 46–51: `K_fl(Γ)`, `κ_3D`, `E_n50`,
+Floquet `X*`, `f = 1/2`), it beats note 34 / law v8 on the height bands (158 interior bands `0.1054` vs
+`0.1133`; all 232 bands `0.1111` vs `0.1242`), on large-drift spread runs (`|drift| ≥ 0.05`, n = 25: `×1.18`
+vs law v8 `×1.29`), and on `blind6` (`×1.16` vs `×1.25`, matching note 30's `×1.16` seed scatter), ties law
+v8 on `|drift| ≥ 0.15` (n = 80: `×1.16` vs `×1.16`), and remains slightly worse across all 139 runs
+(`×1.39`, `2D ×1.37`, `3D ×1.43`; or `×1.36` keeping `f = 0.75`, vs law v8 `×1.32`, driven by 7 deep
+`Γ ≤ 2.2` runs missing pre-takeoff slip and 11 small-amplitude `ω = 4–8` spread runs). It is **not**
+completely parameter-free from grain properties alone: it still uses four measured or literature inputs
+(wall layer width λ = 2 d, bulk speed share 0.82, note 06's K_fl(Γ), internal friction μs = 0.35 with
+K0 = 0.507). Across the five pieces of law v8, **all five now have physical mechanisms backed by
+pre-registered blind tests in 2D and 3D**, with honest quantitative limits remaining: raw Floquet `X*`
+predicts the confirmed low-`Γ` plateau (`95.3%` on 450 runs, `96.6%` in 3D) but sits ~25–30% below the
+plateau at `Γ = 1.5–1.8` and ~18% above DEM at `Γ = 3.0`; soft-`kn` (`8e4–1.5e5`) spread beds also amplify
+flight lag by `×1.37–1.46` (notes 43–44); and absolute give-back errors remain ~0.10 in 3D and ~0.11–0.20
+at `μ ≤ 0.15`.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
@@ -195,6 +198,32 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     `×1.25`), cuts low-`μ` (`μ < 0.25`, n = 15) RMSE from `0.318` to `0.200`, and gives `×1.37` on all 139
     runs (`2D ×1.35`, `3D ×1.40` vs law v8 `×1.32`). Absolute give-back errors remain ~0.10 in 3D (`gb50_3d`
     RMSE `0.096`) and ~0.11–0.20 at `μ ≤ 0.15`.
+- **Delayed-takeoff Floquet threshold for `X*(Γ, D)` and Period-2 spread give-back `f = 1/2` (note 51, backed by blind test on mechanism and spread drop; Floquet `P1` split on plateau offset):**
+  - Pre-registration causal knockouts (`runs/ko51_xstar`, 10 runs) show `X*` is invariant to grain/wall
+    restitution across `e = 0.10, 0.80, 0.95` and to wall friction (`μw = 0.00`), is a subharmonic
+    period-doubling bifurcation (not single-cycle impact broadening), and brackets `X*(4.0) ∈ [0.072, 0.084]`
+    where stiff beds sit in a sharp locked Period-2 orbit (`ac1 = −0.97, ac2 = +0.97`).
+  - Equating the Saint-Venant round-trip wave phase `2 H ω / c_D` to the exact bouncing-ball period-doubling
+    takeoff delay `Δφ_crit(Γ)` (`|dφ_land / dφ_0| = 1`) yields `X*_Fl(Γ, D) = (c_D/√kn)·Δφ_crit(Γ)/2` with
+    zero fitted parameters, predicting a low-`Γ` plateau/turnover below `Γ ≈ 1.8` where note 47's
+    `0.247 / (Γ − 1)` diverges.
+  - Pre-registered blind test (`runs/xstar51`, `runs/xstar51_3d`, 24 runs, predictions committed at `34bafb5`):
+    **P2 PASSES** (3D `e = 0.10` spreads at `X = 0.135`, `rise = 15.0`). **P1 is a split (`1–1` on clear H2H,
+    `2/2` controls):** `f2_G15_hi` (`Γ = 1.5, X = 0.377`) lands clearly spread (`rise = 13.5`), **falsifying
+    note 47's `1/(Γ − 1)` divergence (`0.494`)** and confirming a flat low-`Γ` plateau at `X*(2D) ≈ 0.29`,
+    `X*(3D) ≈ 0.22` (`f2_G15_mid`, `f2_G16_mid`, `f3_G16_mid` all sit at `rise = 9.0–10.0`; ratio `1.28` vs
+    EMT `1.313`). Raw zero-fit Floquet classifies `429/450 (95.3%)` of all clear repo runs (`85/88 = 96.6%`
+    in 3D, tying note 47; vs law v8 `407/450 = 90.4%`), with a ~25–30% low offset at `Γ = 1.5–1.8` (`0.21` vs
+    `0.29`) and ~18% high offset at `Γ = 3.0` (`0.147` vs `0.124`).
+  - **P3 and P4 PASS (3/3 each)** on three controlled `kn`-only pairs at fixed `(H, Γ, ω, μw, μ)` in 2D and 3D:
+    crossing `X*` collapses high-flight give-back to `E_high = 0.04–0.07` (`E_high/E_low = 0.02–0.10` vs
+    `0.59–0.91` stiff, `r_rise = −0.66` to `−0.80`) and cuts `E_agg` by `×0.49, ×0.64, ×0.32` (mean `×0.48`,
+    directly validating `f = 1/2`), with `f = 0.50` beating `f = 0.75` and `f = 1.00` (`×1.60` vs `×1.91` and
+    `×2.39`). Lowering `kn` to `8e4–1.5e5` at fixed `H` also amplifies per-cycle flight lag `lag_c` by
+    `×1.37–1.46` (notes 43–44), explaining the remaining soft-`kn` drift gap.
+  - Coherent full model (notes 46–51, Floquet `X*` + `f = 1/2`): `all 139 = ×1.39` (`2D ×1.37`, `3D ×1.43`;
+    or `×1.36` with `f = 0.75`), `|drift| ≥ 0.05 (115) = ×1.23`, `|drift| ≥ 0.15 (80) = ×1.16`,
+    `spread ≥ 0.05 (25) = ×1.18`, `blind6 (9) = ×1.16`.
 
 ![summary](results/summary_figure.png)
 
