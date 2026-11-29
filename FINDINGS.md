@@ -4,14 +4,14 @@ I did not "solve" granular convection in the sense of a closed theory from first
 for every regime. I did get a mechanism, a scaling law and a set of predictions. Each was tested
 causally in an independent grain simulator, and each fails in places that I list below.
 
-**Where it stands (notes 27–52).** The wall drift (the speed of the convection rolls) is predicted from
+**Where it stands (notes 27–53).** The wall drift (the speed of the convection rolls) is predicted from
 the settings alone (Γ, ω, wall friction μw, bed depth H, grain stiffness kn, 2D or 3D) by law v8:
 - **the flight lag:** 0.89·κ(μw)·g(Γ)·A·(H/30)^0.25;
 - **the share given back at landing:** 1/(1 + (H·Aω/29)^1.25), or 0.75 of that when the landing is spread
   (H·ω/√kn above X* = 0.12 in 2D, 0.09 in 3D);
 - **the drift:** −lag × (1 − share).
 
-Notes 46–52 replace four of law v8's five fitted pieces with physical models backed by blind tests in 2D
+Notes 46–53 replace four of law v8's five fitted pieces with physical models backed by blind tests in 2D
 and 3D: 2D and 3D rolling-wedge κ(μw, μ, D), a wall-layer momentum balance for depth using note 06's K_fl(Γ),
 and an overburden-weighted Janssen + flight cage-breaking give-back law
 `1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`, together with exact flight kinematics g(Γ).
@@ -23,20 +23,29 @@ and `×1.52` pair RMS), placing the effective spread factor in `[0.50, 0.75]` (`
 `×1.099`; `f = 0.50` wins the 3 clean 3D sharp-to-spread pairs at `×1.041`). However, note 51's Floquet
 ansatz failed its `≥ 4/5` head-to-head criterion (`1–1`, 3 runs on the boundary; `95.3%` on 450 runs vs
 note 47's `97.1%`) and note 52's pre-registered criteria for `f = 1/2` failed (`0/5`, partly because 2D
-`Γ = 3.5–3.8` stiff controls were already Period-2). Taken together as one coherent model (notes 46–50 with
-note 49's `K_fl(Γ)` and `κ_3D`, note 50's `E_n50`, and `f = 0.75`), it beats note 34 / law v8 on the height
-bands (158 interior bands `0.1054` vs `0.1133`; all 232 bands `0.1111` vs `0.1242`) and on `blind6` (`×1.17`
-vs `×1.25`, at note 30's `×1.16` seed scatter), hits `×1.099` on note 52's 6 stiff blind spread runs, ties
-law v8 on `|drift| ≥ 0.15` (n = 80: `×1.16` vs `×1.16`), and remains slightly worse across all 139 runs
-(`×1.37`, `2D ×1.35`, `3D ×1.40` vs law v8 `×1.32`; switching to Floquet `X*` + `f = 0.50` gives `×1.39`
-overall, `×1.18` on large-drift spread runs, and `×1.16` on `blind6`, while `f = 0.00` gives `×1.47–×1.50`).
+`Γ = 3.5–3.8` stiff controls were already Period-2).
+**Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
+term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
+`j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
+20 fresh 2D/3D runs (`runs/lowg53`, `runs/lowg53_3d`, 2 seeds per setting): all four lag sub-criteria pass
+(2D `kn` knockout `×1.67`, 3D `kn` knockout `×1.48` against `×1.04–1.11` 3D seed scatter, depth `H46/H12 = ×9.87`,
+low-`μ` clamping drop `0.33`, and 10-setting blind `lag_L` RMS `×1.314` vs `×2.345` note 50 and `×1.813` law v8),
+while `drift_L` fails on `P1`, `P2`, and `P4` because post-landing elastic rebound on stiff beds bypasses
+main-landing give-back (`E_L = 0.24–0.27` vs `0.36–0.54` on soft beds) and `lg_mu15_soft` drops to `0.001 d`
+(`×2.63` on 9 settings, `×1.40` excluding that single `0.001 d` run).
+Taken together as one coherent model (notes 46–50 + note 53's zero-parameter `ΔL_el`, with `f = 0.75`), it
+beats note 34 / law v8 on the height bands (`158` interior `0.1053` vs `0.1133`; `232` all `0.1110` vs `0.1242`),
+on `blind6` (`×1.114` vs `×1.250`), on `depth49` (`×1.127` vs `×1.504`), on the 7 `Γ ≤ 2.3` corpus runs
+(`×1.535` vs `×1.536`; `3D ×1.591` vs `×1.656`; lag `×1.359` vs `×1.390`), and across the 30-run extended
+low-`Γ` pool (`×1.363` lag / `×1.346` drift vs law v8 `×3.345 / ×3.702`), narrowing the full 139-run drift
+gap to `×1.346` (`2D ×1.354`, `3D ×1.330`) vs law v8 `×1.319` (`2D ×1.319`, `3D ×1.317`; note 50 without
+`ΔL_el` was `×1.366`, `3D ×1.398`).
 It is **not** parameter-free from grain properties alone: it uses five measured or literature inputs (wall
 layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal friction `μs = 0.35` with
-`K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still misses pre-takeoff slip on 7 deep
-`Γ ≤ 2.2` runs, soft-`kn` elastic lag amplification (`×1.37–1.46` at `kn = 8e4–1.5e5`), ~0.10 absolute
-give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`. Across the five pieces of law v8, **four are backed
-by exact kinematics or pre-registered blind tests in 2D and 3D, and one (Piece #5: `X*` and spread give-back
-factor) remains partial**.
+`K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
+rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
+Across the five pieces of law v8, **four are backed by exact kinematics or pre-registered blind tests in 2D
+and 3D, and one (Piece #5: `X*` and spread give-back factor) remains partial**.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
@@ -630,5 +639,8 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [47](notes/47_depth_ode_and_landing_crossover.md) (wall-layer momentum ODE for depth: 1/4 blind criteria with fixed K_fl, post-hoc fix via note 06's K_fl(Γ); EMT 2D/3D ratio √(69/40) and X*(Γ, D) = X0(D)/(Γ − 1) pass blind test 8/9 overall, 5/6 head-to-head on `runs/xstar47`, `runs/xstar47_3d`, 318/328 = 97.0% on the repo; 1/4 prefactor and 0.75 spread factor remain empirical) →
 [48](notes/48_giveback_cage_and_janssen.md) (two-part model for ℓ0 = 13.5 from flight cage slip past d/2 and Janssen wall hold z_J = 11.35 d: 4/4 blind shift criteria on `runs/gb48`, `runs/gb48_3d`, RMSE 0.0986 vs 0.1533 for note 34; combined model matches law v8 about as well with fewer fitted numbers, ×1.36 vs ×1.32 on 139 runs) →
 [49](notes/49_depth_gamma_and_3d_kappa.md) (fresh blind test of depth ODE with note 06's K_fl(Γ) in 2D and 3D + 3D out-of-plane rolling ceiling 2 − π/2 = 0.429 for κ and `sim/couette3d.c`: 4/4 pre-registered criteria pass on `runs/depth49`, `runs/depth49_3d`; 2D H10/H30 shifts +0.120 with Γ, 3D Γ = 2 drops to 0.356, slip_E RMS ×1.166, 3D kap_E = 0.407 at μw = μ = 1.50) →
-[50](notes/50_overburden_janssen_giveback.md) (overburden-weighted Janssen give-back model `1/(1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`: 4/4 pre-registered blind criteria pass on `runs/gb50`, `runs/gb50_3d`; opposite-sign fixed-z = 8 d drop confirmed in 2D `+0.481` and 3D `+0.282`; 9-setting RMSE `0.0766` vs `0.1505` note 48 and `0.1980` note 34; beats note 34 on all 158 and 232 height bands and improves `blind6` to `×1.17`).
+[50](notes/50_overburden_janssen_giveback.md) (overburden-weighted Janssen give-back model `1/(1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`: 4/4 pre-registered blind criteria pass on `runs/gb50`, `runs/gb50_3d`; opposite-sign fixed-z = 8 d drop confirmed in 2D `+0.481` and 3D `+0.282`; 9-setting RMSE `0.0766` vs `0.1505` note 48 and `0.1980` note 34; beats note 34 on all 158 and 232 height bands and improves `blind6` to `×1.17`) →
+[51](notes/51_xstar_floquet_and_p2_giveback.md) (delayed-takeoff Floquet `X*` ansatz vs `X0/(Γ − 1)` and Period-2 high-flight give-back collapse: `P2` and `P3` pass on `runs/xstar51`, `runs/xstar51_3d`, `Γ = 1.5` falsifies `1/(Γ − 1)`, `P1` head-to-head fails `1–1` with 3 boundary runs, and `P4` exposes phase-smearing between `E_L` and `E_agg` plus soft-`kn` lag amplification; Piece #5 remains partial) →
+[52](notes/52_stiff_spread_giveback_factor.md) (stiff-`kn` blind test separating `f = 0, 1/2, 0.75, 1` on `runs/spread52`, `runs/spread52_3d`: `f = 1/2` fails `0/5` pre-registered criteria, `f = 0` ruled out in stiff regime at `×1.48/×1.52`, `f = 0.75` wins overall `×1.099` and `f = 0.50` wins 3D pair drift `×1.041`, within seed scatter; Piece #5 remains partial) →
+[53](notes/53_low_gamma_elastic_slip.md) (zero-parameter on-plate elastic decompression slip `f_clamp · j_qs · (v_imp/ω) · φ_eff` at low `Γ`: `1/4` strict pre-registered blind pass on 20 fresh 2D/3D runs `runs/lowg53`, `runs/lowg53_3d` — all four lag sub-criteria pass cleanly including `kn` knockouts `×1.67` 2D / `×1.48` 3D, `H46/H12 = ×9.87`, `μ15/μ50 = 0.33`, and 10-setting blind `lag_L` RMS `×1.314` vs `×2.345` N50 / `×1.813` v8; `drift_L` fails on `P1/P2/P4` due to stiff-`kn` post-landing rebound bypassing give-back and near-zero `lg_mu15_soft = 0.001 d`; coherent 139-run drift improves `×1.366 → ×1.346`, `3D ×1.398 → ×1.330`, `Γ ≤ 2.3 ×1.804 → ×1.535`, `blind6 ×1.114`, `depth49 ×1.127`, and 30-run extended low-`Γ` `×4.46 → ×1.36`).
 Code and reproduction: [README.md](README.md).
