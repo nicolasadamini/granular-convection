@@ -176,7 +176,8 @@ def score_partA(pred):
         h2h=dict(clear=h2h_clear, floquet=h2h_fl, note47=h2h_n47),
         controls=dict(floquet=ctrl_ok_fl, note47=ctrl_ok_n47, total=2),
         P1_winner=("floquet" if h2h_fl >= 4 and ctrl_ok_fl == 2 else
-                   ("note47" if h2h_n47 >= 4 and ctrl_ok_n47 == 2 else "split")),
+                   ("note47" if h2h_n47 >= 4 and ctrl_ok_n47 == 2 else "inconclusive")),
+        P1_pass=bool((h2h_fl >= 4 and ctrl_ok_fl == 2) or (h2h_n47 >= 4 and ctrl_ok_n47 == 2)),
         P2_3d_restitution_invariance=p2_pass,
     )
 
@@ -184,9 +185,10 @@ def score_partA(pred):
 def score_partB(pred):
     pairs_out = []
     p3_all = True
-    p4_drop_all = True
+    p4_drop_lagL_all = True
+    p4_drop_agg_all = True
     p4_drift_up_all = True
-    lr_f1, lr_f75, lr_f50 = [], [], []
+    lr_f1, lr_f75, lr_f50, lr_f0 = [], [], [], []
     for item in pred["partB_giveback_pairs"]:
         pair_res = dict(pair_id=item["pair_id"], dim=item["dim"], G=item["Gamma"], om=item["omega"])
         for tag, kn in [("stiff", item["kn_stiff"]), ("soft", item["kn_soft"])]:
@@ -204,43 +206,42 @@ def score_partB(pred):
                 E_hi = float(np.mean([e for e, h in zip(Ec, ri) if h > med_r]))
                 w_hi = float(sum(h for h in ri if h > med_r) / max(sum(ri), 1e-9))
                 cv_r = float(np.std(ri) / max(np.mean(ri), 1e-9))
-                # True tracked drift and true give-back from per-cycle summed lag (immune to phase smearing)
-                # Also record standard run-level lag_L and E_L
                 _, lc = cg.per_cycle(pre)
                 lag_c_mean = float(np.mean(np.abs(lc[:, 0])))
                 drift_mean = float(np.abs(o["drift_tracked"]))
                 drift_L_mean = float(np.abs(o["drift_L"]))
                 E_agg = float(c["E_agg"])
                 E_true_lagL = float(1.0 - drift_L_mean / max(abs(o["lag_L"]), 1e-9))
+                E_tracked_lagL = float(1.0 - drift_mean / max(abs(o["lag_L"]), 1e-9))
                 s_list.append(dict(
                     seed=seed, H=float(o["H"]), X=float(o["H"] * m["omega"] / math.sqrt(kn)),
                     rise=int(rs), pk=float(pk), regime=classify_rise(rs),
                     drift=drift_mean, drift_L=drift_L_mean, lag_L=float(abs(o["lag_L"])), lag_c=lag_c_mean,
-                    E_L=float(o["E_L"]), E_agg=E_agg, E_true_lagL=E_true_lagL,
+                    E_L=float(o["E_L"]), E_agg=E_agg, E_true_lagL=E_true_lagL, E_tracked_lagL=E_tracked_lagL,
                     E_low=E_lo, E_high=E_hi, hi_lo_ratio=E_hi / max(E_lo, 1e-6),
                     r_rise=c["r_rise"], cv_rise=cv_r, w_high=w_hi, skip=float(c["skip"]),
                 ))
             agg = {k: float(np.mean([s[k] for s in s_list])) for k in
                    ["H", "X", "rise", "pk", "drift", "drift_L", "lag_L", "lag_c", "E_L", "E_agg",
-                    "E_true_lagL", "E_low", "E_high", "hi_lo_ratio", "r_rise", "cv_rise", "w_high", "skip"]}
+                    "E_true_lagL", "E_tracked_lagL", "E_low", "E_high", "hi_lo_ratio", "r_rise", "cv_rise", "w_high", "skip"]}
             agg["regime"] = "sharp" if agg["rise"] <= 7.5 else ("spread" if agg["rise"] >= 10.5 else "between")
             agg["seeds"] = s_list
             pair_res[tag] = agg
 
-        # Evaluate Note 49 / Note 50 at actual H
         H_m = 0.5 * (pair_res["stiff"]["H"] + pair_res["soft"]["H"])
         L_pred = g50.lag_ode_49(item["dim"], item["Gamma"], item["omega"], item["muw"], item["mu"], H_m, use_n06=True)
         E50_pred = g50.E_n50(0.5 * H_m, H_m, L_pred, item["muw"], item["mu"])
         d_f1 = L_pred * (1.0 - E50_pred)
         d_f75 = L_pred * (1.0 - 0.75 * E50_pred)
         d_f50 = L_pred * (1.0 - 0.50 * E50_pred)
+        d_f0 = L_pred
         d_soft = pair_res["soft"]["drift"]
         d_stiff = pair_res["stiff"]["drift"]
         lr_f1.append(math.log(d_f1 / d_soft))
         lr_f75.append(math.log(d_f75 / d_soft))
         lr_f50.append(math.log(d_f50 / d_soft))
+        lr_f0.append(math.log(d_f0 / d_soft))
 
-        # E_true using per-cycle lag (E_agg) and using L_pred
         E_agg_ratio = pair_res["soft"]["E_agg"] / max(pair_res["stiff"]["E_agg"], 1e-6)
         E_lagL_ratio = pair_res["soft"]["E_true_lagL"] / max(pair_res["stiff"]["E_true_lagL"], 1e-6)
         E_ode_stiff = 1.0 - d_stiff / L_pred
@@ -249,19 +250,19 @@ def score_partB(pred):
 
         pair_res["model"] = dict(
             H_mean=H_m, L_ode=L_pred, E_n50=E50_pred,
-            d_f1=d_f1, d_f75=d_f75, d_f50=d_f50,
+            d_f1=d_f1, d_f75=d_f75, d_f50=d_f50, d_f0=d_f0,
             drift_ratio_soft_over_stiff=d_soft / max(d_stiff, 1e-6),
             E_agg_ratio=E_agg_ratio, E_lagL_ratio=E_lagL_ratio,
             E_ode_stiff=E_ode_stiff, E_ode_soft=E_ode_soft, E_ode_ratio=E_ode_ratio,
         )
-        # Criteria P3 & P4
         p3_pair = (
             pair_res["soft"]["hi_lo_ratio"] <= 0.25
             and pair_res["soft"]["r_rise"] <= -0.40
             and pair_res["stiff"]["hi_lo_ratio"] >= 0.40
         )
         p3_all = p3_all and p3_pair
-        p4_drop_all = p4_drop_all and (E_agg_ratio <= 0.75)
+        p4_drop_lagL_all = p4_drop_lagL_all and (E_lagL_ratio <= 0.75)
+        p4_drop_agg_all = p4_drop_agg_all and (E_agg_ratio <= 0.75)
         p4_drift_up_all = p4_drift_up_all and (d_soft > d_stiff)
         pair_res["P3_pair"] = p3_pair
         pairs_out.append(pair_res)
@@ -269,12 +270,16 @@ def score_partB(pred):
     rmse_f1 = math.exp(math.sqrt(np.mean(np.square(lr_f1))))
     rmse_f75 = math.exp(math.sqrt(np.mean(np.square(lr_f75))))
     rmse_f50 = math.exp(math.sqrt(np.mean(np.square(lr_f50))))
+    rmse_f0 = math.exp(math.sqrt(np.mean(np.square(lr_f0))))
     return dict(
         pairs=pairs_out,
-        soft_drift_rms=dict(f100=rmse_f1, f075=rmse_f75, f050=rmse_f50),
+        soft_drift_rms=dict(f100=rmse_f1, f075=rmse_f75, f050=rmse_f50, f000=rmse_f0),
         P3_p2_high_flight_collapse=p3_all,
-        P4_spread_giveback_drop=bool(p4_drop_all and p4_drift_up_all and rmse_f50 < rmse_f1),
-        P4_details=dict(E_agg_drop_all=p4_drop_all, drift_up_all=p4_drift_up_all, f50_beats_f1=bool(rmse_f50 < rmse_f1)),
+        P4_spread_giveback_drop_prereg_lagL=bool(p4_drop_lagL_all and p4_drift_up_all and rmse_f50 < rmse_f1),
+        P4_spread_giveback_drop_per_cycle_Eagg=bool(p4_drop_agg_all and p4_drift_up_all and rmse_f50 < rmse_f1),
+        P4_details=dict(E_lagL_drop_all=p4_drop_lagL_all, E_agg_drop_all=p4_drop_agg_all,
+                        drift_up_all=p4_drift_up_all, f50_beats_f1=bool(rmse_f50 < rmse_f1),
+                        f000_beats_f50_on_soft_pairs=bool(rmse_f0 < rmse_f50)),
     )
 
 
@@ -347,8 +352,10 @@ def score_corpus_coherent():
         ("n50_n47_f100",     "n47",  1.00),
         ("n50_n47_f075",     "n47",  0.75),
         ("n50_n47_f050",     "n47",  0.50),
+        ("n50_n47_f000",     "n47",  0.00),
         ("n50_fl_f075",      "fl",   0.75),
         ("n50_fl_f050",      "fl",   0.50),
+        ("n50_fl_f000",      "fl",   0.00),
     ]
     out = {}
     for name, xmode, fsp in configs:
@@ -410,20 +417,23 @@ def main():
     for r in partA["runs"]:
         print(f"{r['id']:15s} {r['dim']} {r['G']:3.1f} {r['e']:4.2f} {r['H']:4.1f} {r['X']:.3f} | {r['Xstar_fl']:.3f} {r['Xstar_n47']:.3f} | {r['rise']:4.1f} {r['pk']:4.1f} {r['regime']:7s} | {r['pred_fl']:6s} {r['pred_n47']:6s} {r['role']}")
     print("Head-to-head:", partA["h2h"], "| Controls:", partA["controls"],
-          "| Winner:", partA["P1_winner"], "| P2 (3D e=0.1):", partA["P2_3d_restitution_invariance"])
+          "| P1_pass:", partA["P1_pass"], "(winner:", partA["P1_winner"] + ")",
+          "| P2 (3D e=0.1):", partA["P2_3d_restitution_invariance"])
 
     print("\n" + "=" * 98)
-    print("PART B: CONTROLLED kn-ONLY GIVE-BACK PAIRS (Period-2 E_high -> 0 & f = 0.50)")
+    print("PART B: CONTROLLED kn-ONLY GIVE-BACK PAIRS (both pre-registered E_L and per-cycle E_agg)")
     print("=" * 98)
     for p in partB["pairs"]:
         st, so, md = p["stiff"], p["soft"], p["model"]
         print(f"{p['pair_id']} ({p['dim']}D, G={p['G']}, w={p['om']}, H={md['H_mean']:.1f}, L_ode={md['L_ode']:.3f}, E50={md['E_n50']:.3f}):")
-        print(f"  stiff (X={st['X']:.3f}, rise={st['rise']:4.1f} {st['regime']:6s}): drift={st['drift']:.3f} lag_c={st['lag_c']:.3f} E_agg={st['E_agg']:.3f} | E_lo={st['E_low']:.2f} E_hi={st['E_high']:.2f} (hi/lo={st['hi_lo_ratio']:.2f}) r_rise={st['r_rise']:+.2f}")
-        print(f"  soft  (X={so['X']:.3f}, rise={so['rise']:4.1f} {so['regime']:6s}): drift={so['drift']:.3f} lag_c={so['lag_c']:.3f} E_agg={so['E_agg']:.3f} | E_lo={so['E_low']:.2f} E_hi={so['E_high']:.2f} (hi/lo={so['hi_lo_ratio']:.2f}) r_rise={so['r_rise']:+.2f}")
-        print(f"  drift soft/stiff={md['drift_ratio_soft_over_stiff']:.2f}  E_agg soft/stiff={md['E_agg_ratio']:.2f}  E_ode soft/stiff={md['E_ode_ratio']:.2f} | pred d(f1/f75/f50)={md['d_f1']:.3f}/{md['d_f75']:.3f}/{md['d_f50']:.3f} vs meas {so['drift']:.3f}")
-    print("Soft drift RMS (f=1.00 / 0.75 / 0.50):", {k: round(v, 3) for k, v in partB["soft_drift_rms"].items()})
+        print(f"  stiff (X={st['X']:.3f}, rise={st['rise']:4.1f} {st['regime']:6s}): drift={st['drift']:.3f} lag_L={st['lag_L']:.3f} lag_c={st['lag_c']:.3f} | E_L={st['E_L']:.3f} E_agg={st['E_agg']:.3f} | E_lo={st['E_low']:.2f} E_hi={st['E_high']:.2f} (hi/lo={st['hi_lo_ratio']:.2f}) r_rise={st['r_rise']:+.2f}")
+        print(f"  soft  (X={so['X']:.3f}, rise={so['rise']:4.1f} {so['regime']:6s}): drift={so['drift']:.3f} lag_L={so['lag_L']:.3f} lag_c={so['lag_c']:.3f} | E_L={so['E_L']:.3f} E_agg={so['E_agg']:.3f} | E_lo={so['E_low']:.2f} E_hi={so['E_high']:.2f} (hi/lo={so['hi_lo_ratio']:.2f}) r_rise={so['r_rise']:+.2f}")
+        print(f"  drift soft/stiff={md['drift_ratio_soft_over_stiff']:.2f}  E_L soft/stiff={md['E_lagL_ratio']:.2f}  E_agg soft/stiff={md['E_agg_ratio']:.2f} | pred d(f1/f75/f50/f0)={md['d_f1']:.3f}/{md['d_f75']:.3f}/{md['d_f50']:.3f}/{md['d_f0']:.3f} vs meas {so['drift']:.3f}")
+    print("Soft drift RMS (f=1.00 / 0.75 / 0.50 / 0.00):", {k: round(v, 3) for k, v in partB["soft_drift_rms"].items()})
     print("P3 (P2 high-flight collapse):", partB["P3_p2_high_flight_collapse"],
-          "| P4 (give-back drop):", partB["P4_spread_giveback_drop"], partB["P4_details"])
+          "| P4 (prereg lag_L / per-cycle E_agg):",
+          partB["P4_spread_giveback_drop_prereg_lagL"], "/", partB["P4_spread_giveback_drop_per_cycle_Eagg"],
+          partB["P4_details"])
 
     print("\n" + "=" * 98)
     print("FULL-REPO LANDINGS (including blind xstar51)")
