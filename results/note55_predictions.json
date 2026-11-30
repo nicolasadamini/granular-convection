@@ -185,5 +185,156 @@
   "M2 scatter is amplified takeoff jitter": "SD(ell) / (|s_b ball| x SD(phi_T)) in [0.75, 1.5] for >= 75% of runs with >= 30 chains",
   "M3 takeoff jitter is set by the acoustic phase alone": "pooling these runs with note 54's V1 runs: Spearman(SD(phi_T), phi_w) >= 0.6, and the residual of log SD(phi_T) after a straight-line fit on phi_w has |Spearman| < 0.3 with Gamma"
  },
- "what failure means": "M1 or M2 failing: landing scatter is not the mechanism of the crossover at low Gamma and note 54 §3 does not generalise. M3 failing: takeoff jitter depends on Gamma too, so X* cannot be built from one jitter curve times the exact ball slope. A1/A2 only compare the two existing formulas at omega != 2."
+ "what failure means": "M1 or M2 failing: landing scatter is not the mechanism of the crossover at low Gamma and note 54 §3 does not generalise. M3 failing: takeoff jitter depends on Gamma too, so X* cannot be built from one jitter curve times the exact ball slope. A1/A2 only compare the two existing formulas at omega != 2.",
+ "addendum_n55b": {
+  "written": "2026-11-30, after the first runs/n55 batch had started and only the measured bed height of n55_G16_X150_s11 had been read (H = 28.5 d, not the 33 d assumed): no landing class, slope or scatter of any n55 run was looked at",
+  "why": "with H = 28.5 every X is about 14% below its target, so the Gamma = 2.5 and 3.0 head-to-head runs (X = 0.17, 0.135) fall below both X* and no longer separate note 47 from Floquet",
+  "runs_dir": "runs/n55b",
+  "common": "N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 cycles=100 avg_from=40 pstrobe_every=1",
+  "specs": [
+   "n55b_G16_X150_s11 Gamma=1.6 omega=0.77 kn=21400 seed=11",
+   "n55b_G16_X150_s12 Gamma=1.6 omega=0.77 kn=21400 seed=12",
+   "n55b_G16_X260_s11 Gamma=1.6 omega=0.77 kn=7100 seed=11",
+   "n55b_G16_X260_s12 Gamma=1.6 omega=0.77 kn=7100 seed=12",
+   "n55b_G16_X340_s11 Gamma=1.6 omega=0.77 kn=4200 seed=11",
+   "n55b_G16_X340_s12 Gamma=1.6 omega=0.77 kn=4200 seed=12",
+   "n55b_G16_X500_s11 Gamma=1.6 omega=0.77 kn=1900 seed=11",
+   "n55b_G16_X500_s12 Gamma=1.6 omega=0.77 kn=1900 seed=12",
+   "n55b_G20_X150_s11 Gamma=2 omega=1.3 kn=61000 seed=11",
+   "n55b_G20_X150_s12 Gamma=2 omega=1.3 kn=61000 seed=12",
+   "n55b_G20_X200_s11 Gamma=2 omega=1.3 kn=34300 seed=11",
+   "n55b_G20_X200_s12 Gamma=2 omega=1.3 kn=34300 seed=12",
+   "n55b_G20_X250_s11 Gamma=2 omega=1.3 kn=22000 seed=11",
+   "n55b_G20_X250_s12 Gamma=2 omega=1.3 kn=22000 seed=12",
+   "n55b_G20_X340_s11 Gamma=2 omega=1.3 kn=11900 seed=11",
+   "n55b_G20_X340_s12 Gamma=2 omega=1.3 kn=11900 seed=12",
+   "n55b_G25_X110_s11 Gamma=2.5 omega=1.98 kn=263200 seed=11",
+   "n55b_G25_X110_s12 Gamma=2.5 omega=1.98 kn=263200 seed=12",
+   "n55b_G25_X170_s11 Gamma=2.5 omega=1.98 kn=110200 seed=11",
+   "n55b_G25_X170_s12 Gamma=2.5 omega=1.98 kn=110200 seed=12",
+   "n55b_G25_X250_s11 Gamma=2.5 omega=1.98 kn=50900 seed=11",
+   "n55b_G25_X250_s12 Gamma=2.5 omega=1.98 kn=50900 seed=12",
+   "n55b_G30_X090_s11 Gamma=3 omega=2.67 kn=714900 seed=11",
+   "n55b_G30_X090_s12 Gamma=3 omega=2.67 kn=714900 seed=12",
+   "n55b_G30_X135_s11 Gamma=3 omega=2.67 kn=317700 seed=11",
+   "n55b_G30_X135_s12 Gamma=3 omega=2.67 kn=317700 seed=12",
+   "n55b_G30_X190_s11 Gamma=3 omega=2.67 kn=160400 seed=11",
+   "n55b_G30_X190_s12 Gamma=3 omega=2.67 kn=160400 seed=12"
+  ],
+  "table": [
+   {
+    "G": 1.6,
+    "omega": 0.77,
+    "X_target": 0.15,
+    "kn": 21400.0,
+    "note47": "sharp",
+    "floquet": "sharp"
+   },
+   {
+    "G": 1.6,
+    "omega": 0.77,
+    "X_target": 0.26,
+    "kn": 7100.0,
+    "note47": "sharp",
+    "floquet": "spread"
+   },
+   {
+    "G": 1.6,
+    "omega": 0.77,
+    "X_target": 0.34,
+    "kn": 4200.0,
+    "note47": "sharp",
+    "floquet": "spread"
+   },
+   {
+    "G": 1.6,
+    "omega": 0.77,
+    "X_target": 0.5,
+    "kn": 1900.0,
+    "note47": "spread",
+    "floquet": "spread"
+   },
+   {
+    "G": 2.0,
+    "omega": 1.3,
+    "X_target": 0.15,
+    "kn": 61000.0,
+    "note47": "sharp",
+    "floquet": "sharp"
+   },
+   {
+    "G": 2.0,
+    "omega": 1.3,
+    "X_target": 0.2,
+    "kn": 34300.0,
+    "note47": "sharp",
+    "floquet": "sharp"
+   },
+   {
+    "G": 2.0,
+    "omega": 1.3,
+    "X_target": 0.25,
+    "kn": 22000.0,
+    "note47": "spread",
+    "floquet": "spread"
+   },
+   {
+    "G": 2.0,
+    "omega": 1.3,
+    "X_target": 0.34,
+    "kn": 11900.0,
+    "note47": "spread",
+    "floquet": "spread"
+   },
+   {
+    "G": 2.5,
+    "omega": 1.98,
+    "X_target": 0.11,
+    "kn": 263200.0,
+    "note47": "sharp",
+    "floquet": "sharp"
+   },
+   {
+    "G": 2.5,
+    "omega": 1.98,
+    "X_target": 0.17,
+    "kn": 110200.0,
+    "note47": "spread",
+    "floquet": "sharp"
+   },
+   {
+    "G": 2.5,
+    "omega": 1.98,
+    "X_target": 0.25,
+    "kn": 50900.0,
+    "note47": "spread",
+    "floquet": "spread"
+   },
+   {
+    "G": 3.0,
+    "omega": 2.67,
+    "X_target": 0.09,
+    "kn": 714900.0,
+    "note47": "sharp",
+    "floquet": "sharp"
+   },
+   {
+    "G": 3.0,
+    "omega": 2.67,
+    "X_target": 0.135,
+    "kn": 317700.0,
+    "note47": "spread",
+    "floquet": "sharp"
+   },
+   {
+    "G": 3.0,
+    "omega": 2.67,
+    "X_target": 0.19,
+    "kn": 160400.0,
+    "note47": "spread",
+    "floquet": "spread"
+   }
+  ],
+  "rule": "same targets with kn recomputed for H = 28.5, seeds 11 and 12. All predictions are scored on runs/n55 and runs/n55b together, every run at its measured X; A1 and A2 use the formulas' predictions at the measured X."
+ }
 }
