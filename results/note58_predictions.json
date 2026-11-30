@@ -1,0 +1,139 @@
+{
+ "note": "58",
+ "title": "The spread give-back factor f from the landing phase: give-back is set by where in the plate cycle the bed lands",
+ "written": "2026-11-30, before any of these runs started",
+ "why": "exploration on runs/spread52 and runs/xstar51 (in-sample, already seen): per-cycle give-back G_c = drift_c - lag_c falls with the absolute landing phase ell at every Gamma (3.0: E = 0.80 at 290-305 deg, 0.63 at 305-320, 0.25 at 320-335, 0.02 at 335-350), and spread runs give back little because their typical landing is later (ell median 320-363 deg vs 300-310 for their sharp partners), not because of the scatter itself (E near the median landing is already 0.06-0.23 in spread runs vs 0.34-0.67 in sharp ones). Reading: the wall layer gives back while the plate still accelerates upward after landing, which ends at ell = 360 deg; the push left after landing is proportional to 1 - cos(ell).",
+ "runs": {
+  "2D": "runs/n58 (N=600, W=20)",
+  "3D": "runs/n58_3d (dem3d, N=2300, W=16)"
+ },
+ "common_2d": "N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 cycles=100 avg_from=40 pstrobe_every=1",
+ "common_3d": "N=2300 W=16 mu=0.5 muw=0.5 e=0.8 ew=0.8 cycles=100 avg_from=40 pstrobe_every=1",
+ "specs_2d": [
+  "n58_2d_G20_sharp_s11 Gamma=2 omega=1.452 kn=78000 seed=11",
+  "n58_2d_G20_sharp_s12 Gamma=2 omega=1.452 kn=78000 seed=12",
+  "n58_2d_G20_spread_s11 Gamma=2 omega=1.452 kn=9700 seed=11",
+  "n58_2d_G20_spread_s12 Gamma=2 omega=1.452 kn=9700 seed=12",
+  "n58_2d_G25_sharp_s11 Gamma=2.5 omega=1.98 kn=326200 seed=11",
+  "n58_2d_G25_sharp_s12 Gamma=2.5 omega=1.98 kn=326200 seed=12",
+  "n58_2d_G25_spread_s11 Gamma=2.5 omega=1.98 kn=40600 seed=11",
+  "n58_2d_G25_spread_s12 Gamma=2.5 omega=1.98 kn=40600 seed=12",
+  "n58_2d_G30_sharp_s11 Gamma=3 omega=2.434 kn=876400 seed=11",
+  "n58_2d_G30_sharp_s12 Gamma=3 omega=2.434 kn=876400 seed=12",
+  "n58_2d_G30_spread_s11 Gamma=3 omega=2.434 kn=109200 seed=11",
+  "n58_2d_G30_spread_s12 Gamma=3 omega=2.434 kn=109200 seed=12"
+ ],
+ "specs_3d": [
+  "n58_3d_G25_sharp_s11 Gamma=2.5 omega=1.98 kn=416100 seed=11",
+  "n58_3d_G25_sharp_s12 Gamma=2.5 omega=1.98 kn=416100 seed=12",
+  "n58_3d_G25_spread_s11 Gamma=2.5 omega=1.98 kn=51800 seed=11",
+  "n58_3d_G25_spread_s12 Gamma=2.5 omega=1.98 kn=51800 seed=12",
+  "n58_3d_G30_sharp_s11 Gamma=3 omega=2.434 kn=1.1179e+06 seed=11",
+  "n58_3d_G30_sharp_s12 Gamma=3 omega=2.434 kn=1.1179e+06 seed=12",
+  "n58_3d_G30_spread_s11 Gamma=3 omega=2.434 kn=139300 seed=11",
+  "n58_3d_G30_spread_s12 Gamma=3 omega=2.434 kn=139300 seed=12"
+ ],
+ "table": [
+  {
+   "dim": 2,
+   "G": 2.0,
+   "omega": 1.452,
+   "x_rel": 0.6,
+   "X_target": 0.1482,
+   "kn": 78000.0,
+   "intended": "sharp"
+  },
+  {
+   "dim": 2,
+   "G": 2.0,
+   "omega": 1.452,
+   "x_rel": 1.7,
+   "X_target": 0.4199,
+   "kn": 9700.0,
+   "intended": "spread"
+  },
+  {
+   "dim": 2,
+   "G": 2.5,
+   "omega": 1.98,
+   "x_rel": 0.6,
+   "X_target": 0.0988,
+   "kn": 326200.0,
+   "intended": "sharp"
+  },
+  {
+   "dim": 2,
+   "G": 2.5,
+   "omega": 1.98,
+   "x_rel": 1.7,
+   "X_target": 0.2799,
+   "kn": 40600.0,
+   "intended": "spread"
+  },
+  {
+   "dim": 3,
+   "G": 2.5,
+   "omega": 1.98,
+   "x_rel": 0.6,
+   "X_target": 0.0752,
+   "kn": 416100.0,
+   "intended": "sharp"
+  },
+  {
+   "dim": 3,
+   "G": 2.5,
+   "omega": 1.98,
+   "x_rel": 1.7,
+   "X_target": 0.2131,
+   "kn": 51800.0,
+   "intended": "spread"
+  },
+  {
+   "dim": 2,
+   "G": 3.0,
+   "omega": 2.434,
+   "x_rel": 0.6,
+   "X_target": 0.0741,
+   "kn": 876400.0,
+   "intended": "sharp"
+  },
+  {
+   "dim": 2,
+   "G": 3.0,
+   "omega": 2.434,
+   "x_rel": 1.7,
+   "X_target": 0.2099,
+   "kn": 109200.0,
+   "intended": "spread"
+  },
+  {
+   "dim": 3,
+   "G": 3.0,
+   "omega": 2.434,
+   "x_rel": 0.6,
+   "X_target": 0.0564,
+   "kn": 1117900.0,
+   "intended": "sharp"
+  },
+  {
+   "dim": 3,
+   "G": 3.0,
+   "omega": 2.434,
+   "x_rel": 1.7,
+   "X_target": 0.1598,
+   "kn": 139300.0,
+   "intended": "spread"
+  }
+ ],
+ "measures": {
+  "f_obs": "E_agg(spread run) / E_agg(sharp run of the same Gamma, dim, seed), E_agg = 1 - sum drift_c / sum lag_c over all recorded cycles (note 52's primary metric, cycle_giveback.one)",
+  "h-model (zero parameters)": "f_pred = H(spread)/H(sharp), H(run) = sum_c L_c h(ell_c) / sum_c L_c over cycles with a detected flight starting in that cycle and a measurable lag (lag_c < 0.25 median), L_c = -lag_c, ell_c = that flight's landing phase in the cycle's frame (note 54 measure), h(ell) = 1 - cos(ell) for ell <= 360 deg and 0 beyond",
+  "pairs": "5 settings x 2 seeds = 10 pairs (2D Gamma 2.0, 2.5, 3.0; 3D Gamma 2.5, 3.0); a pair counts only if the intended sharp run is classed sharp or between and the intended spread run spread or between by the floor-load rise"
+ },
+ "predictions": {
+  "F1 the h-model beats both constants": "RMS of log(f_pred/f_obs) over the valid pairs is lower than for f = 0.75 and for f = 0.50",
+  "F2 the h-model is close": "|log(f_pred/f_obs)| <= log(1.3) for >= 70% of valid pairs",
+  "F3 give-back ends near 360 deg": "pooling every cycle of the 20 runs, the ratio of sums E(ell bin) for bins 290-305, 305-320, 320-335, 335-350 decreases monotonically and the 335-350 bin is < 0.15 (bins with >= 10 cycles)"
+ },
+ "what failure means": "F3 fails: give-back is not set by the landing phase in fresh runs and the exploration was a coincidence of the in-sample sets. F3 passes but F1/F2 fail: give-back depends on the landing phase but not through the 1 - cos(ell) push. All pass: f is not a constant but the ratio of plate push left after landing, so the spread factor follows from the landing phase distribution; the remaining step is to predict that distribution from Gamma and X."
+}
