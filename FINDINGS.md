@@ -28,7 +28,14 @@ elastic memory stage, doubling where the composite slope reaches `−1`) on 251 
 (memory slope median `+0.06`, composite slope never near `−1`, `λ_direct ≤ −0.5` in only `4%` of spread runs).
 Looked at after scoring: flight height alternates on both sides of `X*` (`ρ_rise = −0.42` to `−0.91`), and what
 switches at `X/X*_47 ≈ 1` is the landing phase becoming irregular (cycle-to-cycle SD `> 20°` in `96%` of spread
-vs `5.5%` of sharp runs), so "period doubling" is the wrong word for the crossover.
+vs `5.5%` of sharp runs), so "period doubling" is the wrong word for the crossover. Note 55 reran the
+crossover on 42 fresh 2D runs with `ω` lowered so flights are about 3 d high at `Γ = 1.6–3.0`. Landing scatter
+is the takeoff jitter amplified by the exact ball (`SD(ℓ) ≈ 1.2 |s_b^ball| SD(φ_T)` in `41/42` runs), and
+spread ⇔ `SD(ℓ) > 20°` in `89%`. Note 47's `X0/(Γ − 1)` holds at `ω ≠ 2`: at `Γ = 1.6` the bed stays sharp up
+to `X = 0.30`, where note 51's Floquet ansatz says spread. Note 51's `Γ = 1.5` counterexample was run at `ω = 2`,
+with sub-grain flights. The pre-registered head-to-head (A1, A2) and the single-variable jitter law
+(`φ_w` alone, M3) fail. Looked at after scoring, the takeoff jitter collapses on note 47's own variable
+`X(Γ − 1)` (Spearman `0.90`). That gives note 47's law a mechanism, up to one measured jitter curve.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -650,5 +657,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [51](notes/51_xstar_floquet_and_p2_giveback.md) (delayed-takeoff Floquet `X*` ansatz vs `X0/(Γ − 1)` and Period-2 high-flight give-back collapse: `P2` and `P3` pass on `runs/xstar51`, `runs/xstar51_3d`, `Γ = 1.5` falsifies `1/(Γ − 1)`, `P1` head-to-head fails `1–1` with 3 boundary runs, and `P4` exposes phase-smearing between `E_L` and `E_agg` plus soft-`kn` lag amplification; Piece #5 remains partial) →
 [52](notes/52_stiff_spread_giveback_factor.md) (stiff-`kn` blind test separating `f = 0, 1/2, 0.75, 1` on `runs/spread52`, `runs/spread52_3d`: `f = 1/2` fails `0/5` pre-registered criteria, `f = 0` ruled out in stiff regime at `×1.48/×1.52`, `f = 0.75` wins overall `×1.099` and `f = 0.50` wins 3D pair drift `×1.041`, within seed scatter; Piece #5 remains partial) →
 [53](notes/53_low_gamma_elastic_slip.md) (zero-parameter on-plate elastic decompression slip `f_clamp · j_qs · (v_imp/ω) · φ_eff` at low `Γ`: `1/4` strict pre-registered blind pass on 20 fresh 2D/3D runs `runs/lowg53`, `runs/lowg53_3d` — all four lag sub-criteria pass cleanly including `kn` knockouts `×1.67` 2D / `×1.48` 3D, `H46/H12 = ×9.87`, `μ15/μ50 = 0.33`, and 10-setting blind `lag_L` RMS `×1.314` vs `×2.345` N50 / `×1.813` v8; `drift_L` fails on `P1/P2/P4` due to stiff-`kn` post-landing rebound bypassing give-back and near-zero `lg_mu15_soft = 0.001 d`; coherent 139-run drift improves `×1.366 → ×1.346`, `3D ×1.398 → ×1.330`, `Γ ≤ 2.3 ×1.804 → ×1.535`, `blind6 ×1.114`, `depth49 ×1.127`, and in-sample 30-run extended low-`Γ` `×4.46 → ×1.36`) →
-[54](notes/54_two_stage_return_map.md) (Piece #5 as a two-stage return map, impact-oscillator graft: P1 and P2 fail on 251 existing runs, ball stage has the exact ball's sign but `0.77×` its slope in 2D; descriptive: the `X*` crossover is landing-phase scatter, not a period doubling; Piece #5 remains partial).
+[54](notes/54_two_stage_return_map.md) (Piece #5 as a two-stage return map, impact-oscillator graft: P1 and P2 fail on 251 existing runs, ball stage has the exact ball's sign but `0.77×` its slope in 2D; descriptive: the `X*` crossover is landing-phase scatter, not a period doubling; Piece #5 remains partial) →
+[55](notes/55_landing_scatter_mechanism.md) (42 fresh 2D runs with visible flights at `Γ = 1.6–3.0`: landing scatter = `1.2 ×` exact-ball slope `×` takeoff jitter (`41/42`), spread ⇔ scatter `> 20°` (`89%`); note 47's `X0/(Γ − 1)` beats Floquet at `Γ = 1.6`; pre-registered A1, A2 and M3 fail; post hoc, takeoff jitter collapses on `X(Γ − 1)`, `ρ = 0.90`).
 Code and reproduction: [README.md](README.md).
