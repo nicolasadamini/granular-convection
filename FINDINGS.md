@@ -67,7 +67,13 @@ The two halves of one 60-cycle run differ as much as two seeds do (`SD(log E) = 
 of `0.17` and `0.12`). Side walls do not hold separate states. Wall-layer packing does not explain it, and its
 sign is the opposite of note 50's Janssen reading. So one 60-cycle pair pins `f` only to about `×1.2–1.3`.
 Looked at after scoring, across 14 settings `f` follows the share of lag carried by two-cycle flights, where the
-spread bed skips a takeoff (`ρ = −0.69`). That is the next lead for a law of `f`.
+spread bed skips a takeoff (`ρ = −0.69`).
+Note 61 tested that lead blind on 12 fresh 2D/3D pairs. `f = 1 − 0.578 w2` fails both with the predicted share
+(`×1.47`) and with the measured one (`×1.54`). The constant 0.75 does better (`×1.34`), and the correlation
+has the opposite sign (`ρ = +0.51`). The share of two-cycle flights itself is predictable from the settings
+(`10/12` within 0.2, `ρ = 0.78`). `f` really varies between settings (`0.45–0.96`; seeds agree within about 10%
+with 120 recorded cycles). The blind mean is `0.74` again, so `f = 0.75` stays the best predictor on three
+fresh sets, without a mechanism.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -696,5 +702,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [57](notes/57_chain_jitter.md) (note 44's 1D elastic chain jitters at takeoff at every `X` from `0.5 X*_47` and every damping: no crossover, so a disorder-free column cannot give `X*`) →
 [58](notes/58_giveback_landing_phase.md) (spread give-back from the landing phase: F1–F3 fail on 20 fresh pairs; per-cycle give-back is mis-attributed across the phase-0 cut, which undermines notes 51–52's `E_high`; blind `f = 0.72` average, `0.37–1.11`) →
 [59](notes/59_giveback_per_flight.md) (give-back booked per flight: notes 51–52's high-flight collapse withdrawn as an artifact, Q1–Q4 pass; pooled `f = 0.75 [0.72, 0.79]` on 23 pairs; cage-law mechanisms for `f` ruled out) →
-[60](notes/60_giveback_slow_variable.md) (no hidden run-level state: give-back wanders within runs as much as between seeds, S1–S4 fail; wall packing does not explain it; post hoc, `f` falls with the share of two-cycle flights, `ρ = −0.69` over 14 settings).
+[60](notes/60_giveback_slow_variable.md) (no hidden run-level state: give-back wanders within runs as much as between seeds, S1–S4 fail; wall packing does not explain it; post hoc, `f` falls with the share of two-cycle flights, `ρ = −0.69` over 14 settings) →
+[61](notes/61_f_w2_blind.md) (blind test of `f(w2)` on 12 fresh pairs: B1–B3 fail, the constant 0.75 wins at `×1.34`; `w2(settings)` passes blind; `f` varies `0.45–0.96` between settings).
 Code and reproduction: [README.md](README.md).

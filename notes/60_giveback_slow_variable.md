@@ -1,5 +1,7 @@
 # 60 — No hidden run-level state: the give-back wanders inside a run, and f follows the share of two-cycle flights
 
+> **Update (note 61):** §3's `f(w2)` trend failed its blind test (`ρ = +0.51` on 11 fresh pairs). It was a confound of the in-sample sets.
+
 Note 59 measured the spread give-back factor at `f = 0.75` pooled. It also found that single pairs scatter
 `×1.45`, more than flight sampling allows. This note asks what that extra scatter is:
 - a slow run-level state, such as a denser wall layer that one seed happens to build;
