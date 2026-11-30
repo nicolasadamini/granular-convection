@@ -5,8 +5,10 @@ scatter from one cycle to the next. That finding was descriptive and came almost
 At `ω = 2` and `Γ < 2.5`, an inelastic ball rises less than 1 d, so a 0.3 d takeoff threshold cannot see the
 flight.
 
-This note uses fresh 2D runs with `ω` lowered so the ideal flight gap is about 3 d at every `Γ` from 1.6 to
-3.0. Lowering `ω` does not change the cost per cycle at fixed `X = Hω/√kn` and `H`. It asks three questions:
+This note uses fresh 2D runs with `ω` lowered so the flight is visible at every `Γ` from 1.6 to 3.0. The
+predictions file aimed for an ideal gap of about 3 d, but its `ω` formula counted `Γ` twice. The real ideal
+gaps are `1.86, 1.50, 1.20, 1.00 d` at `Γ = 1.6, 2.0, 2.5, 3.0`. That is still 3–6 times the 0.3 d threshold,
+but the gap shrinks as `Γ` grows, so gap size and `Γ` are confounded in these runs (§2 and note 56). Lowering `ω` does not change the cost per cycle at fixed `X = Hω/√kn` and `H`. It asks three questions:
 1. Is spread landing the same as landing scatter?
 2. Is that scatter the takeoff jitter, amplified by the exact ball?
 3. What sets the takeoff jitter?
@@ -67,7 +69,9 @@ straight-line fit of `log SD(φ_T)`:
 | `X √(Γ² − 1)` | 0.79 | +0.75 | 0.38 |
 | `X Γ` | 0.71 | +0.84 | 0.44 |
 
-The takeoff jitter collapses on `X(Γ − 1)`, which is exactly note 47's crossover variable. Spread floor load
+The takeoff jitter collapses on `X(Γ − 1)`, which is exactly note 47's crossover variable. In these runs the
+flight gap in grain diameters falls as `Γ` rises (`1.86 → 1.00 d`), so part of the `Γ − 1` could be a gap-size
+effect. Note 56 separates the two with `ω` pairs at fixed `X` and `Γ`. Spread floor load
 starts once the jitter reaches about 12–14°. The two classes overlap there: the highest sharp run is at
 `14.3°` and the lowest spread run at `11.7°`. This gives note 47's
 empirical law a mechanism:

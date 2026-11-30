@@ -29,7 +29,7 @@ elastic memory stage, doubling where the composite slope reaches `−1`) on 251 
 Looked at after scoring: flight height alternates on both sides of `X*` (`ρ_rise = −0.42` to `−0.91`), and what
 switches at `X/X*_47 ≈ 1` is the landing phase becoming irregular (cycle-to-cycle SD `> 20°` in `96%` of spread
 vs `5.5%` of sharp runs), so "period doubling" is the wrong word for the crossover. Note 55 reran the
-crossover on 42 fresh 2D runs with `ω` lowered so flights are about 3 d high at `Γ = 1.6–3.0`. Landing scatter
+crossover on 42 fresh 2D runs with `ω` lowered so flights are visible (ideal gap `1.0–1.9 d`) at `Γ = 1.6–3.0`. Landing scatter
 is the takeoff jitter amplified by the exact ball (`SD(ℓ) ≈ 1.2 |s_b^ball| SD(φ_T)` in `41/42` runs), and
 spread ⇔ `SD(ℓ) > 20°` in `89%`. Note 47's `X0/(Γ − 1)` holds at `ω ≠ 2`: at `Γ = 1.6` the bed stays sharp up
 to `X = 0.30`, where note 51's Floquet ansatz says spread. Note 51's `Γ = 1.5` counterexample was run at `ω = 2`,
