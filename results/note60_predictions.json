@@ -1,0 +1,24 @@
+{
+ "note": 60,
+ "title": "The slow run-level variable behind the seed-to-seed scatter of the give-back E (and so of f)",
+ "written": "2026-11-30, before running analysis/giveback_slow.py on any run of the scored sets",
+ "prior_output_disclosed": [
+  "Format check on runs/gb50/gb50_mu15_H18_s11 and runs/gb50_3d/gb50_3d_w25_H12_s11 (not in the scored sets): per-side E 0.97/1.01 and 0.67/0.81, halves 1.10/0.93 and 0.62/0.82, wall packing 0.76 (2D area fraction) and 0.54 (3D volume fraction).",
+  "Known from notes 58-59: run-total E per flight for the n58, spread52 and xstar51 runs; pair f scatter x1.45 against x1.15 flight-sampling noise. Nothing per side, per half, or about packing has been looked at on the scored sets."
+ ],
+ "sets": ["runs/xstar51", "runs/xstar51_3d", "runs/spread52", "runs/spread52_3d", "runs/n58", "runs/n58_3d", "runs/n55", "runs/n55b", "runs/n56"],
+ "seed_pairs": "runs equal in name except _s11/_s12, with matching landing class (both sharp/between or both spread/between)",
+ "measure": "analysis/giveback_slow.py as committed with this file (note 59's per-flight booking; E = 1 - sum drift / sum lag; bootstrap over flights).",
+ "predictions": {
+  "S1b": {"claim": "Seed-to-seed scatter of E exceeds flight-sampling noise (note 59, now on ~46 seed pairs incl. sharp-sharp).", "test": "SD over seed pairs of log(E_s11/E_s12) >= 2 x median bootstrap SD of that log ratio", "my_bet": "pass, 75%"},
+  "S1": {"claim": "The state that sets E persists over a run (>= 30 cycles): it is set per run, not wandering inside it.", "test": "SD over runs of log(E_first half / E_second half) <= 0.6 x SD over seed pairs of log(E_s11/E_s12)", "my_bet": "pass, 50%"},
+  "S2": {"claim": "The two side walls of the same run hold different persistent states (the slow variable is wall-local).", "test": "SD over runs of log(E_L/E_R) >= 1.5 x median bootstrap SD of log(E_L/E_R)", "my_bet": "pass, 50%"},
+  "S3": {"claim": "A denser wall layer gives back less (stronger Janssen hold, note 50).", "test": "Spearman over runs of (phi_L - phi_R) against log(E_L/E_R)", "pass": "rho <= -0.30 (|rho| >= 0.30 of either sign is reported as a wall-local variable of the other sign)", "my_bet": "pass, 40%"},
+  "S4": {"claim": "Across seeds at equal settings, the run with the denser wall layer gives back less.", "test": "Spearman over seed pairs of (phi_s11 - phi_s12) against log(E_s11/E_s12)", "pass": "rho <= -0.30", "my_bet": "pass, 40%"}
+ },
+ "descriptive_only": ["wall contacts per unit height (sides and seed pairs)", "bed height h (seed pairs)"],
+ "consequence_rules": [
+  "If S1 fails, E wanders within runs: the f scatter is slow noise, not a hidden setting, and 60-cycle runs cannot pin f per run.",
+  "If S3 or S4 passes, wall-layer packing enters the give-back law as a candidate correction, to be tested blind."
+ ]
+}
