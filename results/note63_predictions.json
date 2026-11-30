@@ -1,0 +1,46 @@
+{
+ "note": 63,
+ "title": "Blind test: the spread bed's dilation is set by an impact inertial number, dil = k I^2 with I = v_imp d / (H sqrt(g H))",
+ "written": "2026-11-30, before any run of runs/n63 or runs/n63_3d started",
+ "prior_output_disclosed": [
+  "Descriptive scan on the 53 valid pairs of notes 51-62 (all in-sample here), Spearman with dil: ideal impact speed v_imp +0.75, A +0.66, omega -0.66, gap +0.56, v_imp/sqrt(kn) +0.57, Gamma -0.47, bed height H -0.24, dim +0.25, X/X* +0.13, mu -0.06, muw +0.10, e -0.10, landing-phase SD +0.16, takeoff-phase SD +0.15, w2 +0.09, floor-load rise +0.19.",
+  "Free fit: dh = h_spread - h_sharp ~ v_imp^2.24 H^-2.06. The H dependence rests on a narrow in-sample range (H = 20-36 d, mostly 25-29), partly confounded with dim and set.",
+  "Leave-one-setting-out CV of dil: k I^2 (1 parameter) 0.0073; c v^2/H 0.0077-0.0085 depending on form; note 62's 3-parameter law 0.0082; SD 0.0130. Residual of k I^2 by dim: 3D -0.02, 2D +0.01 in log (no dim factor needed)."
+ ],
+ "reasoning": "Dense granular flows dilate with the inertial number I = shear rate x d / sqrt(P/rho). At a spread landing the bed's velocity changes by the impact speed v over its height H, so shear rate ~ v/H, and the pressure is ~ rho g H, giving I = v d / (H sqrt(g H)). At small I the dilation is taken quadratic (the linear form, k I, has CV 0.0105, worse than the constant). The sharp partner lands coherently and does not shear, so dil is the spread run's excess. This predicts a strong depth dependence, dil ~ H^-3 at fixed v, which the in-sample data barely constrain: the test varies H by 2.5x at fixed v.",
+ "laws_frozen": {
+  "M_I": "dil = 49.1 v^2 / H^3 (d = g = 1), v = A omega u(Gamma), u = ideal inelastic ball's landing speed relative to the plate in units of A omega, H = measured bed height of the sharp run",
+  "M_v": "dil = 0.0627 v^2 / H (dh independent of depth; energy-like competitor)",
+  "M_62": "dil = 0.1296 - 0.1764 ln A - 0.2408 ln Gamma + 0.1907 ln gap (note 62)",
+  "f": "f = exp(-20.44 dil) (note 62), with dil from M_I for the settings-only f",
+  "code": "analysis/dil_inertial.py (fit -> results/dil_inertial_fit.json, committed with this file; score -> results/dil_inertial_blind.json)"
+ },
+ "runs": {
+  "design": "Sharp/spread pairs differing only in kn (sharp X/X*_47 = 0.6, spread 1.6 at the target H), seeds 41 and 42, mu = muw = 0.5, e = ew = 0.8. 2D: W = 20, Gamma = 2.6, two impact speeds v = 2.0 (omega 2.764) and v = 3.2 (omega 1.728), three depths N = 370 / 600 / 930 (H ~ 18 / 29 / 45 d), cycles 280, avg_from 40. 3D: W = 16, Gamma = 3.0, v = 2.6 (omega 2.361), N = 1660 / 3220 (H ~ 18 / 35 d), cycles 160, avg_from 40.",
+  "settings": [
+   {"set": "n63/n63_2d_v20_H18", "N": 370, "omega": 2.764, "kn_sharp": 288520, "kn_spread": 40570, "dil_I": 0.0337, "dil_v": 0.0139, "dil_62": 0.0149, "f_I": 0.50},
+   {"set": "n63/n63_2d_v20_H29", "N": 600, "omega": 2.764, "kn_sharp": 748910, "kn_spread": 105320, "dil_I": 0.0081, "dil_v": 0.0086, "dil_62": 0.0149, "f_I": 0.85},
+   {"set": "n63/n63_2d_v20_H45", "N": 930, "omega": 2.764, "kn_sharp": 1803270, "kn_spread": 253590, "dil_I": 0.0022, "dil_v": 0.0056, "dil_62": 0.0149, "f_I": 0.96},
+   {"set": "n63/n63_2d_v32_H18", "N": 370, "omega": 1.728, "kn_sharp": 112700, "kn_spread": 15850, "dil_I": 0.0862, "dil_v": 0.0357, "dil_62": 0.0283, "f_I": 0.17},
+   {"set": "n63/n63_2d_v32_H29", "N": 600, "omega": 1.728, "kn_sharp": 292540, "kn_spread": 41140, "dil_I": 0.0206, "dil_v": 0.0221, "dil_62": 0.0283, "f_I": 0.66},
+   {"set": "n63/n63_2d_v32_H45", "N": 930, "omega": 1.728, "kn_sharp": 704400, "kn_spread": 99060, "dil_I": 0.0055, "dil_v": 0.0143, "dil_62": 0.0283, "f_I": 0.89},
+   {"set": "n63_3d/n63_3d_v26_H18", "N": 1660, "omega": 2.361, "kn_sharp": 567760, "kn_spread": 79840, "dil_I": 0.0569, "dil_v": 0.0235, "dil_62": 0.0207, "f_I": 0.31},
+   {"set": "n63_3d/n63_3d_v26_H35", "N": 3220, "omega": 2.361, "kn_sharp": 2146620, "kn_spread": 301870, "dil_I": 0.0077, "dil_v": 0.0121, "dil_62": 0.0207, "f_I": 0.85}
+  ],
+  "note_on_targets": "Targets use the planned H; scored values use the measured sharp-run height. H = 18 at v = 3.2 (dil_I 0.086) lies beyond the in-sample dil range (max 0.058): a deliberate extrapolation."
+ },
+ "measure": "analysis/dil_inertial.py score, as committed with this file. Valid pair: sharp run sharp/between and spread run spread/between by the floor-load rise, both E > 0.",
+ "predictions": {
+  "G1": {"claim": "M_I predicts dil better than both competitors.", "test": "valid blind pairs: RMS(dil - dil_I) < RMS(dil - dil_v) and < RMS(dil - dil_62)", "my_bet": "pass, 55%"},
+  "G2": {"claim": "At equal impact speed, dilation falls steeply with depth (H^-3, not H^-1 or H^0).", "test": "2D, each v level with valid pairs at both depths: geometric-mean dil(H18) / geometric-mean dil(H45) >= 6 (M_I: ~15.6, M_v: ~2.5, M_62: 1); all available levels must pass", "my_bet": "pass, 50%"},
+  "G3": {"claim": "The settings-only f = exp(-20.44 dil_I) beats the constant 0.75 and note 62's settings law.", "test": "RMS of log(f_I/f_obs) < RMS log(0.75/f_obs) and < RMS log(f_62/f_obs)", "my_bet": "pass, 45%"},
+  "G4": {"claim": "Note 62's f(dil measured) holds at new depths.", "test": "RMS of log(f_dil/f_obs) <= 0.20", "my_bet": "pass, 65%"},
+  "G5": {"claim": "The same k holds in 3D (no dim factor).", "test": "3D valid pairs: |mean log(dil/dil_I)| <= 0.35", "my_bet": "pass, 50%"}
+ },
+ "noise_reference": "In-sample log residual SD of M_I is 0.44 per pair; seeds at one setting differ in dil by up to x3 (note 62, 2D Gamma 3.6).",
+ "consequence_rules": [
+  "If G1, G2 and G3 pass: law v8's spread factor becomes settings-only, f = exp(-20.44 x 49.1 v^2/H^3); piece #5's give-back half is closed.",
+  "If G2 fails with a ratio near 2.5: the extra height is depth-independent (M_v-like); the inertial-number graft is wrong.",
+  "If G4 fails: note 62's f(dil) does not extend in depth, and both laws need revisiting."
+ ]
+}
