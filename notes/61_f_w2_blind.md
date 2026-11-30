@@ -1,5 +1,7 @@
 # 61 — Blind test of f(w2): the two-cycle-flight law fails, w2 itself is predictable, and f = 0.75 survives again
 
+> **Update (note 62):** `f` follows the spread bed's dilation, `f = exp(−20.4 dil)`, which passes blind on 19 pairs (log RMS `0.105` vs `0.413` for 0.75). The constant 0.75 is replaced.
+
 Note 60 found, in-sample and after scoring, that the spread give-back factor `f` falls across settings with
 `w2`. `w2` is the share of lag carried by two-cycle flights, where the spread bed skips a takeoff
 (`ρ = −0.69`, 14 settings). This note froze two in-sample fits and tested them on fresh runs:

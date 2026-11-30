@@ -74,6 +74,18 @@ has the opposite sign (`ρ = +0.51`). The share of two-cycle flights itself is p
 (`10/12` within 0.2, `ρ = 0.78`). `f` really varies between settings (`0.45–0.96`; seeds agree within about 10%
 with 120 recorded cycles). The blind mean is `0.74` again, so `f = 0.75` stays the best predictor on three
 fresh sets, without a mechanism.
+**Note 62 replaces the constant.** After note 61, a post-hoc check of every candidate variable found that `f`
+follows the spread bed's dilation over its sharp partner (`dil = h_spread/h_sharp − 1`, bed height on the plate).
+Frozen `f = exp(−20.44 dil)` and a `dil(settings)` fit, tested on 44 fresh runs (6 new 2D/3D settings plus
+grain friction, wall friction and restitution changed for the first time):
+- with `dil` measured, `f` is predicted to about 10% on 19 blind pairs (log RMS `0.105`, against `0.413` for 0.75;
+  `ρ = −0.89`), including the seed-to-seed scatter;
+- with `dil` from the settings, the law still beats 0.75 (`0.223` vs `0.381`), but `dil(settings)` misses its
+  precision bar (RMS `0.0098`);
+- material changes move `f` the way they move `dil` (`ρ = −0.80`, 5 pairs); more elastic grains (`e = 0.95`) make
+  the soft bed land sharp, not looser.
+The bed stays `0.5–6%` taller through the whole on-plate phase, so it is not a window-cut artifact. Reading: the
+spread run's extra lag (it gives back the same absolute amount) grows by about 22% per 1% of dilation.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -97,7 +109,8 @@ layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal 
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
 Across the five pieces of law v8, **four are backed by exact kinematics or pre-registered blind tests in 2D
-and 3D, and one (Piece #5: `X*` and spread give-back factor) remains partial**.
+and 3D, and one (Piece #5: `X*` and spread give-back factor) remains partial**. Since note 62 its give-back half
+has a law that passes blind, `f = exp(−20.4 dil)`; `dil(settings)` and the `X*` half remain partial.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
@@ -703,5 +716,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [58](notes/58_giveback_landing_phase.md) (spread give-back from the landing phase: F1–F3 fail on 20 fresh pairs; per-cycle give-back is mis-attributed across the phase-0 cut, which undermines notes 51–52's `E_high`; blind `f = 0.72` average, `0.37–1.11`) →
 [59](notes/59_giveback_per_flight.md) (give-back booked per flight: notes 51–52's high-flight collapse withdrawn as an artifact, Q1–Q4 pass; pooled `f = 0.75 [0.72, 0.79]` on 23 pairs; cage-law mechanisms for `f` ruled out) →
 [60](notes/60_giveback_slow_variable.md) (no hidden run-level state: give-back wanders within runs as much as between seeds, S1–S4 fail; wall packing does not explain it; post hoc, `f` falls with the share of two-cycle flights, `ρ = −0.69` over 14 settings) →
-[61](notes/61_f_w2_blind.md) (blind test of `f(w2)` on 12 fresh pairs: B1–B3 fail, the constant 0.75 wins at `×1.34`; `w2(settings)` passes blind; `f` varies `0.45–0.96` between settings).
+[61](notes/61_f_w2_blind.md) (blind test of `f(w2)` on 12 fresh pairs: B1–B3 fail, the constant 0.75 wins at `×1.34`; `w2(settings)` passes blind; `f` varies `0.45–0.96` between settings) →
+[62](notes/62_f_dilation_blind.md) (blind test of `f = exp(−20.44 dil)` on 44 fresh runs: D1–D3 and D5 pass, `f` predicted to about 10% from the bed's dilation; `dil(settings)` imprecise (D4), `e = 0.95` makes the bed land sharp (D6 fails)).
 Code and reproduction: [README.md](README.md).
