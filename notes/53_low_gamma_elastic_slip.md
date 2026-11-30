@@ -122,17 +122,26 @@ drift and compressing the `drift_L` stiffness contrast.
 
 ## 3. Full 139-run corpus, prior blind tests, and frozen extended low-Γ pool
 
+**Which of these numbers are tests.** The model was written after inspecting existing low-`Γ` runs (the
+introduction names `s_G2`, `d_G2`, `d49_G18_H30`, `c_G2w4`, `a_w6_G2`, `gx40`, `ex43` and `xstar51`). Scores on
+those runs are therefore descriptive, not tests: this covers the 7 corpus runs at `Γ ≤ 2.3`, the 30-run extended
+low-`Γ` pool (`depth49`, `gx40`, `ex43`, `xstar51`), and partly `depth49` (which contains `d49_G18_H30`). The only
+pre-registered test of note 53 is the 20-run blind suite of section 2. `blind6` (`Γ = 2.4–3.3`, 9 runs) and
+`gb50` were not among the inspected runs, so they are fair out-of-sample checks, though not pre-registered for
+this note. On the 7 corpus runs at `Γ ≤ 2.3`, note 53 ties law v8 (`×1.535` vs `×1.536`) rather than beating it.
+
+
 | benchmark | Law v8 (fitted) | Note 50 (`note50_Kn06`) | **Note 53 (zero new params)** |
 |---|---|---|---|
 | **All 139 corpus (drift)** | `×1.319` | `×1.366` | **`×1.346`** (`2D ×1.354`, **`3D ×1.330`**) |
-| **Corpus `Γ ≤ 2.3` (n = 7, drift)** | `×1.536` (`3D ×1.656`) | `×1.804` (`3D ×2.236`) | **`×1.535`** (**`3D ×1.591`**) |
-| **Corpus `Γ ≤ 2.3` (n = 7, lag)** | `×1.390` | `×2.091` | **`×1.359`** |
+| **Corpus `Γ ≤ 2.3` (n = 7, drift; in-sample)** | `×1.536` (`3D ×1.656`) | `×1.804` (`3D ×2.236`) | **`×1.535`** (**`3D ×1.591`**) |
+| **Corpus `Γ ≤ 2.3` (n = 7, lag; in-sample)** | `×1.390` | `×2.091` | **`×1.359`** |
 | **All 139 corpus (lag)** | `×1.183` | `×1.284` | **`×1.210`** |
-| **`blind6` (n = 6, drift)** | `×1.250` | `×1.172` | **`×1.114`** |
-| **Note 49 `depth49` (n = 9, lag)** | `×1.504` | `×1.262` | **`×1.127`** |
+| **`blind6` (n = 9, drift)** | `×1.250` | `×1.172` | **`×1.114`** |
+| **Note 49 `depth49` (n = 9, lag; partly in-sample)** | `×1.504` | `×1.262` | **`×1.127`** |
 | **Note 50 `gb50` (n = 9, E RMSE)** | `0.1980` | `0.0767` | **`0.0774`** |
 | **Height bands (158 interior / 232 all)** | `0.1133 / 0.1242` | `0.1054 / 0.1111` | **`0.1053 / 0.1110`** |
-| **Extended low-`Γ` (`Γ ≤ 2.3`, n = 30 lag / 28 drift)** | `×3.345 / ×3.702` | `×4.458 / ×4.307` | **`×1.363 / ×1.346`** |
+| **Extended low-`Γ` (`Γ ≤ 2.3`, n = 30 lag / 28 drift; in-sample)** | `×3.345 / ×3.702` | `×4.458 / ×4.307` | **`×1.363 / ×1.346`** |
 
 ## 4. What this changes
 
@@ -140,10 +149,14 @@ drift and compressing the `drift_L` stiffness contrast.
   `f_clamp · j_qs · (v_imp / ω) · φ_eff` is causally backed in both 2D and 3D by blind `kn` knockouts
   (`×1.67` in 2D, `×1.48` in 3D against `×1.04–1.11` 3D seed scatter) and by the `H` (`×9.87`) and low-`μ`
   (`0.33`) overburden-clamping knockouts, achieving `×1.314` blind lag RMS across all 10 settings (vs `×2.345`
-  Note 50, `×1.813` Law v8) and `×1.363` across the 30-run extended low-`Γ` pool (vs `×4.458` / `×3.345`).
+  Note 50, `×1.813` Law v8). The `×1.363` on the 30-run extended low-`Γ` pool is in-sample (those runs shaped
+  the model) and only shows that the formula describes the runs it was built from.
+  Two caveats on `P3`: `lg_H46_soft` was set at `X/X* = 0.95` and crossed into spread landing, which inflates
+  the depth jump; and the low-`μ` drop rests on one setting (2 seeds), measured `0.33` against `0.56` predicted.
 - **Coherent model progress:** With zero new fitted parameters, the coherent model improves from `×1.366` to
-  `×1.346` on all 139 runs (`3D ×1.398 → ×1.330`, `Γ ≤ 2.3` `×1.804 → ×1.535` edging past Law v8 `×1.536`),
-  improves `blind6` to `×1.114` and `depth49` to `×1.127`, and leaves Note 50's height bands untouched. It still
+  `×1.346` on all 139 runs (`3D ×1.398 → ×1.330`; on the 7 in-sample `Γ ≤ 2.3` runs `×1.804 → ×1.535`, a tie with
+  Law v8's `×1.536`), improves the out-of-sample `blind6` to `×1.114` (9 runs) and the partly in-sample `depth49`
+  to `×1.127`, and leaves Note 50's height bands untouched. It still
   trails Law v8 overall (`×1.346` vs `×1.319`), now split between small-`L` / spread-landing `E_n50` at
   `Γ ≥ 2.8` and the stiff-vs-soft elastic rebound give-back split uncovered here.
 - **Overall accounting of Law v8's 5 pieces:** Unchanged — **4 of 5 pieces confirmed, Piece #5 (`X*` and spread

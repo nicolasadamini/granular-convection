@@ -35,9 +35,11 @@ main-landing give-back (`E_L = 0.24–0.27` vs `0.36–0.54` on soft beds) and `
 (`×2.63` on 9 settings, `×1.40` excluding that single `0.001 d` run).
 Taken together as one coherent model (notes 46–50 + note 53's zero-parameter `ΔL_el`, with `f = 0.75`), it
 beats note 34 / law v8 on the height bands (`158` interior `0.1053` vs `0.1133`; `232` all `0.1110` vs `0.1242`),
-on `blind6` (`×1.114` vs `×1.250`), on `depth49` (`×1.127` vs `×1.504`), on the 7 `Γ ≤ 2.3` corpus runs
-(`×1.535` vs `×1.536`; `3D ×1.591` vs `×1.656`; lag `×1.359` vs `×1.390`), and across the 30-run extended
-low-`Γ` pool (`×1.363` lag / `×1.346` drift vs law v8 `×3.345 / ×3.702`), narrowing the full 139-run drift
+on `blind6` (`×1.114` vs `×1.250`, 9 runs not used to build note 53), and on `depth49` (`×1.127` vs `×1.504`,
+partly in-sample). It ties law v8 on the 7 `Γ ≤ 2.3` corpus runs (`×1.535` vs `×1.536`) and fits the 30-run
+extended low-`Γ` pool (`×1.363` lag / `×1.346` drift vs law v8 `×3.345 / ×3.702`), but those runs were inspected
+to build note 53's formula, so these two scores are descriptive, not tests; the only test of note 53 is its
+20-run blind suite. It narrows the full 139-run drift
 gap to `×1.346` (`2D ×1.354`, `3D ×1.330`) vs law v8 `×1.319` (`2D ×1.319`, `3D ×1.317`; note 50 without
 `ΔL_el` was `×1.366`, `3D ×1.398`).
 It is **not** parameter-free from grain properties alone: it uses five measured or literature inputs (wall
@@ -642,5 +644,5 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [50](notes/50_overburden_janssen_giveback.md) (overburden-weighted Janssen give-back model `1/(1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`: 4/4 pre-registered blind criteria pass on `runs/gb50`, `runs/gb50_3d`; opposite-sign fixed-z = 8 d drop confirmed in 2D `+0.481` and 3D `+0.282`; 9-setting RMSE `0.0766` vs `0.1505` note 48 and `0.1980` note 34; beats note 34 on all 158 and 232 height bands and improves `blind6` to `×1.17`) →
 [51](notes/51_xstar_floquet_and_p2_giveback.md) (delayed-takeoff Floquet `X*` ansatz vs `X0/(Γ − 1)` and Period-2 high-flight give-back collapse: `P2` and `P3` pass on `runs/xstar51`, `runs/xstar51_3d`, `Γ = 1.5` falsifies `1/(Γ − 1)`, `P1` head-to-head fails `1–1` with 3 boundary runs, and `P4` exposes phase-smearing between `E_L` and `E_agg` plus soft-`kn` lag amplification; Piece #5 remains partial) →
 [52](notes/52_stiff_spread_giveback_factor.md) (stiff-`kn` blind test separating `f = 0, 1/2, 0.75, 1` on `runs/spread52`, `runs/spread52_3d`: `f = 1/2` fails `0/5` pre-registered criteria, `f = 0` ruled out in stiff regime at `×1.48/×1.52`, `f = 0.75` wins overall `×1.099` and `f = 0.50` wins 3D pair drift `×1.041`, within seed scatter; Piece #5 remains partial) →
-[53](notes/53_low_gamma_elastic_slip.md) (zero-parameter on-plate elastic decompression slip `f_clamp · j_qs · (v_imp/ω) · φ_eff` at low `Γ`: `1/4` strict pre-registered blind pass on 20 fresh 2D/3D runs `runs/lowg53`, `runs/lowg53_3d` — all four lag sub-criteria pass cleanly including `kn` knockouts `×1.67` 2D / `×1.48` 3D, `H46/H12 = ×9.87`, `μ15/μ50 = 0.33`, and 10-setting blind `lag_L` RMS `×1.314` vs `×2.345` N50 / `×1.813` v8; `drift_L` fails on `P1/P2/P4` due to stiff-`kn` post-landing rebound bypassing give-back and near-zero `lg_mu15_soft = 0.001 d`; coherent 139-run drift improves `×1.366 → ×1.346`, `3D ×1.398 → ×1.330`, `Γ ≤ 2.3 ×1.804 → ×1.535`, `blind6 ×1.114`, `depth49 ×1.127`, and 30-run extended low-`Γ` `×4.46 → ×1.36`).
+[53](notes/53_low_gamma_elastic_slip.md) (zero-parameter on-plate elastic decompression slip `f_clamp · j_qs · (v_imp/ω) · φ_eff` at low `Γ`: `1/4` strict pre-registered blind pass on 20 fresh 2D/3D runs `runs/lowg53`, `runs/lowg53_3d` — all four lag sub-criteria pass cleanly including `kn` knockouts `×1.67` 2D / `×1.48` 3D, `H46/H12 = ×9.87`, `μ15/μ50 = 0.33`, and 10-setting blind `lag_L` RMS `×1.314` vs `×2.345` N50 / `×1.813` v8; `drift_L` fails on `P1/P2/P4` due to stiff-`kn` post-landing rebound bypassing give-back and near-zero `lg_mu15_soft = 0.001 d`; coherent 139-run drift improves `×1.366 → ×1.346`, `3D ×1.398 → ×1.330`, `Γ ≤ 2.3 ×1.804 → ×1.535`, `blind6 ×1.114`, `depth49 ×1.127`, and in-sample 30-run extended low-`Γ` `×4.46 → ×1.36`).
 Code and reproduction: [README.md](README.md).
