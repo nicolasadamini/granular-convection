@@ -1,0 +1,49 @@
+{
+ "note": 62,
+ "title": "Blind test: the spread give-back factor f follows the spread bed's dilation over its sharp partner",
+ "written": "2026-11-30, before any run of runs/n62, runs/n62_3d or runs/n62m started",
+ "prior_output_disclosed": [
+  "Post hoc, after note 61 was scored, on the 34 valid pairs of xstar51(_3d), spread52(_3d), n58(_3d), n61(_3d) (note 61's 11 blind pairs included, so all 34 are in-sample here): Spearman(dil, log f) = -0.72 (in-sample sets -0.87, note 61's pairs -0.30). No other candidate came close: contact overlap h/kn, amplitude A, Gamma, dim, Esharp, w2 all |rho| <= 0.2 with log f.",
+  "Same pairs: absolute give-back ratio spread/sharp averages x1.01 while the lag ratio averages x1.36, so f is close to 'the extra lag of the spread run is not given back'.",
+  "Untested so far: grain friction mu, wall friction muw, restitution e (every f measurement so far at 0.5 / 0.5 / 0.8)."
+ ],
+ "laws_frozen": {
+  "f_of_dil": "f = exp(-20.44 dil), dil = h_spread/h_sharp - 1 (h: twice the mean grain height at each flight window's on-plate midpoint, run mean). One parameter, f(0) = 1, least squares in log on the 34 pairs: RMS 0.219 in log (x1.24) against 0.348 (x1.42) for the constant 0.75.",
+  "dil_of_settings": "dil = 0.1296 - 0.1764 ln A - 0.2408 ln Gamma + 0.1907 ln(gap/d), A = Gamma/omega^2 in d, gap = ideal inelastic-ball flight gap. Best of all 1-3 variable OLS models over {ln A, ln Gamma, ln gap, 3D, ln X/X*, ln h, ln(A omega)} by leave-one-setting-out CV: CV RMS 0.0075 against SD 0.0101 (R2 0.54). Since gap = A g(Gamma), this is mostly a function of Gamma with a weak A term.",
+  "f_of_settings": "f = exp(-20.44 dil_of_settings). In-sample RMS 0.303 in log against 0.348 for 0.75.",
+  "code": "analysis/f_dilation.py (fit -> results/f_dilation_fit.json, committed with this file; score -> results/f_dilation_blind.json)"
+ },
+ "runs": {
+  "armA": {
+   "design": "6 fresh settings, never used before, seeds 31 and 32, sharp/spread pairs differing only in kn (sharp X/X*_47 = 0.6, spread 1.5-1.6 with h = 29 (2D) / 25 (3D)). mu = muw = 0.5, e = ew = 0.8. 2D: N = 600, W = 20, cycles = 280, avg_from = 40 (240 recorded). 3D: N = 2300, W = 16, cycles = 160, avg_from = 40 (120 recorded).",
+   "settings": [
+    {"set": "n62/n62_2d_G26", "dim": 2, "Gamma": 2.6, "gap": 2.5, "omega": 1.437, "kn_sharp": 202380, "kn_spread": 32380, "dil_pred": 0.0336, "f_set": 0.50},
+    {"set": "n62/n62_2d_G30", "dim": 2, "Gamma": 3.0, "gap": 0.8, "omega": 2.981, "kn_sharp": 1361010, "kn_spread": 191390, "dil_pred": 0.0140, "f_set": 0.75},
+    {"set": "n62/n62_2d_G36", "dim": 2, "Gamma": 3.6, "gap": 1.5, "omega": 2.609, "kn_sharp": 1761930, "kn_spread": 281910, "dil_pred": 0.0108, "f_set": 0.80},
+    {"set": "n62/n62_2d_G22", "dim": 2, "Gamma": 2.2, "gap": 1.2, "omega": 1.673, "kn_sharp": 154300, "kn_spread": 21700, "dil_pred": 0.0169, "f_set": 0.71},
+    {"set": "n62_3d/n62_3d_G26", "dim": 3, "Gamma": 2.6, "gap": 2.0, "omega": 1.606, "kn_sharp": 324520, "kn_spread": 51920, "dil_pred": 0.0304, "f_set": 0.54},
+    {"set": "n62_3d/n62_3d_G34", "dim": 3, "Gamma": 3.4, "gap": 1.2, "omega": 2.762, "kn_sharp": 2159020, "kn_spread": 303610, "dil_pred": 0.0123, "f_set": 0.78}
+   ]
+  },
+  "armB": {
+   "design": "Material changes at two of note 61's 2D settings, seed 31, 240 recorded cycles: G28 (Gamma 2.8, omega 1.428, kn 253100 / 53920; note 61: dil 0.035, f 0.45) and G33 (Gamma 3.3, omega 2.939, kn 1750000 / 246000; note 61: dil 0.008, f 0.75). Variants: base (mu 0.5, muw 0.5, e = ew = 0.8), e05 (e = ew = 0.5), e095 (e = ew = 0.95), mu02 (mu 0.2), muw02 (muw 0.2). Sharp and spread runs of a pair share the variant.",
+   "my_expectation": "More elastic grains keep the landed spread bed looser for longer: dil rises with e and f falls. Grain friction and wall friction: no reasoned direction for dil; f(dil) says f moves only as far as dil moves, so a wall-friction change that leaves dil alone should leave f alone."
+  }
+ },
+ "measure": "analysis/f_dilation.py score, as committed with this file. Valid pair: sharp run classed sharp/between and spread run spread/between by the floor-load rise, both E > 0.",
+ "predictions": {
+  "D1": {"claim": "f(dil) with dil measured in the runs beats the constant 0.75 on all valid blind pairs (arms A and B).", "test": "RMS of log(f_dil/f_obs) < RMS of log(0.75/f_obs)", "my_bet": "pass, 55%"},
+  "D2": {"claim": "f falls with dil out of sample.", "test": "Spearman over all valid blind pairs of dil against log f_obs", "pass": "rho <= -0.40", "my_bet": "pass, 60%"},
+  "D3": {"claim": "The settings-only law f = exp(-20.44 dil_of_settings) beats 0.75 on arm A.", "test": "RMS of log(f_set/f_obs) < RMS of log(0.75/f_obs), arm A valid pairs", "my_bet": "pass, 35%"},
+  "D4": {"claim": "dil is predictable from the settings.", "test": "arm A valid pairs: RMS(dil - dil_pred) <= 0.0085 AND Spearman(dil_pred, dil) >= 0.5", "my_bet": "pass, 40%"},
+  "D5": {"claim": "Material changes move f the way they move dil (dilation is the channel, not a bystander).", "test": "arm B, each variant against base at the same setting: Spearman of delta dil against delta log f", "pass": "rho <= -0.40", "my_bet": "pass, 50%"},
+  "D6": {"claim": "More elastic grains loosen the spread bed more.", "test": "dil(e = 0.95) > dil(e = 0.5) at both G28 and G33", "my_bet": "pass, 65%"}
+ },
+ "noise_reference": "Note 60: one 60-cycle pair pins f to about x1.2-1.3; halves of a run differ by 0.24 in log E. Here 2D runs have 240 recorded cycles, 3D 120. Note 61: two seeds at one setting differ in dil by up to 0.013 (G24: 0.009 vs 0.022).",
+ "consequence_rules": [
+  "If D1 and D2 pass, dilation is the variable f follows; law v8's spread factor becomes exp(-20.44 dil) with dil measured.",
+  "If D3 also passes, the factor becomes a settings-only law and piece #5's give-back half is closed (to be written into law v8).",
+  "If D1/D2 pass and D5 fails, dilation tracks f but material changes act on f by another route too: list and test that route.",
+  "If D1 and D2 fail, the in-sample dilation link was a confound like w2 (note 61); f stays 0.75."
+ ]
+}
