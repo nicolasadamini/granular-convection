@@ -17,7 +17,8 @@ and an overburden-weighted Janssen + flight cage-breaking give-back law
 `1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`, together with exact flight kinematics g(Γ).
 **Piece #5 (the landing crossover `X*(Γ, D)` and the spread-landing give-back factor) remains partial** after
 notes 51–52: note 51 falsifies note 47's `1/(Γ − 1)` divergence at `Γ = 1.5` and confirms Period-2 high-flight
-give-back collapse (`E_high = 0.04–0.08`, reproduced in `6/6` stiff spread runs in note 52), and note 52
+give-back collapse (`E_high = 0.04–0.08`, reproduced in `6/6` stiff spread runs in note 52; note 58 shows this
+per-cycle measure books a late landing's give-back into the next cycle, so the collapse is likely an artifact), and note 52
 decisively rules out `f = 0` in the stiff regime (`kn ≥ 4.5e5`, where `f = 0` is worst at `×1.48` model RMS
 and `×1.52` pair RMS), placing the effective spread factor in `[0.50, 0.75]` (`f = 0.75` wins overall at
 `×1.099`; `f = 0.50` wins the 3 clean 3D sharp-to-spread pairs at `×1.041`). However, note 51's Floquet
@@ -45,7 +46,13 @@ jitter and the crossover do not move with the gap (`R = 1.08`). At `Γ = 3` a 4�
 chain over the same grid. It jitters at takeoff everywhere, already at `0.5 X*_47` and for any dashpot
 `ζ = 0.1–4`, so it has no crossover. The DEM beds below `X*` are more regular than an ordered column. Grain
 friction is not the reason (`μ = 0–0.3` beds are sharp at `0.7 X*`), so deriving `X*` from a 1D column is ruled
-out in this form.
+out in this form. Note 58 tested a zero-parameter `f` from the landing phase (give-back `∝ 1 − cos ℓ`, the
+plate push left after landing) on 20 fresh 2D/3D pair runs. It fails (RMS `×1.83` vs `×1.43` for `f = 0.75`).
+Its premise was a bookkeeping artifact: per-cycle give-back is cut at plate phase 0, so a late landing's
+give-back is credited to the next cycle (20–72% of a spread run's total give-back sits in cycles with no takeoff
+of their own). **Notes 51–52's high-flight give-back `E_high = 0.04–0.08` used the same per-cycle frames and is
+very likely the same artifact.** On run totals, the blind pairs give `f = 0.72` on average (range `0.37–1.11`,
+seeds up to `×2` apart). That confirms `f ≈ 0.7` blind in 2D and 3D, but no tested mechanism predicts it.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -670,5 +677,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [54](notes/54_two_stage_return_map.md) (Piece #5 as a two-stage return map, impact-oscillator graft: P1 and P2 fail on 251 existing runs, ball stage has the exact ball's sign but `0.77×` its slope in 2D; descriptive: the `X*` crossover is landing-phase scatter, not a period doubling; Piece #5 remains partial) →
 [55](notes/55_landing_scatter_mechanism.md) (42 fresh 2D runs with visible flights at `Γ = 1.6–3.0`: landing scatter = `1.2 ×` exact-ball slope `×` takeoff jitter (`41/42`), spread ⇔ scatter `> 20°` (`89%`); note 47's `X0/(Γ − 1)` beats Floquet at `Γ = 1.6`; pre-registered A1, A2 and M3 fail; post hoc, takeoff jitter collapses on `X(Γ − 1)`, `ρ = 0.90`) →
 [56](notes/56_omega_pairs.md) (24 `ω`-pair runs at fixed `X`, `Γ`: all pre-registered readings miss; `X*` holds across `ω` at `Γ = 2` but moves about 20–30% lower at `Γ = 3` with a 4× larger flight gap; the jitter-to-scatter factor is not general) →
-[57](notes/57_chain_jitter.md) (note 44's 1D elastic chain jitters at takeoff at every `X` from `0.5 X*_47` and every damping: no crossover, so a disorder-free column cannot give `X*`).
+[57](notes/57_chain_jitter.md) (note 44's 1D elastic chain jitters at takeoff at every `X` from `0.5 X*_47` and every damping: no crossover, so a disorder-free column cannot give `X*`) →
+[58](notes/58_giveback_landing_phase.md) (spread give-back from the landing phase: F1–F3 fail on 20 fresh pairs; per-cycle give-back is mis-attributed across the phase-0 cut, which undermines notes 51–52's `E_high`; blind `f = 0.72` average, `0.37–1.11`).
 Code and reproduction: [README.md](README.md).
