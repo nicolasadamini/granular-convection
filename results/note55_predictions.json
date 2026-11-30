@@ -1,0 +1,189 @@
+{
+ "note": "55",
+ "title": "What makes the landing scatter above X*: takeoff jitter amplified by the ball stage (fresh 2D runs with visible flights at low Gamma)",
+ "written": "2026-11-30, before any of these runs started",
+ "why": "note 54 §3 (descriptive): the X* crossover is the landing phase scattering cycle to cycle (SD > 20 deg in 96% of spread vs 5.5% of sharp runs), and SD(ell) tracks 1.1 x |s_b ball| x SD(phi_T) (Spearman 0.85, 177 runs, almost all at Gamma = 3). At Gamma < 2.5 and omega = 2 an inelastic ball rises less than 1 d, so the 0.3 d takeoff measure cannot see the flight there. These runs lower omega so the ideal gap is about 3 d at every Gamma; X* is claimed to depend on Gamma and D only, and at fixed X and H the cost per cycle does not depend on omega.",
+ "runs_dir": "runs/n55",
+ "common": "N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 cycles=100 avg_from=40 pstrobe_every=1",
+ "specs": [
+  "n55_G16_X150_s11 Gamma=1.6 omega=0.77 kn=28700 seed=11",
+  "n55_G16_X260_s11 Gamma=1.6 omega=0.77 kn=9600 seed=11",
+  "n55_G16_X340_s11 Gamma=1.6 omega=0.77 kn=5600 seed=11",
+  "n55_G16_X500_s11 Gamma=1.6 omega=0.77 kn=2600 seed=11",
+  "n55_G20_X150_s11 Gamma=2 omega=1.3 kn=81800 seed=11",
+  "n55_G20_X200_s11 Gamma=2 omega=1.3 kn=46000 seed=11",
+  "n55_G20_X250_s11 Gamma=2 omega=1.3 kn=29400 seed=11",
+  "n55_G20_X340_s11 Gamma=2 omega=1.3 kn=15900 seed=11",
+  "n55_G25_X110_s11 Gamma=2.5 omega=1.98 kn=352800 seed=11",
+  "n55_G25_X170_s11 Gamma=2.5 omega=1.98 kn=147700 seed=11",
+  "n55_G25_X250_s11 Gamma=2.5 omega=1.98 kn=68300 seed=11",
+  "n55_G30_X090_s11 Gamma=3 omega=2.67 kn=958400 seed=11",
+  "n55_G30_X135_s11 Gamma=3 omega=2.67 kn=426000 seed=11",
+  "n55_G30_X190_s11 Gamma=3 omega=2.67 kn=215100 seed=11"
+ ],
+ "table": [
+  {
+   "run": "n55_G16_X150_s11",
+   "G": 1.6,
+   "omega": 0.77,
+   "kn": 28700.0,
+   "X_target": 0.15,
+   "xstar47": 0.412,
+   "xstar_floquet": 0.213,
+   "note47": "sharp",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G16_X260_s11",
+   "G": 1.6,
+   "omega": 0.77,
+   "kn": 9600.0,
+   "X_target": 0.26,
+   "xstar47": 0.412,
+   "xstar_floquet": 0.213,
+   "note47": "sharp",
+   "floquet": "spread"
+  },
+  {
+   "run": "n55_G16_X340_s11",
+   "G": 1.6,
+   "omega": 0.77,
+   "kn": 5600.0,
+   "X_target": 0.34,
+   "xstar47": 0.412,
+   "xstar_floquet": 0.213,
+   "note47": "sharp",
+   "floquet": "spread"
+  },
+  {
+   "run": "n55_G16_X500_s11",
+   "G": 1.6,
+   "omega": 0.77,
+   "kn": 2600.0,
+   "X_target": 0.5,
+   "xstar47": 0.412,
+   "xstar_floquet": 0.213,
+   "note47": "spread",
+   "floquet": "spread"
+  },
+  {
+   "run": "n55_G20_X150_s11",
+   "G": 2.0,
+   "omega": 1.3,
+   "kn": 81800.0,
+   "X_target": 0.15,
+   "xstar47": 0.247,
+   "xstar_floquet": 0.206,
+   "note47": "sharp",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G20_X200_s11",
+   "G": 2.0,
+   "omega": 1.3,
+   "kn": 46000.0,
+   "X_target": 0.2,
+   "xstar47": 0.247,
+   "xstar_floquet": 0.206,
+   "note47": "sharp",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G20_X250_s11",
+   "G": 2.0,
+   "omega": 1.3,
+   "kn": 29400.0,
+   "X_target": 0.25,
+   "xstar47": 0.247,
+   "xstar_floquet": 0.206,
+   "note47": "spread",
+   "floquet": "spread"
+  },
+  {
+   "run": "n55_G20_X340_s11",
+   "G": 2.0,
+   "omega": 1.3,
+   "kn": 15900.0,
+   "X_target": 0.34,
+   "xstar47": 0.247,
+   "xstar_floquet": 0.206,
+   "note47": "spread",
+   "floquet": "spread"
+  },
+  {
+   "run": "n55_G25_X110_s11",
+   "G": 2.5,
+   "omega": 1.98,
+   "kn": 352800.0,
+   "X_target": 0.11,
+   "xstar47": 0.165,
+   "xstar_floquet": 0.18,
+   "note47": "sharp",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G25_X170_s11",
+   "G": 2.5,
+   "omega": 1.98,
+   "kn": 147700.0,
+   "X_target": 0.17,
+   "xstar47": 0.165,
+   "xstar_floquet": 0.18,
+   "note47": "spread",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G25_X250_s11",
+   "G": 2.5,
+   "omega": 1.98,
+   "kn": 68300.0,
+   "X_target": 0.25,
+   "xstar47": 0.165,
+   "xstar_floquet": 0.18,
+   "note47": "spread",
+   "floquet": "spread"
+  },
+  {
+   "run": "n55_G30_X090_s11",
+   "G": 3.0,
+   "omega": 2.67,
+   "kn": 958400.0,
+   "X_target": 0.09,
+   "xstar47": 0.123,
+   "xstar_floquet": 0.147,
+   "note47": "sharp",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G30_X135_s11",
+   "G": 3.0,
+   "omega": 2.67,
+   "kn": 426000.0,
+   "X_target": 0.135,
+   "xstar47": 0.123,
+   "xstar_floquet": 0.147,
+   "note47": "spread",
+   "floquet": "sharp"
+  },
+  {
+   "run": "n55_G30_X190_s11",
+   "G": 3.0,
+   "omega": 2.67,
+   "kn": 215100.0,
+   "X_target": 0.19,
+   "xstar47": 0.123,
+   "xstar_floquet": 0.147,
+   "note47": "spread",
+   "floquet": "spread"
+  }
+ ],
+ "measures": "as note 54 (analysis/return_map.py, pre-registered pass: global rest level, 0.3 d threshold, cycles >= 20); landing class from the floor-load rise (sharp <= 7 bins, spread >= 11); X from the measured H; phi_w = 2X/0.629",
+ "predictions": {
+  "A1 crossover shape (head-to-head)": "on runs where note 47 and note 51 Floquet disagree and the class is sharp or spread, Floquet is right at Gamma = 1.6 (X = 0.26, 0.34 land spread) and note 47 is right at Gamma = 3.0 (X = 0.135 lands spread)",
+  "A2 omega independence": ">= 10 of the runs classed sharp or spread match the better of the two formulas at their Gamma (Floquet at Gamma <= 2, note 47 at Gamma >= 2.5)",
+  "M1 spread is landing scatter": "among runs with >= 30 chains, classed sharp or spread: spread <=> SD(ell) > 20 deg in >= 85%",
+  "M2 scatter is amplified takeoff jitter": "SD(ell) / (|s_b ball| x SD(phi_T)) in [0.75, 1.5] for >= 75% of runs with >= 30 chains",
+  "M3 takeoff jitter is set by the acoustic phase alone": "pooling these runs with note 54's V1 runs: Spearman(SD(phi_T), phi_w) >= 0.6, and the residual of log SD(phi_T) after a straight-line fit on phi_w has |Spearman| < 0.3 with Gamma"
+ },
+ "what failure means": "M1 or M2 failing: landing scatter is not the mechanism of the crossover at low Gamma and note 54 §3 does not generalise. M3 failing: takeoff jitter depends on Gamma too, so X* cannot be built from one jitter curve times the exact ball slope. A1/A2 only compare the two existing formulas at omega != 2."
+}
