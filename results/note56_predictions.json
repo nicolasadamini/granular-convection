@@ -1,0 +1,154 @@
+{
+ "note": "56",
+ "title": "Does the takeoff jitter and the X* crossover depend on omega at fixed X and Gamma? omega pairs with a 4x different flight gap",
+ "written": "2026-11-30, before any of these runs started",
+ "why": "note 55 found the takeoff jitter SD(phi_T) collapses on X(Gamma-1), note 47's crossover variable, but in its runs the ideal flight gap fell from 1.86 d (Gamma 1.6) to 1.00 d (Gamma 3.0), so gap size in grain diameters and Gamma are confounded. Note 47 and every later note assume X* depends on X, Gamma and D only.",
+ "reasoning": "Near separation an inelastic ball's gap grows as A cos(p0) D^3/6 (sin p0 = 1/Gamma), so it crosses 0.3 d at D_c = (1.8/(A cos p0))^(1/3) and a bottom-height noise sigma_z (in d) becomes a phase jitter sigma_z D_c/0.9, proportional to A^(-1/3) if sigma_z is fixed in grain units. If instead sigma_z scales with the bed's elastic compression (proportional to A X^2), the jitter goes as A^(2/3). If X* depends on X and Gamma only, the jitter does not change with A at all. Quadrupling A at fixed X, Gamma, H gives jitter ratios (large gap / small gap) of 0.63, 2.52 and 1 for these three readings.",
+ "runs_dir": "runs/n56",
+ "common": "N=600 W=20 mu=0.5 muw=0.5 e=0.8 ew=0.8 cycles=100 avg_from=40 pstrobe_every=1",
+ "specs": [
+  "n56_G20_g12_x070_s11 Gamma=2 omega=1.452 kn=57300 seed=11",
+  "n56_G20_g12_x070_s12 Gamma=2 omega=1.452 kn=57300 seed=12",
+  "n56_G20_g12_x100_s11 Gamma=2 omega=1.452 kn=28100 seed=11",
+  "n56_G20_g12_x100_s12 Gamma=2 omega=1.452 kn=28100 seed=12",
+  "n56_G20_g12_x140_s11 Gamma=2 omega=1.452 kn=14300 seed=11",
+  "n56_G20_g12_x140_s12 Gamma=2 omega=1.452 kn=14300 seed=12",
+  "n56_G20_g48_x070_s11 Gamma=2 omega=0.726 kn=14300 seed=11",
+  "n56_G20_g48_x070_s12 Gamma=2 omega=0.726 kn=14300 seed=12",
+  "n56_G20_g48_x100_s11 Gamma=2 omega=0.726 kn=7000 seed=11",
+  "n56_G20_g48_x100_s12 Gamma=2 omega=0.726 kn=7000 seed=12",
+  "n56_G20_g48_x140_s11 Gamma=2 omega=0.726 kn=3600 seed=11",
+  "n56_G20_g48_x140_s12 Gamma=2 omega=0.726 kn=3600 seed=12",
+  "n56_G30_g12_x070_s11 Gamma=3 omega=2.434 kn=643900 seed=11",
+  "n56_G30_g12_x070_s12 Gamma=3 omega=2.434 kn=643900 seed=12",
+  "n56_G30_g12_x100_s11 Gamma=3 omega=2.434 kn=315500 seed=11",
+  "n56_G30_g12_x100_s12 Gamma=3 omega=2.434 kn=315500 seed=12",
+  "n56_G30_g12_x140_s11 Gamma=3 omega=2.434 kn=161000 seed=11",
+  "n56_G30_g12_x140_s12 Gamma=3 omega=2.434 kn=161000 seed=12",
+  "n56_G30_g48_x070_s11 Gamma=3 omega=1.217 kn=161000 seed=11",
+  "n56_G30_g48_x070_s12 Gamma=3 omega=1.217 kn=161000 seed=12",
+  "n56_G30_g48_x100_s11 Gamma=3 omega=1.217 kn=78900 seed=11",
+  "n56_G30_g48_x100_s12 Gamma=3 omega=1.217 kn=78900 seed=12",
+  "n56_G30_g48_x140_s11 Gamma=3 omega=1.217 kn=40200 seed=11",
+  "n56_G30_g48_x140_s12 Gamma=3 omega=1.217 kn=40200 seed=12"
+ ],
+ "table": [
+  {
+   "G": 2.0,
+   "gap_ideal": 1.2,
+   "omega": 1.452,
+   "A": 0.949,
+   "x_rel": 0.7,
+   "X_target": 0.1729,
+   "kn": 57300.0
+  },
+  {
+   "G": 2.0,
+   "gap_ideal": 1.2,
+   "omega": 1.452,
+   "A": 0.949,
+   "x_rel": 1.0,
+   "X_target": 0.247,
+   "kn": 28100.0
+  },
+  {
+   "G": 2.0,
+   "gap_ideal": 1.2,
+   "omega": 1.452,
+   "A": 0.949,
+   "x_rel": 1.4,
+   "X_target": 0.3458,
+   "kn": 14300.0
+  },
+  {
+   "G": 2.0,
+   "gap_ideal": 4.8,
+   "omega": 0.726,
+   "A": 3.795,
+   "x_rel": 0.7,
+   "X_target": 0.1729,
+   "kn": 14300.0
+  },
+  {
+   "G": 2.0,
+   "gap_ideal": 4.8,
+   "omega": 0.726,
+   "A": 3.795,
+   "x_rel": 1.0,
+   "X_target": 0.247,
+   "kn": 7000.0
+  },
+  {
+   "G": 2.0,
+   "gap_ideal": 4.8,
+   "omega": 0.726,
+   "A": 3.795,
+   "x_rel": 1.4,
+   "X_target": 0.3458,
+   "kn": 3600.0
+  },
+  {
+   "G": 3.0,
+   "gap_ideal": 1.2,
+   "omega": 2.434,
+   "A": 0.506,
+   "x_rel": 0.7,
+   "X_target": 0.0864,
+   "kn": 643900.0
+  },
+  {
+   "G": 3.0,
+   "gap_ideal": 1.2,
+   "omega": 2.434,
+   "A": 0.506,
+   "x_rel": 1.0,
+   "X_target": 0.1235,
+   "kn": 315500.0
+  },
+  {
+   "G": 3.0,
+   "gap_ideal": 1.2,
+   "omega": 2.434,
+   "A": 0.506,
+   "x_rel": 1.4,
+   "X_target": 0.1729,
+   "kn": 161000.0
+  },
+  {
+   "G": 3.0,
+   "gap_ideal": 4.8,
+   "omega": 1.217,
+   "A": 2.026,
+   "x_rel": 0.7,
+   "X_target": 0.0864,
+   "kn": 161000.0
+  },
+  {
+   "G": 3.0,
+   "gap_ideal": 4.8,
+   "omega": 1.217,
+   "A": 2.026,
+   "x_rel": 1.0,
+   "X_target": 0.1235,
+   "kn": 78900.0
+  },
+  {
+   "G": 3.0,
+   "gap_ideal": 4.8,
+   "omega": 1.217,
+   "A": 2.026,
+   "x_rel": 1.4,
+   "X_target": 0.1729,
+   "kn": 40200.0
+  }
+ ],
+ "measures": "note 54's pre-registered return-map pass (analysis/return_map.one), unchanged; landing class from the floor-load rise (sharp <= 7, spread >= 11); jitter ratio per (Gamma, x_rel, seed) = SD(phi_T) at gap 4.8 d / SD(phi_T) at gap 1.2 d; R = geometric mean of the 12 ratios",
+ "predictions": {
+  "J1 (my bet) jitter fixed in grain units": "R in [0.50, 0.78]",
+  "J2 rival: no omega dependence (note 47's assumption)": "R in [0.80, 1.25]",
+  "J3 rival: jitter scales with elastic compression": "R in [1.8, 3.5]",
+  "C1 the crossover follows the jitter": "spread count at gap 1.2 d >= spread count at gap 4.8 d + 2 (out of 12 runs each)",
+  "M2 repeat": "SD(ell) / (|s_b ball| SD(phi_T)) in [0.75, 1.5] for >= 75% of runs with >= 30 chains"
+ },
+ "what failure means": "J2 inside its band: X* and the jitter depend on X and Gamma only, and note 55's X(Gamma-1) collapse stands as a law of the bed. J1: the jitter in phase is a fixed grain-scale height noise read through the ball's cubic gap growth, so X* must carry the gap in grain diameters (A/d) as well as X and Gamma. J3: the noise is elastic. None of the three bands: the jitter's omega dependence is something else. C1 failing while J1 passes: the measured phase jitter changes but the floor-load class does not, so the class is not set by that jitter."
+}
