@@ -74,7 +74,9 @@ On the 23 sharp-or-between versus spread pairs of the three sets:
   of freedom).
   - Most of it is between seeds at the same settings. In 2D at `Γ = 2.5` the two seeds give `0.79` and `0.39`;
     at `Γ = 3` they give `1.10` and `0.59`.
-  - So something slower than one flight sets each run's give-back.
+  - So something slower than one flight sets each run's give-back. (Note 60 corrects this: there is no hidden
+    per-run state. The give-back wanders within every run on a 10–30-cycle scale, and `f` also depends on the
+    settings.)
   - The sharp partners scatter as much as the spread runs (2D `Γ = 2.5`: `E = 0.53` and `0.77`), and `log f`
     correlates with the sharp partner's `E` (`ρ = −0.76`). Part of that correlation is built into the ratio.
 - **Where the loss sits.** In a spread run, 25–78% of the lag sits in two-cycle flights, where the bed skips a
