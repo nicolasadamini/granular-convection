@@ -1,0 +1,24 @@
+{
+ "note": 59,
+ "title": "Give-back booked per flight (on-plate midpoint to on-plate midpoint) instead of per plate cycle",
+ "written": "2026-11-30, before running analysis/giveback_flight.py on any run of the scored sets",
+ "prior_output_disclosed": [
+  "Format check on runs/n55/n55_G16_X150_s11 (not in the scored sets, sharp, Gamma 1.6).",
+  "First version cut windows at the takeoff itself: E_agg_flight 0.235 vs per-cycle 0.317. Reason: on-plate slip before takeoff (note 53) was split from its flight. The cut was moved to the on-plate midpoint between the previous landing and the takeoff; the same run then gives 0.321 vs 0.317, J = 0.983.",
+  "No other per-flight number has been looked at. Per-cycle E_high/E_low, E_agg and note 58's f_obs are known from notes 51, 52 and 58."
+ ],
+ "sets": ["runs/xstar51", "runs/xstar51_3d", "runs/spread52", "runs/spread52_3d", "runs/n58", "runs/n58_3d"],
+ "measure": "analysis/giveback_flight.py as committed with this file. Flight window from the on-plate midpoint before takeoff k to the one before takeoff k+1; lag = largest drop of D in the window, drift = end value; E_high/E_low = mean per-flight E over flights above / at or below the run median flight height (flights with lag < 0.25 median lag).",
+ "predictions": {
+  "Q1": {"claim": "The high-flight give-back collapse of notes 51-52 is a bookkeeping artifact.", "test": "On every run whose per-cycle E_high (notes 51-52 rise split, recomputed) is <= 0.10, the per-flight E_high is >= 0.20.", "pass": ">= 75% of those runs", "my_bet": "pass, 70%"},
+  "Q2": {"claim": "High flights give back a comparable share to low flights.", "test": "Same runs: per-flight E_high / E_low >= 0.40.", "pass": ">= 75% of those runs", "my_bet": "pass, 60% (note 50's cage term lowers E for the larger high-flight lag, but not by 2.5x)"},
+  "Q3": {"claim": "On sharp runs the two bookings agree, because both cuts fall on the plate.", "test": "|E_agg_flight / E_agg_cycle - 1| <= 0.15 on runs classed sharp.", "pass": ">= 80% of sharp runs", "my_bet": "pass, 80%"},
+  "Q3b": {"claim": "The blind f ~ 0.7 of note 58 survives the new booking (run totals mostly telescope).", "test": "On note 58's valid n58/n58_3d pairs, f_flight within x1.2 of f_cycle.", "pass": ">= 7 pairs", "my_bet": "pass, 65%"},
+  "Q4": {"claim": "Jensen effect of note 50's cage law over the per-flight lag distribution does NOT explain f.", "test": "f_J = J(spread)/J(sharp), J = sum L E50(L) / (sum L * E50(mean L)), z = H/2.", "pass": "mean f_J in [0.90, 1.00] AND RMS log(f_J/f_flight) > RMS for constant 0.75", "my_bet": "pass, 80%: a lag spread of a factor ~2 changes E50 by a few percent only"},
+  "Q5": {"claim": "Late landings give back less, measured with the corrected booking.", "test": "Spearman(landing phase ell, per-flight E) pooled over flights of spread runs.", "pass": "rho <= -0.30", "my_bet": "fail, 55%: note 58's premise came from the cut, so I lean to no strong trend"}
+ },
+ "consequence_rules": [
+  "If Q1 passes, notes 51-52's 'Period-2 high-flight give-back collapse' is withdrawn in FINDINGS and README.",
+  "If Q3b fails, f must be re-measured on run totals with the flight booking before any further f model."
+ ]
+}
