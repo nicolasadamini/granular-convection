@@ -1,0 +1,22 @@
+{
+ "note": "57",
+ "title": "Does a 1D elastic column (note 44's chain) produce the takeoff jitter and the X* crossover without any granular disorder?",
+ "written": "2026-11-30, before any chain run with the new per-cycle mode except one smoke test (Gamma 3, omega 2, kn 1e5, 28 layers: its gap trace was printed for 2 cycles to check the output format; no jitter was computed)",
+ "why": "notes 54-56: above X* the takeoff phase jitters cycle to cycle with no memory of the last landing, and the jitter, not the landing, drives the spread floor load. Its source is unknown: not landing memory (54), not a grain-scale height noise (56), not purely elastic compression (56). A deterministic 1D chain has elasticity and inertia but no disorder. If it jitters, the column's own dynamics (chaos or high period) is enough; if it stays periodic, the jitter needs granular disorder.",
+ "model": "sim/chain.c mode cycles: n = 28 layers, k = 0.4 kn, c = zeta sqrt(2k), zeta = 0.3 (note 44's drop-test calibration), plate z = A sin(omega t); 300 cycles, the first 100 skipped",
+ "grid": {
+  "main": "Gamma 1.6, 2.0, 2.5, 3.0 with omega such that the ideal ball gap is 1.5 d; X/X*_47 in 0.5, 0.7, 0.85, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5 with X = n omega / sqrt(kn)",
+  "omega pair": "Gamma 3.0 with ideal gap 4.8 d, same X grid",
+  "damping": "Gamma 2.0 and 3.0 (gap 1.5 d) with zeta 0.1 and 0.6, same X grid"
+ },
+ "measures": "bottom gap b = y_0 - z - 0.5 per bin minus its rest level (median of per-cycle minima); takeoff and landing as in note 54 (analysis/return_map.stretches, 0.3 d); SD(phi_T), SD(ell), s_m and lambda_direct as in note 54; floor-load rise from the bin-averaged plate force with gamma_threshold's rule (onset bin where f/mean crosses 0.5, rise = peak bin - onset bin; sharp <= 7, spread >= 11). Onset X_c*(Gamma) = the smallest grid X/X*_47 from which SD(phi_T) > 10 deg at it and at the next grid point.",
+ "predictions": {
+  "P1 the chain jitters": "at every Gamma of the main grid SD(phi_T) exceeds 10 deg somewhere on the grid (X/X*_47 <= 2.5)",
+  "P2 the chain's onset sits at note 47's X*": "X_c*/X*_47 in [0.7, 1.4] at each Gamma of the main grid",
+  "P3 the onset follows Gamma - 1": "max/min of X_c*/X*_47 over the 4 Gammas <= 1.5",
+  "P4 the chain reproduces note 56": "at Gamma 3 the onset with gap 4.8 d is at a lower grid point than with gap 1.5 d",
+  "P5 no landing memory below onset": "|s_m| < 0.2 for every main-grid run below its onset with >= 30 chains",
+  "P6 damping does not move the onset (DEM's e invariance)": "at Gamma 2 and 3, the onsets at zeta 0.1, 0.3, 0.6 lie within one grid step of each other"
+ },
+ "what failure means": "P1 fails: a disorder-free elastic column stays periodic, so the jitter comes from granular disorder (rearrangements, force-network changes) and X* cannot be derived from column elasticity alone. P1 passes but P2/P3 fail: the column makes jitter but not at note 47's threshold, so disorder or 2D geometry shifts it. P6 failing: the chain's onset depends on damping while the DEM's does not, which also points away from the pure column."
+}
