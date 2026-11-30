@@ -1,0 +1,28 @@
+{
+ "note": "54",
+ "title": "Piece #5 as a two-stage return map (impact-oscillator graft): ball stage + elastic memory stage",
+ "written": "2026-11-30, before any slope was computed. Only an inventory was looked at: about 445 runs with .pstrobe frames (every cycle), their e (433 at 0.8, 12 at 0.1/0.5/0.95), muw, dim and Gamma counts.",
+ "runs": "every runs/*/*.pstrobe with Gamma > 1 and at least 30 valid takeoff->landing->takeoff chains after the first 20 cycles",
+ "measures": {
+  "b(t)": "5th percentile of grain heights in the box frame, minus rest_bot (median over cycles of the per-cycle minimum), as in analysis/skips.py; consecutive recorded cycles concatenated into one time series (48 bins per cycle, linear interpolation)",
+  "takeoff t_T(k)": "up-crossing of b through 0.3 d",
+  "landing t_L(k)": "the next down-crossing of b through 0.3 d",
+  "phi_T(k)": "t_T(k) mod 1 cycle, in degrees",
+  "ell(k)": "t_L(k) - floor(t_T(k)), in degrees (may exceed 360)",
+  "s_b (ball stage)": "OLS slope of ell(k) on phi_T(k)",
+  "s_m (memory stage)": "OLS slope of phi_T(k+1) on ell(k), k+1 the next takeoff",
+  "lambda": "s_b * s_m, the composite slope of the takeoff-to-takeoff map",
+  "lambda_direct": "OLS slope of phi_T(k+1) on phi_T(k)",
+  "s_b ball": "exact inelastic ball (g = 1): derivative of its 0.3 d down-crossing phase with respect to its 0.3 d up-crossing phase, varying the separation phase so the up-crossing equals the run's median phi_T",
+  "X": "H omega / sqrt(kn), H = 2 x mean grain height at bin 0 of the first frame (as skips.py)",
+  "X*_47": "0.247/(Gamma-1) in 2D, 0.188/(Gamma-1) in 3D",
+  "landing class": "floor-load rise from gamma_threshold.rise: sharp <= 7 bins, spread >= 11, else between (classify_rise of note 51)"
+ },
+ "predictions": {
+  "P1 memory grows with X": "Spearman rho(s_m, X/X*_47) >= +0.4 over sharp and between runs; median |s_m| < 0.2 for runs with X/X*_47 < 0.3",
+  "P2 doubling at the observed X*": "(a) a straight-line fit of lambda against X/X*_47 over sharp and between runs reaches lambda = -1 at X/X*_47 in [0.7, 1.4]; (b) lambda_direct <= -0.5 in >= 75% of spread runs and > -0.5 in >= 85% of sharp runs",
+  "P3 no dependence on e or muw": "residuals of s_m after a straight-line fit on log X (2D sharp+between runs) have |Spearman rho| < 0.3 with muw, and >= 80% of the e != 0.8 runs fall within 2 SD of the e = 0.8 residuals",
+  "P4 ball stage is the exact ball": "sign of s_b equals the sign of s_b ball in >= 80% of sharp runs, and |s_b - s_b ball| <= 0.3 in >= 70% of them"
+ },
+ "what failure means": "P1 or P2 fails: the two-stage map, with X as the only memory variable, is not the mechanism of Piece #5; note 54 reports it as a negative result and Piece #5 stays at note 47's empirical X*. P3 or P4 alone failing: the map survives but the stage named in that prediction needs another variable (e, muw, or wall drag in the flight)."
+}
