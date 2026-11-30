@@ -41,7 +41,11 @@ pre-registered readings of the jitter's `ω` dependence miss (`R = 1.26`), as do
 jitter and the crossover do not move with the gap (`R = 1.08`). At `Γ = 3` a 4× larger gap raises the jitter
 (`R = 1.46`) and moves the spread onset from `X/X*_47 ≈ 1.2–1.4` down to `≈ 1.0`. So `X*` is not a function of
 `X` and `Γ` alone at high `Γ`: it also depends weakly on the gap in grain diameters, and note 55's factor of
-`1.2 ×` the exact-ball slope holds only for gaps of `1–2 d`.
+`1.2 ×` the exact-ball slope holds only for gaps of `1–2 d`. Note 57 drove note 44's disorder-free 1D elastic
+chain over the same grid. It jitters at takeoff everywhere, already at `0.5 X*_47` and for any dashpot
+`ζ = 0.1–4`, so it has no crossover. The DEM beds below `X*` are more regular than an ordered column. Grain
+friction is not the reason (`μ = 0–0.3` beds are sharp at `0.7 X*`), so deriving `X*` from a 1D column is ruled
+out in this form.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -665,5 +669,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [53](notes/53_low_gamma_elastic_slip.md) (zero-parameter on-plate elastic decompression slip `f_clamp · j_qs · (v_imp/ω) · φ_eff` at low `Γ`: `1/4` strict pre-registered blind pass on 20 fresh 2D/3D runs `runs/lowg53`, `runs/lowg53_3d` — all four lag sub-criteria pass cleanly including `kn` knockouts `×1.67` 2D / `×1.48` 3D, `H46/H12 = ×9.87`, `μ15/μ50 = 0.33`, and 10-setting blind `lag_L` RMS `×1.314` vs `×2.345` N50 / `×1.813` v8; `drift_L` fails on `P1/P2/P4` due to stiff-`kn` post-landing rebound bypassing give-back and near-zero `lg_mu15_soft = 0.001 d`; coherent 139-run drift improves `×1.366 → ×1.346`, `3D ×1.398 → ×1.330`, `Γ ≤ 2.3 ×1.804 → ×1.535`, `blind6 ×1.114`, `depth49 ×1.127`, and in-sample 30-run extended low-`Γ` `×4.46 → ×1.36`) →
 [54](notes/54_two_stage_return_map.md) (Piece #5 as a two-stage return map, impact-oscillator graft: P1 and P2 fail on 251 existing runs, ball stage has the exact ball's sign but `0.77×` its slope in 2D; descriptive: the `X*` crossover is landing-phase scatter, not a period doubling; Piece #5 remains partial) →
 [55](notes/55_landing_scatter_mechanism.md) (42 fresh 2D runs with visible flights at `Γ = 1.6–3.0`: landing scatter = `1.2 ×` exact-ball slope `×` takeoff jitter (`41/42`), spread ⇔ scatter `> 20°` (`89%`); note 47's `X0/(Γ − 1)` beats Floquet at `Γ = 1.6`; pre-registered A1, A2 and M3 fail; post hoc, takeoff jitter collapses on `X(Γ − 1)`, `ρ = 0.90`) →
-[56](notes/56_omega_pairs.md) (24 `ω`-pair runs at fixed `X`, `Γ`: all pre-registered readings miss; `X*` holds across `ω` at `Γ = 2` but moves about 20–30% lower at `Γ = 3` with a 4× larger flight gap; the jitter-to-scatter factor is not general).
+[56](notes/56_omega_pairs.md) (24 `ω`-pair runs at fixed `X`, `Γ`: all pre-registered readings miss; `X*` holds across `ω` at `Γ = 2` but moves about 20–30% lower at `Γ = 3` with a 4× larger flight gap; the jitter-to-scatter factor is not general) →
+[57](notes/57_chain_jitter.md) (note 44's 1D elastic chain jitters at takeoff at every `X` from `0.5 X*_47` and every damping: no crossover, so a disorder-free column cannot give `X*`).
 Code and reproduction: [README.md](README.md).
