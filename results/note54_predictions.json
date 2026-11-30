@@ -24,5 +24,10 @@
   "P3 no dependence on e or muw": "residuals of s_m after a straight-line fit on log X (2D sharp+between runs) have |Spearman rho| < 0.3 with muw, and >= 80% of the e != 0.8 runs fall within 2 SD of the e = 0.8 residuals",
   "P4 ball stage is the exact ball": "sign of s_b equals the sign of s_b ball in >= 80% of sharp runs, and |s_b - s_b ball| <= 0.3 in >= 70% of them"
  },
- "what failure means": "P1 or P2 fails: the two-stage map, with X as the only memory variable, is not the mechanism of Piece #5; note 54 reports it as a negative result and Piece #5 stays at note 47's empirical X*. P3 or P4 alone failing: the map survives but the stage named in that prediction needs another variable (e, muw, or wall drag in the flight)."
+ "what failure means": "P1 or P2 fails: the two-stage map, with X as the only memory variable, is not the mechanism of Piece #5; note 54 reports it as a negative result and Piece #5 stays at note 47's empirical X*. P3 or P4 alone failing: the map survives but the stage named in that prediction needs another variable (e, muw, or wall drag in the flight).",
+ "addendum_before_reading_results": {
+  "written": "2026-11-30, after the full pre-registered pass was started and before any of its output was read",
+  "why": "a check of the ideal flight gap shows many run sets (lowg53, spread52, gb50 at Gamma 3, ex43 ...) where an inelastic ball rises at most 0.3-0.9 d, so a 0.3 d threshold sits at the noise level there; in spread52/s2_G32_w32_H36_sharp_s11 the bed bottom's rest level also drifts by +0.3 d over 40 cycles, which the single global rest value cannot follow",
+  "rule": "the pre-registered measure stays the official score. A second pass V1, fixed now: rest level = minimum of b over the current and previous cycle (local baseline), threshold unchanged, and only runs whose ideal ball gap reaches >= 1.5 d. Same predictions, same pass marks; V1 is reported separately and labelled as a post-hoc quality cut."
+ }
 }
