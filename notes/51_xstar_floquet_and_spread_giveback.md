@@ -1,5 +1,7 @@
 # 51 — Piece #5 (partial): delayed-takeoff Floquet ansatz for `X*(Γ, D)` and Period-2 high-flight give-back collapse
 
+> **Correction (note 59):** the high-flight give-back collapse (`E_high = 0.04–0.08`) below is a bookkeeping artifact of cutting each cycle at plate phase 0. Booked per flight, high flights give back `0.44–1.27×` as much as low flights. The other results stand.
+
 After notes 46–50, four of law v8's five pieces were backed by exact kinematics or pre-registered blind tests in 2D and 3D (`g(Γ)`, `κ(μw, μ, D)`, the depth ODE with note 06's `K_fl(Γ)`, and the overburden-weighted Janssen give-back law for `ℓ0`), while **Piece #5** (the landing crossover `X*(Γ, D)` and the `0.75` spread-landing give-back factor) remained partial.
 
 This note tests two physical ideas for Piece #5 in a pre-registered blind suite (`runs/xstar51`, `runs/xstar51_3d`, 24 runs; predictions committed at `34bafb5` strictly before any blind run started). **Honest verdict: Piece #5 remains partial.** The blind runs confirm two clear physical facts — (1) Note 47's `1/(Γ − 1)` threshold fails at `Γ = 1.5` where `X*` flattens out, and (2) crossing `X*` triggers Period-2 flight alternation in which high flights lose 90–98% of their give-back — but **neither the threshold formula nor the spread give-back factor `f` is settled yet**.

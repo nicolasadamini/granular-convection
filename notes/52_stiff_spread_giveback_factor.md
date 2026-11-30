@@ -1,5 +1,7 @@
 # 52 — Blind stiff-`kn` test of the spread-landing give-back factor (`f = 0, 1/2, 0.75, 1`)
 
+> **Correction (note 59):** the high-flight give-back collapse (`E_high = 0.04–0.08`) below is a bookkeeping artifact of cutting each cycle at plate phase 0. Booked per flight, high flights give back `0.44–1.27×` as much as low flights. The other results stand.
+
 In note 51 (Part B), lowering grain stiffness to `kn = 8e4–1.5e5` confounded the spread-landing give-back factor `f`: it amplified per-cycle flight lag `lag_c` by `×1.37–1.46`, so `f = 0` beat `f = 1/2` on those three pairs (`×1.25` vs `×1.60`) by cancelling missing lag, while doing worst across the 139-run corpus (`×1.47–1.50`). Note 51 also switched from the pre-registered cycle-averaged `E_L` to per-cycle `E_agg` without stating so upfront.
 
 This note runs a clean, pre-registered blind test keeping **both** sharp and spread partners in the stiff regime (`kn ≥ 4.5e5`), with all metrics (`E_agg` primary, `E_L` also shown, tracked drift vs `L_ode(1 − f E_n50)`, and bias-free pair-calibrated drift) and pass/fail criteria fixed before a single run started.

@@ -17,8 +17,8 @@ and an overburden-weighted Janssen + flight cage-breaking give-back law
 `1 / (1 + (z/H)·lag/(d/2) + z(H − 2z/3)/(2 z_J²))`, together with exact flight kinematics g(Γ).
 **Piece #5 (the landing crossover `X*(Γ, D)` and the spread-landing give-back factor) remains partial** after
 notes 51–52: note 51 falsifies note 47's `1/(Γ − 1)` divergence at `Γ = 1.5` and confirms Period-2 high-flight
-give-back collapse (`E_high = 0.04–0.08`, reproduced in `6/6` stiff spread runs in note 52; note 58 shows this
-per-cycle measure books a late landing's give-back into the next cycle, so the collapse is likely an artifact), and note 52
+give-back collapse (`E_high = 0.04–0.08`, reproduced in `6/6` stiff spread runs in note 52; note 59 withdraws this:
+booked per flight, high flights give back `0.73×` as much as low flights, so the collapse was a phase-0 bookkeeping artifact), and note 52
 decisively rules out `f = 0` in the stiff regime (`kn ≥ 4.5e5`, where `f = 0` is worst at `×1.48` model RMS
 and `×1.52` pair RMS), placing the effective spread factor in `[0.50, 0.75]` (`f = 0.75` wins overall at
 `×1.099`; `f = 0.50` wins the 3 clean 3D sharp-to-spread pairs at `×1.041`). However, note 51's Floquet
@@ -53,6 +53,14 @@ give-back is credited to the next cycle (20–72% of a spread run's total give-b
 of their own). **Notes 51–52's high-flight give-back `E_high = 0.04–0.08` used the same per-cycle frames and is
 very likely the same artifact.** On run totals, the blind pairs give `f = 0.72` on average (range `0.37–1.11`,
 seeds up to `×2` apart). That confirms `f ≈ 0.7` blind in 2D and 3D, but no tested mechanism predicts it.
+Note 59 re-booked give-back per flight (from the plate before one takeoff to the plate before the next) on the
+50 existing runs with per-cycle frames. **It confirms the artifact:** where per-cycle `E_high ≤ 0.10`, the
+per-flight `E_high` is `0.13–0.53` (`24/26` runs `≥ 0.20`) and `E_high/E_low = 0.44–1.27` (`26/26` `≥ 0.40`).
+Run totals barely depend on the booking (sharp runs within 8%). Pooled over 23 sharp/spread pairs, weighted by
+flight-sampling error, **`f = 0.754` (95% `[0.72, 0.79]`)**, i.e. law v8's fitted `0.75`. But pairs scatter
+`×1.45`, 2.7× more than flight sampling allows, mostly between seeds at the same settings. Zero-parameter
+mechanisms from note 50's cage law (Jensen over flight lags, two-cycle flights as one lag) give `f ≈ 0.87–0.98`
+and are ruled out. `f` stays an empirical constant with a now well-measured value.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -262,7 +270,8 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     `X = 0.135`, `rise = 15.0`), confirming restitution invariance in 3D (both formulas predicted spread).
   - **`P3` PASSES (3/3)** on three controlled `kn`-only pairs at fixed `(H, Γ, ω, μw, μ)` in 2D and 3D:
     crossing `X*` collapses high-flight give-back to `E_high = 0.04–0.07` (`E_high/E_low = 0.02–0.10` vs
-    `0.59–0.91` stiff, `r_rise = −0.66` to `−0.80`).
+    `0.59–0.91` stiff, `r_rise = −0.66` to `−0.80`). **Withdrawn by note 59:** the collapse is a phase-0 bookkeeping
+    artifact; booked per flight, `E_high/E_low = 0.44–1.27`.
   - **`P4` metric caveat and open factor `f`:** pre-registered `P4` named the run-averaged `E_L = 1 − drift_L/lag_L`,
     which collapses to near zero (`0.57 → 0.02`, `0.62 → 0.09`, `0.65 → 0.00`) due to note 41's phase-jitter
     smearing of `lag_L`, whereas per-cycle `E_agg` drops by about half (`0.58 → 0.29`, `0.66 → 0.42`,
@@ -276,7 +285,7 @@ Law v8 is built from the two halves of the drift, each measured on the grains th
     predictions committed at `ea8b8d3` with per-cycle `E_agg` fixed beforehand as primary metric and `E_L`
     also shown).
   - Soft-`kn` lag confounding is removed (`lag_c(spread)/lag_c(sharp) = 1.01–1.17` on `6/6` pairs), and
-    high-flight give-back collapses on `6/6` spread runs (`E_high/E_low = 0.03–0.08`).
+    high-flight give-back collapses on `6/6` spread runs (`E_high/E_low = 0.03–0.08`). **Withdrawn by note 59** (bookkeeping artifact).
   - **`f = 0.00` is decisively falsified:** it is worst on model tracked-drift RMS (`×1.483` vs `×1.258` for
     `1.00`, `×1.175` for `0.50`, **`×1.099` for `0.75`**) and on bias-free pair-calibrated drift RMS (`×1.516`
     vs `×1.426` for `1.00`, `×1.208` for `0.50`, **`×1.195` for `0.75`**), and `E_agg` stays `0.29–0.46`.
@@ -678,5 +687,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [55](notes/55_landing_scatter_mechanism.md) (42 fresh 2D runs with visible flights at `Γ = 1.6–3.0`: landing scatter = `1.2 ×` exact-ball slope `×` takeoff jitter (`41/42`), spread ⇔ scatter `> 20°` (`89%`); note 47's `X0/(Γ − 1)` beats Floquet at `Γ = 1.6`; pre-registered A1, A2 and M3 fail; post hoc, takeoff jitter collapses on `X(Γ − 1)`, `ρ = 0.90`) →
 [56](notes/56_omega_pairs.md) (24 `ω`-pair runs at fixed `X`, `Γ`: all pre-registered readings miss; `X*` holds across `ω` at `Γ = 2` but moves about 20–30% lower at `Γ = 3` with a 4× larger flight gap; the jitter-to-scatter factor is not general) →
 [57](notes/57_chain_jitter.md) (note 44's 1D elastic chain jitters at takeoff at every `X` from `0.5 X*_47` and every damping: no crossover, so a disorder-free column cannot give `X*`) →
-[58](notes/58_giveback_landing_phase.md) (spread give-back from the landing phase: F1–F3 fail on 20 fresh pairs; per-cycle give-back is mis-attributed across the phase-0 cut, which undermines notes 51–52's `E_high`; blind `f = 0.72` average, `0.37–1.11`).
+[58](notes/58_giveback_landing_phase.md) (spread give-back from the landing phase: F1–F3 fail on 20 fresh pairs; per-cycle give-back is mis-attributed across the phase-0 cut, which undermines notes 51–52's `E_high`; blind `f = 0.72` average, `0.37–1.11`) →
+[59](notes/59_giveback_per_flight.md) (give-back booked per flight: notes 51–52's high-flight collapse withdrawn as an artifact, Q1–Q4 pass; pooled `f = 0.75 [0.72, 0.79]` on 23 pairs; cage-law mechanisms for `f` ruled out).
 Code and reproduction: [README.md](README.md).
