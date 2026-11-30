@@ -1,0 +1,35 @@
+{
+ "note": 61,
+ "title": "Blind test: the spread give-back factor f follows the share of lag in two-cycle flights, w2",
+ "written": "2026-11-30, before any run of runs/n61 or runs/n61_3d started",
+ "laws_frozen": {
+  "f_of_w2": "f = 1 - 0.578 w2. One parameter, f(0) = 1, fitted in log space on note 59's 23 in-sample pairs: RMS x1.36 against x1.45 for the constant 0.75 (free-intercept fit log f = 0.294 - 1.208 w2 gave x1.35).",
+  "w2_of_settings": "spread runs: w2 = 0.284 + 0.452 ln(X/X*_47) + 0.158 [3D] - 0.25 ln(gap/d), clipped to [0, 1]. OLS on 39 in-sample spread runs with Gamma > 1.7 (note 60's sets): R2 0.59, residual SD 0.15. X from the measured bed height, gap = ideal inelastic-ball flight gap A_gap(Gamma, A).",
+  "status": "Both are in-sample descriptive fits (notes 59-60). This note is their first out-of-sample test."
+ },
+ "runs": {
+  "design": "12 sharp/spread pairs: same settings and seed, kn differs (sharp X/X*_47 = 0.6). Settings and seeds (21, 22) not used before. 2D: N = 600, W = 20, cycles = 160, avg_from = 40 (120 recorded cycles). 3D: N = 2300, W = 16, cycles = 100, avg_from = 40 (60 recorded). mu = muw = 0.5, e = ew = 0.8, pstrobe_every = 1.",
+  "settings": [
+   {"dim": 2, "Gamma": 2.2, "gap": 2.0, "omega": 1.296, "kn_sharp": 92580, "kn_spread": 17000, "X_over_Xstar_spread": 1.4, "w2_pred_target": 0.26, "f_law_target": 0.85},
+   {"dim": 2, "Gamma": 2.8, "gap": 3.0, "omega": 1.428, "kn_sharp": 253100, "kn_spread": 53920, "X_over_Xstar_spread": 1.3, "w2_pred_target": 0.13, "f_law_target": 0.93},
+   {"dim": 2, "Gamma": 3.3, "gap": 1.0, "omega": 2.939, "kn_sharp": 1750000, "kn_spread": 246000, "X_over_Xstar_spread": 1.6, "w2_pred_target": 0.50, "f_law_target": 0.71},
+   {"dim": 2, "Gamma": 2.4, "gap": 0.9, "omega": 2.170, "kn_sharp": 353400, "kn_spread": 35240, "X_over_Xstar_spread": 1.9, "w2_pred_target": 0.60, "f_law_target": 0.65},
+   {"dim": 3, "Gamma": 2.8, "gap": 1.0, "omega": 2.474, "kn_sharp": 974000, "kn_spread": 108200, "X_over_Xstar_spread": 1.8, "w2_pred_target": 0.71, "f_law_target": 0.59},
+   {"dim": 3, "Gamma": 2.2, "gap": 1.5, "omega": 1.496, "kn_sharp": 158300, "kn_spread": 22270, "X_over_Xstar_spread": 1.6, "w2_pred_target": 0.55, "f_law_target": 0.68}
+  ],
+  "note_on_targets": "Scored values use the measured bed height, so w2_pred and f_law are recomputed after the runs with the frozen formulas."
+ },
+ "measure": "analysis/f_w2_blind.py as committed with this file. Valid pair: sharp run classed sharp/between, spread run spread/between (floor-load rise).",
+ "predictions": {
+  "B1": {"claim": "The settings-only law f = 1 - 0.578 w2_pred beats the constant 0.75.", "test": "RMS over valid pairs of log(f_law / f_obs) < RMS of log(0.75 / f_obs)", "my_bet": "pass, 45%"},
+  "B2": {"claim": "With w2 measured in the runs, f(w2) beats the constant 0.75.", "test": "RMS of log(f_mech / f_obs) < RMS of log(0.75 / f_obs)", "my_bet": "pass, 55%"},
+  "B3": {"claim": "f falls with w2 out of sample.", "test": "Spearman over valid pairs of w2 (spread run) against log f_obs", "pass": "rho <= -0.40", "my_bet": "pass, 55%"},
+  "B4": {"claim": "w2 is predictable from the settings.", "test": "spread-class runs: |w2 - w2_pred| <= 0.20 on >= 70% AND Spearman(w2_pred, w2) >= 0.5", "my_bet": "pass, 45%"}
+ },
+ "noise_reference": "Note 60: one 60-cycle pair pins f to about x1.2-1.3; 2D runs here have 120 recorded cycles.",
+ "consequence_rules": [
+  "If B1 passes, law v8's spread factor becomes f = 1 - 0.578 w2(settings), replacing the constant 0.75.",
+  "If B2 passes and B1 fails, the mechanism holds and the missing piece is a better w2(settings).",
+  "If B2 and B3 fail, the w2 dependence of notes 59-60 was in-sample noise and f stays 0.75."
+ ]
+}
