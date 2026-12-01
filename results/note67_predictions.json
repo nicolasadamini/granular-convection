@@ -1,0 +1,67 @@
+{
+ "note": 67,
+ "title": "Blind 2D/3D test of the unified Janssen spread-dilation law dil_J = A_free * (v^2 / H) / (1 + (L_D * muw / W)^2): first causal muw sweep in 3D, 3D narrow-box unclamping, 2D iso-W/muw collapse, and shared 2D/3D free-rebound ceiling",
+ "written": "2026-12-01, before any run of runs/n67 or runs/n67_3d started",
+ "prior_output_disclosed": [
+  "Notes 64-65 established that container width W and wall friction muw are first-order controls on spread dilation dil and give-back factor f = exp(-20.44 dil): at muw = 0.50, dil_W = c_D * v^2 * max(0, W - 10)/H passed blind on four fresh widths (W3: RMS 0.0058), and in 2D at W = 28 raising muw from 0.15 -> 0.50 -> 1.00 cut dil monotonically by 2.49x (0.0652 -> 0.0496 -> 0.0262).",
+  "However, zero 3D runs have ever varied muw (all 30 existing 3D pairs have muw = 0.50), and Note 65's linear (W - 10) law both ignores muw and diverges linearly at wide W instead of saturating at the free-rebound ceiling (observed in Note 65 at W = 36, dh/v^2 = 0.139 vs 0.135 at W = 28).",
+  "Across all 103 valid pairs from Notes 51-65 (73 in 2D, 30 in 3D), the 3-parameter unified Janssen law dil_J4 = A_free * (v^2 / H) / (1 + (L_D * muw / W)^2) collapses BOTH 2D and 3D onto ONE shared free-rebound ceiling A_free = 0.2174 (approx 0.7 * e^2 / 2 at e = 0.8) with dimension-dependent Janssen clamping length L_2D = 62.0 d and L_3D = 36.5 d (L_2D / L_3D = 1.70, matching lateral stress redirection K_2D / K_3D into x-walls when 3D is periodic in y). It achieves RMS = 0.00775 across all 103 pairs (matching Note 65's 0.00776 while covering muw and saturating at large W/muw), and yields x1.324 overall / x1.280 spread RMS on the 139-run drift corpus."
+ ],
+ "reasoning": "Four decisive blind tests in one 36-run matrix (9 fresh settings x 2 seeds 81, 82 = 18 sharp/spread pairs, using xr_sharp = 0.45 so sharp controls remain cleanly sharp even at muw = 0.15, and xr_spread = 1.50): (1) Arm A (3d_muw): first-ever causal muw sweep in 3D at W = 16, H = 18 (muw = 0.15, 0.50, 1.00); (2) Arm B (3d_unclamp): narrow 3D box W = 12, H = 18 at muw = 0.50 vs 0.15, testing whether lowering wall friction unclamps a clamped 3D box; (3) Arm C (2d_muw20): missing 2D muw sweep at standard W = 20, H = 24 (muw = 0.15 vs 1.00); (4) Arm D (2d_sat_iso): wide 2D box W = 36, H = 24 at muw = 0.15 (W/muw = 240, testing the shared free-rebound ceiling against 3D W = 16, muw = 0.15) and muw = 1.00 (W/muw = 36, testing iso-W/muw collapse back toward 2D W = 20, muw = 0.50).",
+ "laws_frozen": {
+  "f_of_dil": "f = exp(-20.44 * dil) (note 62, unchanged)",
+  "M_J4_primary": "dil_J4 = A_free * (v^2 / H) / (1 + (L_D * muw / W)^2) with A_free = 0.2174, L_2D = 62.0, L_3D = 36.5 (fitted on all 103 valid pairs of notes 51-65); f_J4 = exp(-20.44 * dil_J4)",
+  "M_J1_ref": "dil_J1 = 0.2664 * (v^2 / H) * exp(-L_D * muw / W) with L_2D = 57.0, L_3D = 33.0 (reference exponential Janssen variant)",
+  "M_65_competitor": "dil_65 = c_D * (v^2 / H) * max(0, W - 10) with c_2D = 0.0060, c_3D = 0.0145 (note 65 muw-free linear-W law); f_65 = exp(-20.44 * dil_65)",
+  "M_v_competitor": "dil_v = 0.0627 * v^2 / H (note 63 W,muw-free law); f_v = exp(-20.44 * dil_v)",
+  "M_const": "f = 0.75 (law v8 constant)",
+  "rise_measure": "rise_clean: backward walk from floor-load peak kp to flr <= 0.5 of cycle mean (note 65).",
+  "code": "analysis/dil_janssen_unified_blind.py -> results/dil_janssen_unified_blind.json"
+ },
+ "runs": {
+  "design": "9 fresh settings x 2 seeds (81, 82) = 18 sharp/spread pairs = 36 runs. Within each pair only kn differs (sharp at X/X*_47 = 0.45, spread at 1.50). Gamma = 2.6, mu = 0.5, e = ew = 0.8. 2D: cycles = 280, avg_from = 40, pstrobe_every = 1. 3D: Ly = 5 (periodic y), cycles = 160, avg_from = 40, pstrobe_every = 1.",
+  "settings": [
+   {"set": "n67_3d/n67_3d_W16_mw15", "arm": "3d_muw",     "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 16, "H_target": 18, "muw": 0.15, "N": 1649, "kn_sharp": 393445, "kn_spread": 35410, "dil_J4": 0.0973, "f_J4": 0.137},
+   {"set": "n67_3d/n67_3d_W16_mw50", "arm": "3d_muw",     "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 16, "H_target": 18, "muw": 0.50, "N": 1649, "kn_sharp": 393445, "kn_spread": 35410, "dil_J4": 0.0472, "f_J4": 0.381},
+   {"set": "n67_3d/n67_3d_W16_mw10", "arm": "3d_muw",     "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 16, "H_target": 18, "muw": 1.00, "N": 1649, "kn_sharp": 393445, "kn_spread": 35410, "dil_J4": 0.0175, "f_J4": 0.699},
+   {"set": "n67_3d/n67_3d_W12_mw15", "arm": "3d_unclamp", "dim": 3, "Gamma": 2.6, "v": 2.8, "omega": 1.974, "W": 12, "H_target": 18, "muw": 0.15, "N": 1237, "kn_sharp": 451659, "kn_spread": 40649, "dil_J4": 0.0784, "f_J4": 0.201},
+   {"set": "n67_3d/n67_3d_W12_mw50", "arm": "3d_unclamp", "dim": 3, "Gamma": 2.6, "v": 2.8, "omega": 1.974, "W": 12, "H_target": 18, "muw": 0.50, "N": 1237, "kn_sharp": 451659, "kn_spread": 40649, "dil_J4": 0.0286, "f_J4": 0.558},
+   {"set": "n67/n67_2d_W20_mw15",    "arm": "2d_muw20",   "dim": 2, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 20, "H_target": 24, "muw": 0.15, "N": 499,  "kn_sharp": 405213, "kn_spread": 36469, "dil_J4": 0.0670, "f_J4": 0.254},
+   {"set": "n67/n67_2d_W20_mw10",    "arm": "2d_muw20",   "dim": 2, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 20, "H_target": 24, "muw": 1.00, "N": 499,  "kn_sharp": 405213, "kn_spread": 36469, "dil_J4": 0.0077, "f_J4": 0.855},
+   {"set": "n67/n67_2d_W36_mw15",    "arm": "2d_sat_iso", "dim": 2, "Gamma": 2.6, "v": 2.6, "omega": 2.126, "W": 36, "H_target": 24, "muw": 0.15, "N": 899,  "kn_sharp": 539484, "kn_spread": 48554, "dil_J4": 0.0574, "f_J4": 0.309},
+   {"set": "n67/n67_2d_W36_mw10",    "arm": "2d_sat_iso", "dim": 2, "Gamma": 2.6, "v": 2.6, "omega": 2.126, "W": 36, "H_target": 24, "muw": 1.00, "N": 899,  "kn_sharp": 539484, "kn_spread": 48554, "dil_J4": 0.0154, "f_J4": 0.729}
+  ]
+ },
+ "measure": "analysis/dil_janssen_unified_blind.py, committed with this file. Uses note 59 per-flight booking (giveback_slow.flights) and rise_clean. Valid dil pair: sharp classed sharp/between and spread classed spread/between; valid f pair: valid dil pair with muw > 0 and both E > 0.",
+ "predictions": {
+  "U1": {
+   "claim": "First causal test in 3D: raising muw from 0.15 -> 0.50 -> 1.00 at W = 16 monotonically clamps 3D spread dilation and raises f.",
+   "test": "Arm 3d_muw valid pairs: mean dil(mw15) > mean dil(mw50) > mean dil(mw10) AND dil(mw15) - dil(mw10) >= 0.030 AND mean f(mw15) < mean f(mw50) < mean f(mw10)",
+   "my_bet": "pass, 75%"
+  },
+  "U2": {
+   "claim": "Cutting muw from 0.50 to 0.15 unclamps a narrow 3D box (W = 12), strongly raising dil and crashing f.",
+   "test": "Arm 3d_unclamp valid pairs: mean dil(mw15) - mean dil(mw50) >= 0.025 AND mean dil(mw15) / max(mean dil(mw50), 1e-6) >= 1.80 AND mean f(mw50) / mean f(mw15) >= 1.40",
+   "my_bet": "pass, 70%"
+  },
+  "U3": {
+   "claim": "In 2D at both W = 20 and W = 36, muw causally clamps dil and raises f, and W = 36, muw = 1.00 (W/muw = 36) collapses back below dh/v^2 = 0.10.",
+   "test": "Arms 2d_muw20 & 2d_sat_iso valid pairs: dil(W20,mw15) - dil(W20,mw10) >= 0.025 AND f(W20,mw10)/f(W20,mw15) >= 1.50 AND dil(W36,mw15) - dil(W36,mw10) >= 0.025 AND f(W36,mw10)/f(W36,mw15) >= 1.50 AND mean dh/v^2(W36,mw10) <= 0.10",
+   "my_bet": "pass, 70%"
+  },
+  "U4": {
+   "claim": "The frozen 3-parameter unified Janssen law dil_J4 predicts dil across all 18 blind 2D/3D pairs with RMS <= 0.015, Spearman >= 0.80, and strictly beats both Note 65 (dil_65) and Note 63 (dil_v).",
+   "test": "All valid dil pairs: RMS(dil_J4 - dil) <= 0.015 AND < RMS(dil_65 - dil) AND < RMS(dil_v - dil) AND Spearman(dil_J4, dil) >= 0.80",
+   "my_bet": "pass, 65%"
+  },
+  "U5": {
+   "claim": "Settings-only f_J4 = exp(-20.44 dil_J4) predicts f across all valid pairs with log-RMS <= log(1.50) (<= 0.405), beating both f_65 and constant 0.75, AND the 2D (W=36, mw=0.15) and 3D (W=16, mw=0.15) low-friction ceilings dh/v^2 agree within a factor of 1.4.",
+   "test": "All valid f pairs: RMS(log(f_J4/f_obs)) <= log(1.50) AND < RMS(log(f_65/f_obs)) AND < RMS(log(0.75/f_obs)) AND max(c2, c3)/min(c2, c3) <= 1.40 where c2 = mean dh/v^2(2D W36 mw15), c3 = mean dh/v^2(3D W16 mw15)",
+   "my_bet": "pass, 60%"
+  }
+ },
+ "consequence_rules": [
+  "If U1, U2, U3 pass: wall-friction Janssen clamping in W/muw is causally established across BOTH 2D and 3D.",
+  "If U4 and U5 also pass: the give-back half of Piece #5 (f) is closed from settings alone across 2D, 3D, H, W, and muw by a single 3-parameter physical law with one shared free-rebound ceiling A_free and one Janssen clamping length L_D per dimension."
+ ]
+}
