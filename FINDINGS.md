@@ -203,13 +203,17 @@ layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal 
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
 Across all five pieces of law v8, **all five are now backed by exact kinematics or pre-registered blind-tested
-physical models from settings alone in 2D and 3D**: pieces 1–4 in notes 46–50 and 53, and Piece #5 closed end to end
-by notes 62–68 — `f = exp(−20.44 dil_J4)` with unified 3-parameter 2D/3D Janssen dilation
-`dil_J4 = 0.2174 (v²/H)/(1 + (L_D μw/W)²)` (notes 62–65, 67; valid in convective columns `H ≳ W`) and settings-only
-`X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed point colliding with takeoff
-(`2.1 φ_w = Δφ_clear_FP`, notes 66 & 68, `4/5` strict blind pass beating note 47 `83.3% vs 60.0%` and `9–2` on
-disagreements). Remaining documented boundaries are low-`Γ` stiff-vs-soft rebound give-back split (note 53), wide
-shallow zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67), and `~23°` touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
+physical models from settings alone in 2D and 3D**, assembled with zero refit as **Law v9 (`analysis/law_v9.py`,
+note 69)**: pieces 1–4 in notes 46–50 and 53, and Piece #5 closed end to end by notes 62–68 (`f = exp(−20.44 dil_J4)`
+with unified 3-parameter 2D/3D Janssen dilation `dil_J4 = 0.2174 (v²/H)/(1 + (L_D μw/W)²)` and settings-only
+`X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed point `2.1 φ_w = Δφ_clear_FP`). Scored as one
+block across the entire historical archive (`results/law_v9_full_corpus.json`), Law v9 reaches `×1.320` on all 139
+corpus runs (matching fitted law v8's `×1.319` while beating it on 3D `×1.300 vs ×1.317`, spread runs `×1.282 vs
+×1.299`, `|drift| ≥ 0.05` `×1.205 vs ×1.218`, `blind6` `×1.121 vs ×1.250`, height bands `0.1053 vs 0.1133`, 46 blind
+spread drifts in notes 64–67 `×1.702 vs ×2.112`, and all `989` clear repo landings `92.42% vs 91.91%`, `11–6` on
+disagreements). Remaining documented boundaries are the baseline soft-`kn` lag boost (`×1.35–1.5`), low-`Γ`
+stiff-vs-soft rebound give-back split (note 53), wide shallow zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67),
+and `~23°` touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
