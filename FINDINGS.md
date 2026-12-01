@@ -113,6 +113,21 @@ were excluded by a phase-0 wrap bug in `gamma_threshold.rise` reading `43` on a 
 - **`f = exp(−20.44 dil)` and the give-back-drop mechanism replicate across a `7×` span of `f` (`0.23–1.58`):**
   `ρ(dil, log f) = −0.924` (`−0.943` on all 20 pairs, refit slope `21.65`, `log RMS = 0.250` vs `0.661` for `0.75`),
   driven by absolute give-back falling (`ρ_G = −0.816`, slope `−18.0` vs `+6.3` for lag).
+**Note 65 tested the causal `μw × W` clamping mechanism and the width-aware law `dil_W = c_D v² max(0, W − 10)/H`
+(`c_2D = 0.0060`, `c_3D = 0.0145`) blind on 36 fresh runs (18 pairs, 2D and 3D, with `rise_clean` fixing the
+phase-0 wrap bug).** Strict score is `1/5` (`W3` passes; `W1/W2` read `null` at `W = 10` because removing wall
+friction makes even the `X/X* = 0.55` sharp control land spread; `W4/W5` miss their `0.25/0.20` log-RMS bars at
+very wide `W = 22, 36`):
+- **Side-wall friction `μw` causally clamps spread dilation via the Janssen scale `W / μw`:** at `W = 28 d`,
+  raising `μw` (`0.15 → 0.50 → 1.00`) cuts `dil` monotonically by `2.49×` (`0.0652 → 0.0496 → 0.0262`) and raises
+  `f` (`0.23 → 0.42`); at narrow `W = 10 d`, removing `μw` (`0.50 → 0.15 → 0.00`) unclamps `H_spread` all the way
+  to the free-bounce ceiling (`28.4 → 29.6 → 30.2 d`, `+2.1 d` above packed `28.1 d`).
+- **`dil_W` passes blind across four fresh 2D/3D widths (`W = 14, 15, 22, 36 d`) (`W3` PASS):** `RMS = 0.0058`
+  vs `0.0189` for `W`-free `v²/H` (`3.2×` tighter, `ρ = +0.81`), and `f_W = exp(−20.44 dil_W)` halves log-`f` error
+  vs `f_v` and `0.75` (`0.356` vs `0.722` and `0.762`).
+- **On the 139-run corpus (descriptive):** replacing `0.75` by `f_W` inside the coherent note 53 model lowers
+  overall drift RMS from `×1.346 → ×1.322` (median `×1.003`, matching law v8's `×1.319`) and spread-run RMS
+  from `×1.353 → ×1.269` (beating law v8's `×1.314`).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -136,8 +151,11 @@ layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal 
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
 Across the five pieces of law v8, **four are backed by exact kinematics or pre-registered blind tests in 2D
-and 3D, and one (Piece #5: `X*` and spread give-back factor) remains partial**. Since note 62 its give-back half
-has a law that passes blind, `f = exp(−20.4 dil)`; `dil(settings)` and the `X*` half remain partial.
+and 3D, and one (Piece #5: `X*` and spread give-back factor) remains partial**. Since notes 62–65 its give-back
+half has both a blind-tested dilation law `f = exp(−20.4 dil)` (driven by absolute give-back loss) and a
+blind-passing width-aware settings law `dil_W = c_D v² max(0, W − 10)/H` at standard `μw = 0.5` (with `μw`
+causally clamping dilation via `W/μw`), while a unified `W/μw` formula, the mild wide-`W` steepening of `f(dil)`,
+and the `X*` half remain partial.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
