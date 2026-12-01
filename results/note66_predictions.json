@@ -1,0 +1,63 @@
+{
+ "note": 66,
+ "title": "Blind test: X*(Gamma, gap, D) as impact-wave collision with takeoff (2 phi_w = Delta_phi_clear), causal gap/d shift in 2D and 3D, and the gap(k) -> phi_T(k+1) memory flip",
+ "written": "2026-12-01, before any run of runs/n66 or runs/n66_3d started",
+ "prior_output_disclosed": [
+  "Across 222 existing sharp controls (X < 0.5 X*_47, 178 in 2D and 44 in 3D, Gamma = 1.5-3.4), the landing-to-takeoff clearance window Delta_phi_clear = (phi_0 + 360 deg) - kp (where phi_0 = arcsin(1/Gamma) and kp is the sharp floor-load peak) tracks 2.1 * phi_w*_47 across the full 5x range of (Gamma - 1): ratio 2.06 in 2D (1.71-2.40) and 2.20 in 3D (2.14-2.29).",
+  "Dynamic floor-load pulses flr - max(0, 1 - Gamma sin phi) in un-collided sharp beds (Gamma = 1.6-2.0) have total duration 1.4-2.0 phi_w and post-peak tail ~1.0 phi_w; when 2 phi_w reaches Delta_phi_clear, the impact tail crosses phi_0 (falling edge d50 >= +15 deg separates 674 existing clear runs at 87-90%).",
+  "On note 56's sharp controls (X/X*_47 = 0.7), raising gap/d from 1.2 to 4.8 d left cl_kp unchanged at Gamma = 2.0 (90 vs 97.5 deg) but shrank cl_kp by 36% at Gamma = 3.0 (42 -> 27 deg), matching note 56's ~30% downward shift of X* at Gamma = 3.",
+  "On notes 55b and 56 (52 runs), the cycle-to-cycle flight-height-to-next-takeoff memory slope s_gT = d(phi_T(k+1))/d(gap(k)/mean_gap) and Spearman r(gap(k), phi_T(k+1)) flip cleanly at X* from stabilizing (sharp median r = -0.12, lam_g = +0.06) to destabilizing (spread median r = +0.49, 93% positive, lam_g = -0.47; 100% positive in 3D across note 54 V1 runs)."
+ ],
+ "reasoning": "In a dense granular bed, the landing impact pulse lasts ~2 acoustic round-trips (2 phi_w = 4 H omega / c_D). As long as 2 phi_w < Delta_phi_clear = (phi_0 + 2 pi) - kp, the impact finishes before the plate accelerates below -g at phi_0 = arcsin(1/Gamma), so the bed leaves cleanly on schedule and flight perturbations do not delay the next takeoff. When 2 phi_w >= Delta_phi_clear (phi_w* = Delta_phi_clear / 2.1), the impact tail collides with takeoff (d50 crosses +15 deg): a higher flight lands later and pushes the tail further past phi_0, delaying the next takeoff (r(gap -> phi_T') flips positive), which launches a shorter next flight (r(phi_T -> gap) < 0), creating a self-amplifying negative-feedback loop (lam_g < 0) that blows up takeoff jitter and landing scatter. This explains both Note 47's 1/(Gamma - 1) and pi/4 prefactor (since Delta_phi_clear(Gamma) ~ pi/(2(Gamma - 1))) AND why large gap/d shifts X* down at high Gamma (shrinking finite-bed early landing delta_exp/gap pushes kp closer to 360 deg and cuts Delta_phi_clear nearly in half at Gamma = 3.2, while barely changing the wide ~95 deg clearance at Gamma = 2.1).",
+ "laws_frozen": {
+  "collision_rule": "phi_w* = Delta_phi_clear_ctrl / 2.1, where phi_w = 2 H omega / (c_rat * sqrt(kn)) (c_rat = 0.629 in 2D, 0.629/sqrt(69/40) in 3D) and Delta_phi_clear_ctrl is the ladder's own stiff xr = 0.40 control clearance (phi_0 + 2 pi - kp) in radians (2.1 frozen from existing 222 sharp controls).",
+  "note47_competitor": "phi_w*_47 = pi / (4 * (Gamma - 1)) (independent of gap/d).",
+  "rise_measure": "rise_clean (backward circular walk from peak floor load to flr <= 0.5 of cycle mean; sharp <= 7, spread >= 11, between 8-10).",
+  "code": "analysis/xstar_collision_blind.py -> results/xstar_collision_blind.json"
+ },
+ "runs": {
+  "design": "6 fresh ladders x 4 X/X*_47 levels (0.40 sharp control + 0.70, 0.95, 1.35 test points) x 2 seeds (71, 72) = 48 runs. mu = muw = 0.5, e = ew = 0.8. 2D: cycles = 120, avg_from = 40 (80 recorded). 3D: Ly = 5 periodic, cycles = 100, avg_from = 40 (60 recorded).",
+  "ladders": [
+   {"ladder": "n66_2d_G21_g08", "dim": 2, "Gamma": 2.1, "gap": 0.80, "H": 34, "W": 20, "N": 707,  "omega": 1.916, "kns": [526120, 171800, 93270, 46190]},
+   {"ladder": "n66_2d_G21_g32", "dim": 2, "Gamma": 2.1, "gap": 3.20, "H": 34, "W": 20, "N": 707,  "omega": 0.958, "kns": [131530, 42950,  23320, 11550]},
+   {"ladder": "n66_2d_G32_g08", "dim": 2, "Gamma": 3.2, "gap": 0.80, "H": 18, "W": 20, "N": 374,  "omega": 3.186, "kns": [1631030, 532580, 289160, 143190]},
+   {"ladder": "n66_2d_G32_g64", "dim": 2, "Gamma": 3.2, "gap": 6.40, "H": 18, "W": 20, "N": 374,  "omega": 1.127, "kns": [203880, 66570,  36140, 17900]},
+   {"ladder": "n66_3d_G32_g08", "dim": 3, "Gamma": 3.2, "gap": 0.80, "H": 16, "W": 16, "N": 1466, "omega": 3.186, "kns": [2224510, 726370, 394370, 195290]},
+   {"ladder": "n66_3d_G32_g64", "dim": 3, "Gamma": 3.2, "gap": 6.40, "H": 16, "W": 16, "N": 1466, "omega": 1.127, "kns": [278060, 90800,  49300, 24410]}
+  ],
+  "xr_levels": [0.40, 0.70, 0.95, 1.35]
+ },
+ "measure": "analysis/xstar_collision_blind.py, committed with this file.",
+ "predictions": {
+  "C1": {
+   "claim": "Large gap/d shrinks the sharp-bed landing-to-takeoff clearance cl_kp at Gamma = 3.2 in both 2D and 3D, but leaves it nearly unchanged at Gamma = 2.1.",
+   "test": "Stiff xr = 0.40 controls: mean cl_kp(g08) - mean cl_kp(g64) >= 10 deg at Gamma = 3.2 in BOTH 2D and 3D, AND |mean cl_kp(g08) - mean cl_kp(g32)| <= 10 deg at Gamma = 2.1 (2D)",
+   "my_bet": "pass, 70%"
+  },
+  "C2": {
+   "claim": "The impact-collision rule phi_w > Delta_phi_clear_ctrl / 2.1 classifies the 36 non-control ladder runs better than Note 47 (pi/(4(Gamma - 1))) and achieves >= 85% accuracy.",
+   "test": "All clear (sharp/spread) runs among the 36 test runs (xr in {0.70, 0.95, 1.35}): acc_collision >= 0.85 AND acc_collision > acc_note47",
+   "my_bet": "pass, 65%"
+  },
+  "C3": {
+   "claim": "Raising gap/d 8x at Gamma = 3.2 shifts X* down in BOTH 2D and 3D (higher rise and more spread runs at xr = 0.70, 0.95), whereas raising gap/d 4x at Gamma = 2.1 leaves X* in place.",
+   "test": "On xr in {0.70, 0.95} (4 runs per ladder): mean rise(g64) - mean rise(g08) >= 4.0 bins AND count_spread(g64) > count_spread(g08) at Gamma = 3.2 in BOTH 2D and 3D, AND |mean rise(g32) - mean rise(g08)| <= 3.0 bins at Gamma = 2.1",
+   "my_bet": "pass, 70%"
+  },
+  "C4": {
+   "claim": "The takeoff-collision signature d50 >= +15 deg (floor-load falling edge crossing 15 deg past arcsin(1/Gamma)) separates sharp from spread blind across all 48 runs.",
+   "test": "All clear (sharp/spread) runs among the 48 runs: accuracy(d50 >= 15 deg) >= 0.85",
+   "my_bet": "pass, 75%"
+  },
+  "C5": {
+   "claim": "Crossing X* flips the cycle-to-cycle memory r(gap(k) -> phi_T(k+1)) from stabilizing (sharp) to destabilizing (spread) across the 48 blind runs.",
+   "test": "All clear runs with >= 15 flights: sharp median r_gT <= +0.15 AND median lam_g >= -0.10; spread median r_gT >= +0.30 AND frac(r_gT > 0) >= 0.75 AND median lam_g <= -0.20",
+   "my_bet": "pass, 70%"
+  }
+ },
+ "consequence_rules": [
+  "If C1, C2, C3 and C5 pass: the impact-wave takeoff-collision mechanism (2 phi_w = Delta_phi_clear) and its destabilizing gap -> takeoff memory loop are causally confirmed in 2D and 3D, explaining Note 47's 1/(Gamma - 1) scaling, its pi/4 prefactor, and Note 56's gap/d shift.",
+  "If C1 or C3 fails in 3D: the gap/d clearance shift is 2D-only or weaker than predicted.",
+  "If C5 fails: takeoff jitter at X* does not require the gap(k) -> phi_T(k+1) negative-feedback loop."
+ ]
+}
