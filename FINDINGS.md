@@ -163,6 +163,23 @@ the 4 excluded 3D `mw = 0.15` pairs):
 - **Fifth blind replication of `f = exp(−20.44 dil)` and 139-run corpus:** `×1.31` (`ρ = −0.754`) on 14 valid pairs
   (`×1.281, ρ = −0.846` on 12 convective pairs, where `f_J4` hits `×1.417` vs `×1.515` for `f_65` and `×1.662` for
   `0.75`); on the 139-run corpus, coherent `n53 + f_J4` gives `×1.324` overall (`×1.280` on 39 spread runs).
+**Note 68 closed `X*(Γ, gap, D)` from settings alone via the pure-gravity delayed-takeoff ballistic fixed point
+`φ_T = max(φ_0, φ_L(Γ, φ_T) + dstop(gap_rb) − 2π)` (`dstop = 57° + 55°/(1 + gap_rb/2d)`, `φ_w*_FP = Δφ_clear_FP/2.1`,
+zero `1/(Γ − 1)` or `π/4`), tested blind on 52 fresh 2D/3D runs (`Γ = 1.4, 1.5, 2.0, 3.4`).** Strict score is
+**`4/5` PASS** (`B2`, `B3`, `B4`, `B5` pass; `B1` beats note 47 `2.89×` on clearance RMS `12.78°` vs `36.95°` and
+passes all `Γ = 3.4` positive/shrinkage checks, missing only the `≤ 10.0°` RMS bar from a `~23°` touchdown-to-peak
+offset at `Γ = 1.4–1.5`):
+- **Settings-only head-to-head victory over note 47 (`B3` PASS, `B4` PASS):** `φ_w > φ_w*_FP` classifies
+  **`25/30 = 83.3%`** of non-control clear runs vs note 47's **`18/30 = 60.0%`** (`+23.3` pts) and wins **`9/11 = 81.8%`**
+  (`9–2`) of all disagreement runs across all three directions: low `Γ = 1.4–1.5` (`4–0`, where `1/(Γ − 1)` diverges),
+  high `Γ = 3.4` small `gap = 0.8 d` (`3–0` in 2D/3D), and `Γ = 3.4` large `gap = 6.4 d` (`2–0` in 2D, while 3D's
+  `r_gT` already flips to `+0.55/+0.45` one step before `rise` jumps).
+- **Exact 3D onset of the `gap/d` shift (`B2` PASS) and positive clearance past the rigid-ball limit (`Γ = 3.4`):**
+  3D `Γ = 2.0` shifts `0.0°` (`97.5° → 97.5°`), whereas at `Γ = 3.4` (rigid-ball clearance `−6.2°`) delayed takeoff
+  keeps real beds at `35.9°` (2D) and `39.6°` (3D) at `g08`, shrinking `+11.25°` (2D) and `+7.50°` (3D) at `g64`.
+- **Second blind replication of the `gap(k) → φ_T(k+1)` memory flip (`B5` PASS):** sharp (`n = 30`) `med r = −0.092,
+  lam = +0.067` vs spread (`n = 16`) **`med r = +0.431, 87.5% positive, lam = −0.404`**, flipping cleanly right across
+  `pw_FP` even at `Γ = 1.4–1.5`.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -185,14 +202,14 @@ It is **not** parameter-free from grain properties alone: it uses five measured 
 layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal friction `μs = 0.35` with
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
-Across the five pieces of law v8, **four are backed by exact kinematics or pre-registered blind tests in 2D
-and 3D, and Piece #5 (`X*` and spread give-back factor) now has blind-confirmed physical mechanisms on both
-halves plus a settings-only unified Janssen closure for `f`** (~93% overall): notes 62–67 establish
-`f = exp(−20.4 dil)` (5 blind replications, driven by absolute give-back loss) and the 3-parameter unified 2D/3D
-Janssen law `dil_J4 = 0.2174 (v²/H)/(1 + (L_D μw/W)²)` (causal `μw` clamping in both 2D and 3D; wide shallow
-zero-drift trays `W/H ≥ 1.5, μw = 0.15` identified as its boundary), and note 66 confirms impact-wave takeoff
-collision (`2.1 φ_w = Δφ_clear`) and the destabilizing `gap → takeoff` memory flip for `X*`, leaving only a
-blind-tested settings-only formula for `kp(Γ, gap)` to close Piece #5 completely from settings.
+Across all five pieces of law v8, **all five are now backed by exact kinematics or pre-registered blind-tested
+physical models from settings alone in 2D and 3D**: pieces 1–4 in notes 46–50 and 53, and Piece #5 closed end to end
+by notes 62–68 — `f = exp(−20.44 dil_J4)` with unified 3-parameter 2D/3D Janssen dilation
+`dil_J4 = 0.2174 (v²/H)/(1 + (L_D μw/W)²)` (notes 62–65, 67; valid in convective columns `H ≳ W`) and settings-only
+`X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed point colliding with takeoff
+(`2.1 φ_w = Δφ_clear_FP`, notes 66 & 68, `4/5` strict blind pass beating note 47 `83.3% vs 60.0%` and `9–2` on
+disagreements). Remaining documented boundaries are low-`Γ` stiff-vs-soft rebound give-back split (note 53), wide
+shallow zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67), and `~23°` touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
