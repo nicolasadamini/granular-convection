@@ -86,6 +86,13 @@ grain friction, wall friction and restitution changed for the first time):
   the soft bed land sharp, not looser.
 The bed stays `0.5–6%` taller through the whole on-plate phase, so it is not a window-cut artifact. Reading: the
 spread run's extra lag (it gives back the same absolute amount) grows by about 22% per 1% of dilation.
+**Note 63 asked what sets `dil`.** The best in-sample candidate was the ideal impact speed `v` (`ρ = +0.75`).
+A graft from dense-granular rheology, `dil = 49.1 v²/H³` (inertial number `I = v/(H√(gH))`), was tested blind
+on 32 runs with depth varied 2.5× at fixed `v`. It fails (G1–G3, G5). In 2D the extra height does not shrink
+with depth: `Δh ≈ 0.06 v²/g` at `H = 18–45 d`, so `dil` falls only as `1/H`. The frozen depth-free competitor
+`dil = 0.0627 v²/H` did best (RMS `0.0063`; settings-only `f` log RMS `0.177` vs `0.294` for the best constant),
+but it was not the registered hypothesis and needs its own blind test. In 3D `dil` falls `6.4×` for `1.9×` the
+depth, closer to `H⁻³`. Note 62's `f(dil)` holds again on all 16 pairs (log RMS `0.122`).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -717,5 +724,6 @@ Notes [01](notes/01_problem.md) (problem) → [02](notes/02_first_observations.m
 [59](notes/59_giveback_per_flight.md) (give-back booked per flight: notes 51–52's high-flight collapse withdrawn as an artifact, Q1–Q4 pass; pooled `f = 0.75 [0.72, 0.79]` on 23 pairs; cage-law mechanisms for `f` ruled out) →
 [60](notes/60_giveback_slow_variable.md) (no hidden run-level state: give-back wanders within runs as much as between seeds, S1–S4 fail; wall packing does not explain it; post hoc, `f` falls with the share of two-cycle flights, `ρ = −0.69` over 14 settings) →
 [61](notes/61_f_w2_blind.md) (blind test of `f(w2)` on 12 fresh pairs: B1–B3 fail, the constant 0.75 wins at `×1.34`; `w2(settings)` passes blind; `f` varies `0.45–0.96` between settings) →
-[62](notes/62_f_dilation_blind.md) (blind test of `f = exp(−20.44 dil)` on 44 fresh runs: D1–D3 and D5 pass, `f` predicted to about 10% from the bed's dilation; `dil(settings)` imprecise (D4), `e = 0.95` makes the bed land sharp (D6 fails)).
+[62](notes/62_f_dilation_blind.md) (blind test of `f = exp(−20.44 dil)` on 44 fresh runs: D1–D3 and D5 pass, `f` predicted to about 10% from the bed's dilation; `dil(settings)` imprecise (D4), `e = 0.95` makes the bed land sharp (D6 fails)) →
+[63](notes/63_dilation_inertial_number_blind.md) (blind depth test of `dil = 49.1 v²/H³`: fails; in 2D the extra height is depth-free, `Δh ≈ 0.06 v²/g`; 3D steeper; `f(dil)` holds again).
 Code and reproduction: [README.md](README.md).
