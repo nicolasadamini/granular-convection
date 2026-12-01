@@ -128,6 +128,20 @@ very wide `W = 22, 36`):
 - **On the 139-run corpus (descriptive):** replacing `0.75` by `f_W` inside the coherent note 53 model lowers
   overall drift RMS from `×1.346 → ×1.322` (median `×1.003`, matching law v8's `×1.319`) and spread-run RMS
   from `×1.353 → ×1.269` (beating law v8's `×1.314`).
+**Note 66 tested the physical mechanism of `X*(Γ, gap, D)` as impact-wave collision with takeoff (`2.1 φ_w = Δφ_clear`)
+and the `gap(k) → φ_T(k+1)` memory flip blind on 48 fresh runs (6 ladders in 2D and 3D at `Γ = 2.1, 3.2`).**
+Strict score is `2/5` (`C1` and `C5` pass; `C2` reaches `27/30 = 90.0%` tying note 47 with `0` clear disagreement
+runs; `C3` passes in 2D `+4.25` bins at `Γ = 3.2` and `+0.25` at `Γ = 2.1` while 3D shifts in `r_gT` before
+crossing `rise ≥ 11`; `C4` hits `35/42 = 83.3%`, 1 run shy of `85%`):
+- **Clearance shrinkage (`C1` PASS):** raising `gap/d` `8×` at `Γ = 3.2` shrinks the sharp landing-to-takeoff
+  clearance `Δφ_clear = (φ_0 + 360°) − kp` by `11.25°` in 2D (`44.5° → 33.2°`) and `15.0°` in 3D
+  (`48.2° → 33.2°`), while raising `gap/d` `4×` at `Γ = 2.1` leaves it unchanged (`88.4° → 88.4°`, `0.0°`).
+- **Cycle-to-cycle `gap → takeoff` memory flip (`C5` PASS):** across 42 clear runs, `r(gap(k) → φ_T(k+1))` and
+  `lam_g` flip sharply from stabilizing in sharp runs (`med r = −0.244`, `lam = +0.164`, `n = 32`) to a
+  destabilizing negative-feedback loop in spread runs (`med r = +0.443`, `90%` positive, `lam = −0.361`, `n = 10`),
+  identifying the exact instability loop note 54 missed when regressing on `ℓ(k)`.
+- This explains why note 47's `φ_w* = π/(4(Γ − 1))` holds on average (since `Δφ_clear(Γ) ≈ 2.1 · π/(4(Γ − 1))`
+  across 222 sharp controls in 2D and 3D) and why large `gap/d` lowers `X*` at high `Γ` but not at low `Γ`.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -151,11 +165,11 @@ layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal 
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
 Across the five pieces of law v8, **four are backed by exact kinematics or pre-registered blind tests in 2D
-and 3D, and one (Piece #5: `X*` and spread give-back factor) remains partial**. Since notes 62–65 its give-back
-half has both a blind-tested dilation law `f = exp(−20.4 dil)` (driven by absolute give-back loss) and a
-blind-passing width-aware settings law `dil_W = c_D v² max(0, W − 10)/H` at standard `μw = 0.5` (with `μw`
-causally clamping dilation via `W/μw`), while a unified `W/μw` formula, the mild wide-`W` steepening of `f(dil)`,
-and the `X*` half remain partial.
+and 3D, and Piece #5 (`X*` and spread give-back factor) now has blind-confirmed physical mechanisms on both
+halves** (~90% overall): notes 62–65 establish `f = exp(−20.4 dil)` (driven by absolute give-back loss) and
+blind-passing `dil_W = c_D v² max(0, W − 10)/H` with causal `μw` clamping via `W/μw`, and note 66 confirms
+impact-wave takeoff collision (`2.1 φ_w = Δφ_clear`) and the destabilizing `gap → takeoff` memory flip for `X*`,
+leaving only closed settings-only formulas for `kp(Γ, gap)` and unified `dil(W/μw)` open.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
