@@ -63,9 +63,9 @@ in 2D, and the inertial-number graft is wrong.
 **3D is steeper.** At `v = 2.6`, `Δh` is `0.65–0.67 d` at `H = 18` but `0.13–0.27 d` at `H = 35`.
 - `dil` falls `6.4×` for `1.9×` the depth. That is close to the `H⁻³` scaling of `M_I` (`7.3×`), but `M_I`'s level
   is about `1.5×` too high at both depths. `M_v` predicts only `1.9×`.
-- So the inertial-number scaling may hold in 3D and not in 2D. With two depths in a 5 d-thick slab, this is a
-  lead, not a law. A deeper slab has a smaller share of grains near the front and back walls, so wall effects
-  may enter.
+- So the inertial-number scaling may hold in 3D and not in 2D. With two depths in a `W = 16 d` slab (`y` of
+  thickness `5 d` is periodic in `sim/dem3d.c`, so only the `x` side walls exist), this is a lead, not a law;
+  side-wall aspect ratio `H/W` (`1.13 → 2.19`) or 3D dissipation may enter.
 
 **`f(dil)` holds again.** Note 62's law, with `dil` measured, predicts `f` on all 16 pairs to log RMS `0.122`. It
 does so at depths from `18` to `45 d` and over `f = 0.48–1.18`.

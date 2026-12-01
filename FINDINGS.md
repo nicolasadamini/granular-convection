@@ -84,15 +84,21 @@ grain friction, wall friction and restitution changed for the first time):
   precision bar (RMS `0.0098`);
 - material changes move `f` the way they move `dil` (`ρ = −0.80`, 5 pairs); more elastic grains (`e = 0.95`) make
   the soft bed land sharp, not looser.
-The bed stays `0.5–6%` taller through the whole on-plate phase, so it is not a window-cut artifact. Reading: the
-spread run's extra lag (it gives back the same absolute amount) grows by about 22% per 1% of dilation.
+The bed stays `0.5–6%` taller through the whole on-plate phase, so it is not a window-cut artifact. Decomposing
+the 69 pairs of notes 51–63 (`analysis/fdil_decomp_and_drift.py`) corrects an earlier reading: softening `kn`
+adds a baseline `×1.35` lag boost nearly flat in `dil` (slope `+3` to `+8`), whereas **what actually drops with
+`dil` at slope `≈ −20` is the absolute give-back `G_sp/G_sh`** (`ρ = −0.74` in note 62, `−0.77` per cycle and
+`−0.86` per flight in note 63). Evaluated on drift, replacing `0.75` by `f(dil)` improves the coherent note 53
+model on notes 62–63 (`×1.57 → ×1.43`, `×1.52 → ×1.40`, though soft `kn` still leaves a `×0.77` lag underprediction)
+and with `f_v = exp(−1.28 v²/H)` on the 139-run corpus (`×1.346 → ×1.328` overall; `×1.353 → ×1.298` on the 39
+spread runs, fixing small-amplitude spread runs).
 **Note 63 asked what sets `dil`.** The best in-sample candidate was the ideal impact speed `v` (`ρ = +0.75`).
 A graft from dense-granular rheology, `dil = 49.1 v²/H³` (inertial number `I = v/(H√(gH))`), was tested blind
 on 32 runs with depth varied 2.5× at fixed `v`. It fails (G1–G3, G5). In 2D the extra height does not shrink
 with depth: `Δh ≈ 0.06 v²/g` at `H = 18–45 d`, so `dil` falls only as `1/H`. The frozen depth-free competitor
 `dil = 0.0627 v²/H` did best (RMS `0.0063`; settings-only `f` log RMS `0.177` vs `0.294` for the best constant),
 but it was not the registered hypothesis and needs its own blind test. In 3D `dil` falls `6.4×` for `1.9×` the
-depth, closer to `H⁻³`. Note 62's `f(dil)` holds again on all 16 pairs (log RMS `0.122`).
+depth (`H/W = 1.13 → 2.19`, periodic in `y`), closer to `H⁻³`. Note 62's `f(dil)` holds again on all 16 pairs (log RMS `0.122`).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on

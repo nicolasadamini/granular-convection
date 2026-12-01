@@ -85,14 +85,25 @@ absolute terms that is about `0.15–1.6 d`.
   - It explains the seed-to-seed scatter that notes 59–61 could not.
   - It also explains why about `0.75` kept winning: the note 58–61 pairs have mean `dil = 0.017`, where the law
     gives `0.71`. This blind set has mean `dil = 0.023`, so its best constant is `0.61`.
-- **Mechanism.**
-  - Notes 59–61 showed that the spread and sharp runs give back about the same absolute amount (`×1.01`). The
-    spread run's extra lag (`×1.36`) is what it never gives back.
-  - So the reading is: a looser bed lets the wall grains slip further during flight, and that extra slip is
-    not undone at landing.
-  - A 1% looser bed adds about 22% lag. The amount is measured here, not derived. Note 50's Janssen cage law
-    should be the place to derive it, since a looser bed carries less wall stress per unit height. That is
-    the open step.
+- **Mechanism (corrected by `analysis/fdil_decomp_and_drift.py` → `results/fdil_decomp_and_drift.json`).**
+  - An earlier reading of the averages (`G_spread/G_sharp ≈ ×1.01`, `L_spread/L_sharp ≈ ×1.36` on the in-sample
+    sets) attributed `f` to extra flight lag at fixed absolute give-back. Decomposing `log(L_sp/L_sh)` and
+    `log(G_sp/G_sh)` against `dil` across all three sets shows the opposite:
+    - lowering `kn` into the spread regime adds a baseline `×1.35–1.37` per-cycle lag boost that varies weakly
+      with `dil` (OLS slope `+7.7` in-sample, `+6.3` in note 62, `+3.4` in note 63 where `ρ = +0.30` per cycle
+      and `+0.13` per flight);
+    - **what actually tracks `dil` with the `≈ −20` slope is the absolute give-back `G_sp/G_sh`** (OLS slope
+      `−20.3` in-sample, `−14.6` in note 62 with `ρ = −0.74`, `−23.2` in note 63 with `ρ = −0.77` per cycle and
+      `−24.2`, `ρ = −0.86` per flight).
+  - At typical `dil ≈ 0.015`, the `+35%` baseline lag boost and the `exp(−20 dil)` give-back drop cancel in the
+    pair-averaged `G_sp/G_sh ≈ 1.0`, which hid the drop in the earlier reading.
+  - **Drift check (descriptive, `analysis/fdil_decomp_and_drift.py`).** Replacing `f = 0.75` by `f(dil)` inside
+    note 53's coherent model improves blind spread drift RMS from `×1.57 → ×1.43` on note 62 (18 positive-drift
+    pairs) and `×1.52 → ×1.40` on note 63 (16 pairs), while keeping a `×0.77` median underprediction because
+    soft `kn` (`1.6e4–3e5`) still adds the `×1.35` lag boost not captured by `n53` (with measured spread lag,
+    `f(dil)` gives `med ×0.99–1.02`, `rms ×1.09–1.10`). On the 139-run corpus (stiffer `kn`), `f_v = exp(−20.44 · 0.0627 v²/H)`
+    improves the coherent model from `×1.346 → ×1.328` overall and from `×1.353 → ×1.298` on the 39 spread runs
+    (mainly fixing high-`ω`, small-amplitude spread runs where `dil` is tiny and `f ≈ 0.90–0.98`).
 - **What sets `dil` is only partly known.**
   - The settings law beats the constant (D3), and its ranking holds (`ρ = 0.69`). But it misses the precision
     bar (D4), mainly 3D `Γ = 2.6`: measured `0.049–0.055`, predicted `0.030`.
