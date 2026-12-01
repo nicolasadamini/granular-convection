@@ -99,6 +99,20 @@ with depth: `Δh ≈ 0.06 v²/g` at `H = 18–45 d`, so `dil` falls only as `1/H
 `dil = 0.0627 v²/H` did best (RMS `0.0063`; settings-only `f` log RMS `0.177` vs `0.294` for the best constant),
 but it was not the registered hypothesis and needs its own blind test. In 3D `dil` falls `6.4×` for `1.9×` the
 depth (`H/W = 1.13 → 2.19`, periodic in `y`), closer to `H⁻³`. Note 62's `f(dil)` holds again on all 16 pairs (log RMS `0.122`).
+**Note 64 tested `dil = 0.0627 v²/(g H)` (frozen, zero refit), 3D depth, container width `W`, and the give-back-drop
+mechanism blind on 40 fresh runs (20 pairs, 2D and 3D).** Strict score is `0/6` (two 3D `H = 32` sharp controls
+were excluded by a phase-0 wrap bug in `gamma_threshold.rise` reading `43` on a clean 3-bin spike, and 3D at
+`W = 18` dilated `×1.9` more than `0.0627 v²/H`), but the runs establish three decisive facts:
+- **Container width `W` is a massive missing first-order variable in `dil` and `f`:** at fixed `Γ = 2.6, v = 3.2, H = 28 d`
+  in 2D, widening `W` from `10 → 20 → 28 d` raises `dil` `6.0×` (`0.0082 → 0.0232 → 0.0496`) and drops `f` from
+  `0.90 → 0.55 → 0.25`; in 3D at `H = 32 d`, narrowing `W` from `18` to `10 d` kills `dil` past zero (`+0.0348 → −0.0046`)
+  and sends `f` from `0.36 → 1.55`.
+- **At fixed `W`, `Δh` is depth-free (`dil ∝ 1/H`) in 3D too:** in 3D at `W = 18`, `Δh = +0.99, +1.20, +1.12 d`
+  across `H = 14, 22, 32 d` (`dil(H14)/dil(H32) = 2.01` vs `2.29` for `1/H` and `11.9` for `H⁻³`), ruling out
+  inertial `H⁻³` scaling in 3D as well; in 2D at `W = 20`, `0.0627 v²/H` holds again (`dil RMS = 0.0068`).
+- **`f = exp(−20.44 dil)` and the give-back-drop mechanism replicate across a `7×` span of `f` (`0.23–1.58`):**
+  `ρ(dil, log f) = −0.924` (`−0.943` on all 20 pairs, refit slope `21.65`, `log RMS = 0.250` vs `0.661` for `0.75`),
+  driven by absolute give-back falling (`ρ_G = −0.816`, slope `−18.0` vs `+6.3` for lag).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
