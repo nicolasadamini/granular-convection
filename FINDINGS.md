@@ -168,6 +168,20 @@ missing the `≤ 10.0°` bar due to a `~23°` touchdown-to-peak offset at `Γ = 
 - **3D null shift (`B2` PASS) and memory flip (`B5` PASS):** 3D `Γ = 2.0` shifts `0.0°` (`97.5° → 97.5°`) vs `+7.50°`
   shrinkage at 3D `Γ = 3.4` (`+11.25°` in 2D); `gap(k) → φ_T(k+1)` replicates blind (`sharp med r = −0.092`, `spread
   med r = +0.431`, `87.5%` positive, `lam = −0.404`).
+**Note 70 ran an end-to-end pre-registered blind test of the complete Law v9 (`analysis/law_v9.py`) vs Law v8 and
+Note 53 on 32 fresh 2D and 3D runs (10 new settings, zero excluded pairs in Part 1).** Strict score is `2/5` PASS
+(`V2` and `V5` pass; `V1`, `V3`, `V4` beat both competitors on every metric but miss their absolute RMS bars):
+- **Out-of-sample ranking:** Law v9 beats both Note 53 and Law v8 on all 24 Part-1 drifts (`×1.943` vs `×2.176` and
+  `×2.438`), on the 12 Part-1 spread drifts (`×1.896` vs `×2.357` and `×2.614`, `V2` PASS), on `dil` (`RMS 0.0180` vs
+  `0.0326` Note 65 and `0.0352` Note 63; `ρ = 0.741`), on `f` (`×1.522` vs `×1.976` Note 65 and `×2.270` constant
+  `0.75`), and on the 7 clear Part-2 `X*` disagreement runs (`7/7 = 100%` vs `0/7 = 0%`, `V5` PASS).
+- **Clean 3D `μw` clamping (zero exclusions):** keeping `μw ≥ 0.30` kept every 3D sharp control at `rise = 3–4`;
+  raising `μw` cut `dil` by `4.48×` in fresh 3D (`W = 15`: `0.1070 → 0.0239`, `f: 0.168 → 0.833`) and `2.36×` in
+  fresh 2D (`W = 24`: `0.0578 → 0.0245`, `f: 0.226 → 0.526`).
+- **Remaining gaps exposed by `V1`, `V3`, `V4`:** small-drift sharp controls (`D_obs = 0.02–0.05`) amplify `~0.10`
+  errors in `E` (`sharp RMS = ×1.99`); spread runs keep the unmodeled soft-`kn` lag boost (`median ×0.57`); 3D at
+  `W = 15, μw = 0.30` dilated to `0.107` above `dil_J4`'s `0.067` (shared `A_free = 0.2174` is slightly low for 3D);
+  and low-`Γ` `3D G = 2.1` showed Note 53's stiff-rebound split (`f_obs = 1.09`).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -191,17 +205,17 @@ layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal 
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
 Across the five pieces of law v8, **pieces 1–4 are explained and blind-tested in 2D and 3D (notes 46–50, 53), while
-Piece #5 is partly closed (~90% overall)**: `X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed
-point (`2.1 φ_w = Δφ_clear_FP`, notes 66, 68) and `f = exp(−20.44 dil)` from *measured* dilation (notes 62–65, 67)
-are blind-confirmed, whereas predicting `dil` from settings alone (`dil_J4`, note 67) failed its `0/5` blind test
-and the baseline soft-`kn` lag boost (`×1.35–1.5`) is not yet modeled. Assembled with zero refit as **Law v9
-(`analysis/law_v9.py`, note 69)**, the 5-piece model ties fitted law v8 on the 139 historical runs (`×1.320` vs
-`×1.319`), beats law v8 on `blind6` (`×1.121` vs `×1.250`; note 53 is `×1.114`) and on height bands (`0.1053` vs
-`0.1133`), and reaches `92.42%` vs `91.91%` across 989 clear archive landings (`11–6` on disagreements). Those
-archive numbers mix in-sample calibration sets (`n62–n65` for `dil_J4`, notes 01–66 for `dstop`); an end-to-end
-pre-registered blind test of Law v9 is needed next. Other documented limits are the low-`Γ` stiff-vs-soft rebound
-give-back split (note 53), wide shallow zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67), and the `~23°`
-touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
+Piece #5 is largely closed (~92% overall)**: `X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed
+point (`2.1 φ_w = Δφ_clear_FP`, notes 66, 68, 70) and `f = exp(−20.44 dil)` from measured dilation (6 blind
+replications, notes 62–65, 67, 70) are blind-validated, and in the end-to-end 32-run blind test of **Law v9
+(`analysis/law_v9.py`, notes 69–70)** it beats both Law v8 and Note 53 on every relative out-of-sample metric
+(all drifts `×1.94 vs ×2.18 / ×2.44`, spread drifts `×1.90 vs ×2.36 / ×2.61` `V2` PASS, `dil` `0.018 vs 0.033`,
+`f` `×1.52 vs ×1.98 / ×2.27`, and `X*` disagreements `7/7 vs 0/7` `V5` PASS), while missing three strict absolute
+RMS bars (`2/5` strict) due to small-drift sharp sensitivity, the unmodeled soft-`kn` lag boost (`median ×0.57`),
+3D low-`μw` dilation exceeding the shared `A_free = 0.2174` ceiling, and Note 53's low-`Γ` stiff-rebound split.
+On the 139 historical runs, Law v9 ties fitted Law v8 (`×1.320` vs `×1.319`) and beats it on `blind6` (`×1.121` vs
+`×1.250`; note 53 is `×1.114`) and on height bands (`0.1053` vs `0.1133`). Other documented limits are wide shallow
+zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67) and the `~23°` touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
