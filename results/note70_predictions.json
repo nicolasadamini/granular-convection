@@ -1,0 +1,66 @@
+{
+ "note": 70,
+ "title": "End-to-end pre-registered blind test of the complete 5-piece Law v9 vs Law v8 and Note 53 on 32 fresh 2D and 3D runs (drift, dil_J4, f_J4, and X*_FP)",
+ "written": "2026-12-01, before any run of runs/n70 or runs/n70_3d started",
+ "prior_output_disclosed": [
+  "Note 69 assembled all five physical pieces (Notes 46-68) into analysis/law_v9.py with zero refit, tying Law v8 on the 139 historical runs (x1.320 vs x1.319) and beating it on blind6 (x1.121 vs x1.250; Note 53 is x1.114). However, most archive runs were used to fit or calibrate individual pieces: dil_J4 was fitted on Notes 51-65 and failed its 0/5 blind test in Note 67 (where 3D muw = 0.15 triggered a pre-landing pedestal and 2D W = 36, muw = 0.15 lost single-roll convection), and Law v9 has never been tested end-to-end as a single model on fresh simulations.",
+  "This note runs a clean, strictly pre-registered out-of-sample test of the complete Law v9 across 10 brand-new 2D and 3D settings (32 fresh runs, seeds 101 and 102) inside the convective column domain (H >= W, muw in [0.30, 0.85]): Part 1 tests drift, dil_J4, and f_J4 on 6 fresh sharp/spread pairs (24 runs, spanning 2D/3D, low and mid Gamma = 1.9-2.7, widths W = 15-24, and fresh muw contrasts in both 2D and 3D); Part 2 tests X*_FP vs Note 47 head-to-head on 4 fresh disagreement settings (8 runs, Gamma = 1.45 and 3.3 in 2D and 3D)."
+ ],
+ "laws_frozen": {
+  "law_v9": "analysis/law_v9.py predict_v9(dim, Gamma, omega, muw, mu, H, W, kn) committed at a52ced9 (zero refit).",
+  "competitor_n53": "Note 53 coherent model (Pieces 1-4 + Delta_L_el, constant f = 0.75, Note 47 X*).",
+  "competitor_v8": "Law v8 fitted baseline (lag_v8, E_note34, constant f = 0.75, Note 47 X*).",
+  "competitor_dil65": "Note 65 linear width law dil_65 = c_D * (v^2 / H) * max(0, W - 10) (c_2D = 0.0060, c_3D = 0.0145).",
+  "competitor_dilv": "Note 63 width-free law dil_v = 0.0627 * v^2 / H.",
+  "code": "analysis/law_v9_blind.py -> results/law_v9_blind.json"
+ },
+ "runs": {
+  "design": "32 fresh runs (seeds 101, 102). mu = 0.5, e = ew = 0.8, pstrobe_every = 1. Part 1 (24 runs = 6 fresh settings x sharp/spread x 2 seeds; sharp at X/X*_47 = 0.45, spread at 1.50; 2D cycles = 240, 3D Ly = 5 cycles = 160, avg_from = 40). Part 2 (8 runs = 4 fresh X* disagreement settings x 2 seeds; 2D cycles = 120, 3D Ly = 5 cycles = 100, avg_from = 40).",
+  "part1_pairs": [
+   {"set": "n70/n70_2d_W24_mw30_G25",    "dim": 2, "Gamma": 2.5, "v": 3.0, "omega": 1.769, "W": 24, "H_target": 26, "muw": 0.30, "N": 649,  "kn_sharp": 385270, "kn_spread": 34674, "dil_v9": 0.0470, "f_v9": 0.383, "drift_sh_v9": 0.093, "drift_sp_v9": 0.181, "drift_sp_n53": 0.136, "drift_sp_v8": 0.142},
+   {"set": "n70/n70_2d_W24_mw80_G25",    "dim": 2, "Gamma": 2.5, "v": 3.0, "omega": 1.769, "W": 24, "H_target": 26, "muw": 0.80, "N": 649,  "kn_sharp": 385270, "kn_spread": 34674, "dil_v9": 0.0143, "f_v9": 0.747, "drift_sh_v9": 0.271, "drift_sp_v9": 0.344, "drift_sp_n53": 0.343, "drift_sp_v8": 0.287},
+   {"set": "n70/n70_2d_W16_mw40_G19",    "dim": 2, "Gamma": 1.9, "v": 2.2, "omega": 1.577, "W": 16, "H_target": 24, "muw": 0.40, "N": 399,  "kn_sharp":  93922, "kn_spread":  8453, "dil_v9": 0.0129, "f_v9": 0.768, "drift_sh_v9": 0.089, "drift_sp_v9": 0.208, "drift_sp_n53": 0.211, "drift_sp_v8": 0.096},
+   {"set": "n70_3d/n70_3d_W15_mw30_G27", "dim": 3, "Gamma": 2.7, "v": 2.9, "omega": 1.973, "W": 15, "H_target": 18, "muw": 0.30, "N": 1546, "kn_sharp": 509318, "kn_spread": 45839, "dil_v9": 0.0663, "f_v9": 0.258, "drift_sh_v9": 0.053, "drift_sp_v9": 0.140, "drift_sp_n53": 0.083, "drift_sp_v8": 0.111},
+   {"set": "n70_3d/n70_3d_W15_mw85_G27", "dim": 3, "Gamma": 2.7, "v": 2.9, "omega": 1.973, "W": 15, "H_target": 18, "muw": 0.85, "N": 1546, "kn_sharp": 509318, "kn_spread": 45839, "dil_v9": 0.0192, "f_v9": 0.675, "drift_sh_v9": 0.180, "drift_sp_v9": 0.256, "drift_sp_n53": 0.239, "drift_sp_v8": 0.231},
+   {"set": "n70_3d/n70_3d_W18_mw50_G21", "dim": 3, "Gamma": 2.1, "v": 2.3, "omega": 1.815, "W": 18, "H_target": 22, "muw": 0.50, "N": 2267, "kn_sharp": 269546, "kn_spread": 24259, "dil_v9": 0.0258, "f_v9": 0.590, "drift_sh_v9": 0.078, "drift_sp_v9": 0.169, "drift_sp_n53": 0.148, "drift_sp_v8": 0.111}
+  ],
+  "part2_xstar": [
+   {"set": "n70/n70_2d_G145_g12_p150",   "dim": 2, "Gamma": 1.45, "gap_target": 1.20, "omega": 0.749, "W": 20, "H_target": 30, "muw": 0.50, "N": 624,  "kn":   2267, "pw": 1.500, "pw_v9": 1.366, "pw_47": 1.745, "pred_v9": "spread", "pred_47": "sharp"},
+   {"set": "n70/n70_2d_G33_g55_p290",    "dim": 2, "Gamma": 3.30, "gap_target": 5.50, "omega": 1.253, "W": 20, "H_target": 18, "muw": 0.50, "N": 374,  "kn":  61167, "pw": 0.290, "pw_v9": 0.269, "pw_47": 0.341, "pred_v9": "spread", "pred_47": "sharp"},
+   {"set": "n70/n70_2d_G33_g07_p365",    "dim": 2, "Gamma": 3.30, "gap_target": 0.70, "omega": 3.513, "W": 20, "H_target": 18, "muw": 0.50, "N": 374,  "kn": 303382, "pw": 0.365, "pw_v9": 0.397, "pw_47": 0.341, "pred_v9": "sharp",  "pred_47": "spread"},
+   {"set": "n70_3d/n70_3d_G33_g07_p365", "dim": 3, "Gamma": 3.30, "gap_target": 0.70, "omega": 3.513, "W": 16, "H_target": 16, "muw": 0.50, "N": 1466, "kn": 413499, "pw": 0.365, "pw_v9": 0.397, "pw_47": 0.341, "pred_v9": "sharp",  "pred_47": "spread"}
+  ]
+ },
+ "measure": "analysis/law_v9_blind.py, committed with this file. Part 1 uses giveback_slow.flights per-flight booking and rise_clean; valid pair requires sharp in {sharp, between} and spread in {spread, between} with positive E and D_cy. Drift is evaluated at measured settled height H = h_sharp for each pair (and h_run for sharp runs) against observed per-cycle drift D_cy. Part 2 uses rise_clean and return_map.landing_class.",
+ "predictions": {
+  "V1": {
+   "claim": "End-to-end Law v9 drift beats both Law v8 and Note 53 across all 24 fresh Part-1 runs (12 sharp + 12 spread, 2D and 3D), with overall RMS <= x1.55 and sharp RMS <= x1.30.",
+   "test": "Part 1 valid runs: rms(v9) < rms(v8) AND rms(v9) < rms(n53) AND rms(v9) <= 1.55 AND sharp_rms(v9) <= 1.30",
+   "my_bet": "pass, 70%"
+  },
+  "V2": {
+   "claim": "On the 12 fresh Part-1 spread runs, Law v9 drift strictly beats both Law v8 and Note 53.",
+   "test": "Part 1 valid spread runs: spread_rms(v9) < spread_rms(v8) AND spread_rms(v9) < spread_rms(n53)",
+   "my_bet": "pass, 75%"
+  },
+  "V3": {
+   "claim": "Out-of-sample dil_J4 from settings predicts dil across all 12 blind pairs to RMS <= 0.012, beating both dil_65 and dil_v with Spearman >= 0.75, and captures muw clamping in both fresh 2D (W = 24) and fresh 3D (W = 15).",
+   "test": "Part 1 valid pairs: rms(dil_v9 - dil) <= 0.012 AND < rms(dil_65 - dil) AND < rms(dil_v - dil) AND spearman(dil_v9, dil) >= 0.75 AND mean dil(2d W24 mw30) > mean dil(2d W24 mw80) AND mean dil(3d W15 mw30) > mean dil(3d W15 mw85)",
+   "my_bet": "pass, 70%"
+  },
+  "V4": {
+   "claim": "Out-of-sample f_J4 beats both f_65 and constant 0.75 with log-RMS <= log(1.45), and f = exp(-20.44 dil) replicates for a 6th blind time (log-RMS <= log(1.30), Spearman <= -0.75).",
+   "test": "Part 1 valid f pairs: rms_log(f_v9) <= log(1.45) AND < rms_log(f_65) AND < rms_log(0.75) AND rms_log(f_dil) <= log(1.30) AND spearman(dil, log f_obs) <= -0.75",
+   "my_bet": "pass, 65%"
+  },
+  "V5": {
+   "claim": "On the 8 fresh Part-2 X* disagreement runs (Gamma = 1.45 and 3.3 in 2D and 3D), Law v9 (X*_FP) beats Law v8 (X*_47) on clear runs with >= 75% accuracy.",
+   "test": "Part 2 clear runs (cls in {sharp, spread}): n_clear >= 4 AND ok_v9 > ok_47 AND (ok_v9 / n_clear) >= 0.75",
+   "my_bet": "pass, 75%"
+  }
+ },
+ "consequence_rules": [
+  "If V1-V5 pass: Law v9 is blind-validated end-to-end across 2D and 3D (drift, dil_J4, f_J4, and X*_FP) and beats Law v8 and Note 53 out of sample.",
+  "If V3 or V4 fail while V1/V2/V5 pass: X* and overall drift hold blind, while dil_J4 still needs refinement."
+ ]
+}
