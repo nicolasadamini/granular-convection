@@ -198,26 +198,28 @@ def score_corpus_139_and_blind6():
     return out
 
 
-def score_blind_suites_n62_to_n67():
-    """Score Law v9 vs Note 53 vs Law v8 on ALL post-Note-61 blind suites (Notes 62, 63, 64, 65, 67)."""
+def score_spread_suites_n62_to_n67():
+    """Score Law v9 vs Note 65 / Note 53 / Law v8 on Notes 62-67, separating strictly:
+       - in_sample_n62_n65: 67 pairs included in the Notes 51-65 fit of dil_J4 (descriptive)
+       - blind_n67:         14 strict valid pairs out of sample for dil_J4 (Note 67 scored 0/5 strict)."""
     suite_files = [
-        ("n62", "results/f_dilation_blind.json"),
-        ("n63", "results/dil_inertial_blind.json"),
-        ("n64", "results/dil_energy_blind.json"),
-        ("n65", "results/dil_width_muw_blind.json"),
-        ("n67", "results/dil_janssen_unified_blind.json"),
+        ("n62", "results/f_dilation_blind.json", True),
+        ("n63", "results/dil_inertial_blind.json", True),
+        ("n64", "results/dil_energy_blind.json", True),
+        ("n65", "results/dil_width_muw_blind.json", True),
+        ("n67", "results/dil_janssen_unified_blind.json", False),
     ]
     by_suite = {}
-    pool_dil_v9, pool_dil_65, pool_dil_v = [], [], []
-    pool_f_v9, pool_f_65, pool_f_75, pool_f_dil = [], [], [], []
-    pool_dr_v9, pool_dr_n53, pool_dr_v8 = [], [], []
+    ins = dict(d9=[], d65=[], dv=[], f9=[], f65=[], f75=[], fdil=[], dr9=[], dr53=[], dr8=[])
+    oos = dict(d9=[], d65=[], dv=[], f9=[], f65=[], f75=[], fdil=[], dr9=[], dr53=[], dr8=[])
 
-    for sname, relp in suite_files:
+    for sname, relp, is_insample in suite_files:
         d = json.load(open(os.path.join(ROOT, relp)))
         runs_by = {r["name"]: r for r in d.get("runs", [])}
         sd_v9, sd_65, sd_v = [], [], []
         sf_v9, sf_65, sf_75, sf_dil = [], [], [], []
         sdr_v9, sdr_n53, sdr_v8 = [], [], []
+        bucket = ins if is_insample else oos
 
         for p in d["pairs"]:
             valid_dil = p.get("valid_dil", p.get("valid", True))
@@ -244,9 +246,9 @@ def score_blind_suites_n62_to_n67():
             d_v9 = pr["dil"]
             d_65 = (0.0060 if dim == 2 else 0.0145) * (v_imp * v_imp / H) * max(0.0, W - 10.0)
             d_v = 0.0627 * (v_imp * v_imp / H)
-            sd_v9.append(d_v9 - dil_obs); pool_dil_v9.append(d_v9 - dil_obs)
-            sd_65.append(d_65 - dil_obs); pool_dil_65.append(d_65 - dil_obs)
-            sd_v.append(d_v - dil_obs);   pool_dil_v.append(d_v - dil_obs)
+            sd_v9.append(d_v9 - dil_obs); bucket["d9"].append(d_v9 - dil_obs)
+            sd_65.append(d_65 - dil_obs); bucket["d65"].append(d_65 - dil_obs)
+            sd_v.append(d_v - dil_obs);   bucket["dv"].append(d_v - dil_obs)
 
             if valid_f and p.get("f_obs") is not None and p["f_obs"] > 0:
                 fo = float(p["f_obs"])
@@ -254,19 +256,19 @@ def score_blind_suites_n62_to_n67():
                 e65 = math.log(math.exp(-B_DIL * d_65) / fo)
                 e75 = math.log(0.75 / fo)
                 edl = math.log(math.exp(-B_DIL * dil_obs) / fo)
-                sf_v9.append(e9);   pool_f_v9.append(e9)
-                sf_65.append(e65);  pool_f_65.append(e65)
-                sf_75.append(e75);  pool_f_75.append(e75)
-                sf_dil.append(edl); pool_f_dil.append(edl)
+                sf_v9.append(e9);   bucket["f9"].append(e9)
+                sf_65.append(e65);  bucket["f65"].append(e65)
+                sf_75.append(e75);  bucket["f75"].append(e75)
+                sf_dil.append(edl); bucket["fdil"].append(edl)
 
-            # Spread-run drift check when D_cy is available and positive (> 0.02 d/cyc, convective regime)
             if sp_run and "D_cy" in sp_run and sp_run["D_cy"] > 0.02 and mw > 0.0:
                 dr_obs = float(sp_run["D_cy"])
-                sdr_v9.append(pr["drift"] / dr_obs);      pool_dr_v9.append(pr["drift"] / dr_obs)
-                sdr_n53.append(pr["n53_drift"] / dr_obs); pool_dr_n53.append(pr["n53_drift"] / dr_obs)
-                sdr_v8.append(pr["v8_drift"] / dr_obs);   pool_dr_v8.append(pr["v8_drift"] / dr_obs)
+                sdr_v9.append(pr["drift"] / dr_obs);      bucket["dr9"].append(pr["drift"] / dr_obs)
+                sdr_n53.append(pr["n53_drift"] / dr_obs); bucket["dr53"].append(pr["n53_drift"] / dr_obs)
+                sdr_v8.append(pr["v8_drift"] / dr_obs);   bucket["dr8"].append(pr["v8_drift"] / dr_obs)
 
         by_suite[sname] = dict(
+            in_sample_for_dil_J4=is_insample,
             n_dil=len(sd_v9), n_f=len(sf_v9), n_drift=len(sdr_v9),
             dil_rms=dict(v9=rms(sd_v9), n65=rms(sd_65), n63=rms(sd_v)),
             f_rms_factor=dict(
@@ -280,21 +282,25 @@ def score_blind_suites_n62_to_n67():
             ) if sdr_v9 else None,
         )
 
-    return dict(
-        by_suite=by_suite,
-        pooled=dict(
-            n_dil=len(pool_dil_v9), n_f=len(pool_f_v9), n_drift=len(pool_dr_v9),
-            dil_rms=dict(v9=rms(pool_dil_v9), n65=rms(pool_dil_65), n63=rms(pool_dil_v)),
+    def summarize(b):
+        return dict(
+            n_dil=len(b["d9"]), n_f=len(b["f9"]), n_drift=len(b["dr9"]),
+            dil_rms=dict(v9=rms(b["d9"]), n65=rms(b["d65"]), n63=rms(b["dv"])),
             f_rms_factor=dict(
-                v9=math.exp(rms(pool_f_v9)),
-                n65=math.exp(rms(pool_f_65)),
-                const075=math.exp(rms(pool_f_75)),
-                from_meas_dil=math.exp(rms(pool_f_dil)),
+                v9=math.exp(rms(b["f9"])) if b["f9"] else None,
+                n65=math.exp(rms(b["f65"])) if b["f65"] else None,
+                const075=math.exp(rms(b["f75"])) if b["f75"] else None,
+                from_meas_dil=math.exp(rms(b["fdil"])) if b["fdil"] else None,
             ),
             spread_drift=dict(
-                v9=gm_stats(pool_dr_v9), n53=gm_stats(pool_dr_n53), v8=gm_stats(pool_dr_v8),
-            ) if pool_dr_v9 else None,
-        ),
+                v9=gm_stats(b["dr9"]), n53=gm_stats(b["dr53"]), v8=gm_stats(b["dr8"]),
+            ) if b["dr9"] else None,
+        )
+
+    return dict(
+        by_suite=by_suite,
+        in_sample_n62_n65=summarize(ins),
+        blind_n67=summarize(oos),
     )
 
 
@@ -377,7 +383,7 @@ def main():
         model="Law v9 (5-piece settings-only physical model, Notes 46-68, zero refit)",
         corpus_139_and_blind6=score_corpus_139_and_blind6(),
         giveback_bands=score_giveback_bands(),
-        blind_suites_n62_n67=score_blind_suites_n62_to_n67(),
+        spread_suites_n62_n67=score_spread_suites_n62_to_n67(),
         all_clear_landings=score_all_clear_landings(),
     )
     out_path = os.path.join(ROOT, "results/law_v9_full_corpus.json")

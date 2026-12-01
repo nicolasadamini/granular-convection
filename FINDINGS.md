@@ -143,43 +143,31 @@ crossing `rise ≥ 11`; `C4` hits `35/42 = 83.3%`, 1 run shy of `85%`):
 - This explains why note 47's `φ_w* = π/(4(Γ − 1))` holds on average (since `Δφ_clear(Γ) ≈ 2.1 · π/(4(Γ − 1))`
   across 222 sharp controls in 2D and 3D) and why large `gap/d` lowers `X*` at high `Γ` but not at low `Γ`.
 **Note 67 tested the 3-parameter unified 2D/3D Janssen spread-dilation law
-`dil_J4 = 0.2174 · (v²/H) / (1 + (L_D μw / W)²)` (`L_2D = 62.0 d`, `L_3D = 36.5 d`, one shared free-rebound ceiling)
-and the first-ever causal `μw` sweep in 3D blind on 36 fresh runs (18 pairs: `W = 12, 16` in 3D; `W = 20, 36` in 2D).**
+`dil_J4 = 0.2174 · (v²/H) / (1 + (L_D μw / W)²)` (`L_2D = 62.0 d`, `L_3D = 36.5 d`, fitted on Notes 51–65)
+and the first `μw` sweep in 3D blind on 36 fresh runs (18 pairs: `W = 12, 16` in 3D; `W = 20, 36` in 2D).**
 Strict score is `0/5` (`U1/U2` read `null` at 3D `μw = 0.15` because low-friction bottom grains left a `1.0–1.3 Mg`
-pre-landing pedestal beneath a 2-bin sharp spike, triggering `rise_clean = 18–19`; `U3/U5` failed on the wide shallow
-zero-drift tray `2D W = 36, μw = 0.15` where `D_cy = +0.005` and `L_r = 0.48` inverted `f_obs`; `U4` passed RMS
-`0.0121 ≤ 0.015` and beat `dil_65` `0.0209` and `dil_v` `0.0205` by `1.7×` but missed `ρ ≥ 0.80` at `0.749` without
-the 4 excluded 3D `mw = 0.15` pairs):
-- **Causal 3D `μw` clamping established:** at `3D W = 16`, raising `μw` (`0.15 → 0.50 → 1.00`) cuts dilation
-  monotonically (`0.0579 → 0.0482 → 0.0232` raw; **`0.0997 → 0.0482 → 0.0232`** vs packed `H_packed = 18.15 d`,
-  matching frozen `dil_J4 = 0.0929 → 0.0470 → 0.0173`) and raises `f_obs` (`0.345 → 0.432 → 0.836`). At narrow
-  `3D W = 12`, cutting `μw` (`0.50 → 0.15`) unclamps dilation `3.3×` raw (`0.0171 → 0.0565`, `4.9×` vs packed
-  `0.0831` vs `dil_J4 = 0.0754`) and drops `f_obs` (`0.897 → 0.552`). Across all 18 pairs vs packed `H`, `dil_J4`
-  hits `RMS = 0.0115` (`3.1×` tighter than note 65's `0.0358`, `ρ = 0.880`).
-- **2D `W = 20` bullseye, `W = 36` iso-`W/μw` clamping, and shallow-tray boundary:** `2D W = 20` cuts `dil` `3.5×`
-  (`0.0693 → 0.0198`, vs `dil_J4 = 0.0672`) and raises `f_obs` (`0.310 → 0.677`); `2D W = 36, μw = 1.00` clamps
-  `dh/v²` to `0.0941`; `2D W = 36, μw = 0.15` (`W/H = 1.5`) loses single-roll convection (`E_sh = 0.992, L_r = 0.48`),
-  marking the wide-shallow boundary of the column law.
-- **Fifth blind replication of `f = exp(−20.44 dil)` and 139-run corpus:** `×1.31` (`ρ = −0.754`) on 14 valid pairs
-  (`×1.281, ρ = −0.846` on 12 convective pairs, where `f_J4` hits `×1.417` vs `×1.515` for `f_65` and `×1.662` for
-  `0.75`); on the 139-run corpus, coherent `n53 + f_J4` gives `×1.324` overall (`×1.280` on 39 spread runs).
-**Note 68 closed `X*(Γ, gap, D)` from settings alone via the pure-gravity delayed-takeoff ballistic fixed point
+pre-landing pedestal beneath a 2-bin spike, triggering `rise_clean = 18–19`; `U3/U5` failed on the wide shallow
+zero-drift tray `2D W = 36, μw = 0.15` where `D_cy = +0.005` and `L_r = 0.48` inverted `f_obs`; `U4` met RMS
+`0.0121 ≤ 0.015` vs `dil_65` `0.0209` and `dil_v` `0.0205`, but missed `ρ ≥ 0.80` at `0.749` on the 14 valid pairs):
+- **Post-hoc diagnosis (descriptive, not a pass):** in raw 3D data at `W = 16`, dilation drops with `μw`
+  (`0.0579 → 0.0482 → 0.0232` raw, or `0.0997 → 0.0482 → 0.0232` if referenced post hoc to the `mw = 0.50` packed
+  height `18.15 d`) while `f_obs` rises (`0.345 → 0.432 → 0.836`), and at `W = 12` raw `dil` rises from `0.0171` to
+  `0.0565` at `mw = 0.15`. In 2D, `W = 20` shifts `dil` `3.5×` (`0.0693 → 0.0198`) and `W = 36, mw = 1.00` clamps
+  `dh/v²` to `0.0941`, while `W = 36, mw = 0.15` (`W/H = 1.5`) loses single-roll convection (`E_sh = 0.992, L_r = 0.48`).
+- **Measured-dilation `f` and strict status:** `f = exp(−20.44 dil)` replicates for a fifth blind time (`×1.31`,
+  `ρ = −0.754` on 14 valid pairs), while predicting `dil` from settings alone (`dil_J4`) remains unvalidated blind.
+**Note 68 tested settings-only `X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed point
 `φ_T = max(φ_0, φ_L(Γ, φ_T) + dstop(gap_rb) − 2π)` (`dstop = 57° + 55°/(1 + gap_rb/2d)`, `φ_w*_FP = Δφ_clear_FP/2.1`,
-zero `1/(Γ − 1)` or `π/4`), tested blind on 52 fresh 2D/3D runs (`Γ = 1.4, 1.5, 2.0, 3.4`).** Strict score is
-**`4/5` PASS** (`B2`, `B3`, `B4`, `B5` pass; `B1` beats note 47 `2.89×` on clearance RMS `12.78°` vs `36.95°` and
-passes all `Γ = 3.4` positive/shrinkage checks, missing only the `≤ 10.0°` RMS bar from a `~23°` touchdown-to-peak
-offset at `Γ = 1.4–1.5`):
-- **Settings-only head-to-head victory over note 47 (`B3` PASS, `B4` PASS):** `φ_w > φ_w*_FP` classifies
-  **`25/30 = 83.3%`** of non-control clear runs vs note 47's **`18/30 = 60.0%`** (`+23.3` pts) and wins **`9/11 = 81.8%`**
-  (`9–2`) of all disagreement runs across all three directions: low `Γ = 1.4–1.5` (`4–0`, where `1/(Γ − 1)` diverges),
-  high `Γ = 3.4` small `gap = 0.8 d` (`3–0` in 2D/3D), and `Γ = 3.4` large `gap = 6.4 d` (`2–0` in 2D, while 3D's
-  `r_gT` already flips to `+0.55/+0.45` one step before `rise` jumps).
-- **Exact 3D onset of the `gap/d` shift (`B2` PASS) and positive clearance past the rigid-ball limit (`Γ = 3.4`):**
-  3D `Γ = 2.0` shifts `0.0°` (`97.5° → 97.5°`), whereas at `Γ = 3.4` (rigid-ball clearance `−6.2°`) delayed takeoff
-  keeps real beds at `35.9°` (2D) and `39.6°` (3D) at `g08`, shrinking `+11.25°` (2D) and `+7.50°` (3D) at `g64`.
-- **Second blind replication of the `gap(k) → φ_T(k+1)` memory flip (`B5` PASS):** sharp (`n = 30`) `med r = −0.092,
-  lam = +0.067` vs spread (`n = 16`) **`med r = +0.431, 87.5% positive, lam = −0.404`**, flipping cleanly right across
-  `pw_FP` even at `Γ = 1.4–1.5`.
+no `1/(Γ − 1)` or `π/4`) blind on 52 fresh 2D/3D runs (`Γ = 1.4, 1.5, 2.0, 3.4`).** Strict score is `4/5` PASS
+(`B2`, `B3`, `B4`, `B5` pass; `B1` gave clearance RMS `12.78°` vs note 47 `36.95°` and met the `Γ = 3.4` checks,
+missing the `≤ 10.0°` bar due to a `~23°` touchdown-to-peak offset at `Γ = 1.4–1.5`):
+- **Head-to-head vs note 47 (`B3` PASS, `B4` PASS):** `φ_w > φ_w*_FP` classifies `25/30 = 83.3%` of non-control
+  clear runs vs note 47's `18/30 = 60.0%` and wins `9/11 = 81.8%` (`9–2`, 6 disagreement settings × 2 seeds) across
+  low `Γ = 1.4–1.5` (`4–0`), high `Γ = 3.4` `g08` (`3–0` in 2D/3D), and `Γ = 3.4` `g64` (`2–0` in 2D; 3D `rise` still
+  sharp `0–2` while `r_gT` already flipped to `+0.55/+0.45`).
+- **3D null shift (`B2` PASS) and memory flip (`B5` PASS):** 3D `Γ = 2.0` shifts `0.0°` (`97.5° → 97.5°`) vs `+7.50°`
+  shrinkage at 3D `Γ = 3.4` (`+11.25°` in 2D); `gap(k) → φ_T(k+1)` replicates blind (`sharp med r = −0.092`, `spread
+  med r = +0.431`, `87.5%` positive, `lam = −0.404`).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -202,18 +190,18 @@ It is **not** parameter-free from grain properties alone: it uses five measured 
 layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal friction `μs = 0.35` with
 `K0 = 0.507`, and drop-test wave speed `c_2D/√kn = 0.629`), and still leaves open the stiff-vs-soft post-landing
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
-Across all five pieces of law v8, **all five are now backed by exact kinematics or pre-registered blind-tested
-physical models from settings alone in 2D and 3D**, assembled with zero refit as **Law v9 (`analysis/law_v9.py`,
-note 69)**: pieces 1–4 in notes 46–50 and 53, and Piece #5 closed end to end by notes 62–68 (`f = exp(−20.44 dil_J4)`
-with unified 3-parameter 2D/3D Janssen dilation `dil_J4 = 0.2174 (v²/H)/(1 + (L_D μw/W)²)` and settings-only
-`X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed point `2.1 φ_w = Δφ_clear_FP`). Scored as one
-block across the entire historical archive (`results/law_v9_full_corpus.json`), Law v9 reaches `×1.320` on all 139
-corpus runs (matching fitted law v8's `×1.319` while beating it on 3D `×1.300 vs ×1.317`, spread runs `×1.282 vs
-×1.299`, `|drift| ≥ 0.05` `×1.205 vs ×1.218`, `blind6` `×1.121 vs ×1.250`, height bands `0.1053 vs 0.1133`, 46 blind
-spread drifts in notes 64–67 `×1.702 vs ×2.112`, and all `989` clear repo landings `92.42% vs 91.91%`, `11–6` on
-disagreements). Remaining documented boundaries are the baseline soft-`kn` lag boost (`×1.35–1.5`), low-`Γ`
-stiff-vs-soft rebound give-back split (note 53), wide shallow zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67),
-and `~23°` touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
+Across the five pieces of law v8, **pieces 1–4 are explained and blind-tested in 2D and 3D (notes 46–50, 53), while
+Piece #5 is partly closed (~90% overall)**: `X*(Γ, gap, D)` from the pure-gravity delayed-takeoff ballistic fixed
+point (`2.1 φ_w = Δφ_clear_FP`, notes 66, 68) and `f = exp(−20.44 dil)` from *measured* dilation (notes 62–65, 67)
+are blind-confirmed, whereas predicting `dil` from settings alone (`dil_J4`, note 67) failed its `0/5` blind test
+and the baseline soft-`kn` lag boost (`×1.35–1.5`) is not yet modeled. Assembled with zero refit as **Law v9
+(`analysis/law_v9.py`, note 69)**, the 5-piece model ties fitted law v8 on the 139 historical runs (`×1.320` vs
+`×1.319`), beats law v8 on `blind6` (`×1.121` vs `×1.250`; note 53 is `×1.114`) and on height bands (`0.1053` vs
+`0.1133`), and reaches `92.42%` vs `91.91%` across 989 clear archive landings (`11–6` on disagreements). Those
+archive numbers mix in-sample calibration sets (`n62–n65` for `dil_J4`, notes 01–66 for `dstop`); an end-to-end
+pre-registered blind test of Law v9 is needed next. Other documented limits are the low-`Γ` stiff-vs-soft rebound
+give-back split (note 53), wide shallow zero-drift trays `W/H ≥ 1.5, μw = 0.15` (note 67), and the `~23°`
+touchdown-to-peak offset at `Γ ≤ 1.5` (note 68).
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
