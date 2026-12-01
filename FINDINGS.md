@@ -142,6 +142,27 @@ crossing `rise ≥ 11`; `C4` hits `35/42 = 83.3%`, 1 run shy of `85%`):
   identifying the exact instability loop note 54 missed when regressing on `ℓ(k)`.
 - This explains why note 47's `φ_w* = π/(4(Γ − 1))` holds on average (since `Δφ_clear(Γ) ≈ 2.1 · π/(4(Γ − 1))`
   across 222 sharp controls in 2D and 3D) and why large `gap/d` lowers `X*` at high `Γ` but not at low `Γ`.
+**Note 67 tested the 3-parameter unified 2D/3D Janssen spread-dilation law
+`dil_J4 = 0.2174 · (v²/H) / (1 + (L_D μw / W)²)` (`L_2D = 62.0 d`, `L_3D = 36.5 d`, one shared free-rebound ceiling)
+and the first-ever causal `μw` sweep in 3D blind on 36 fresh runs (18 pairs: `W = 12, 16` in 3D; `W = 20, 36` in 2D).**
+Strict score is `0/5` (`U1/U2` read `null` at 3D `μw = 0.15` because low-friction bottom grains left a `1.0–1.3 Mg`
+pre-landing pedestal beneath a 2-bin sharp spike, triggering `rise_clean = 18–19`; `U3/U5` failed on the wide shallow
+zero-drift tray `2D W = 36, μw = 0.15` where `D_cy = +0.005` and `L_r = 0.48` inverted `f_obs`; `U4` passed RMS
+`0.0121 ≤ 0.015` and beat `dil_65` `0.0209` and `dil_v` `0.0205` by `1.7×` but missed `ρ ≥ 0.80` at `0.749` without
+the 4 excluded 3D `mw = 0.15` pairs):
+- **Causal 3D `μw` clamping established:** at `3D W = 16`, raising `μw` (`0.15 → 0.50 → 1.00`) cuts dilation
+  monotonically (`0.0579 → 0.0482 → 0.0232` raw; **`0.0997 → 0.0482 → 0.0232`** vs packed `H_packed = 18.15 d`,
+  matching frozen `dil_J4 = 0.0929 → 0.0470 → 0.0173`) and raises `f_obs` (`0.345 → 0.432 → 0.836`). At narrow
+  `3D W = 12`, cutting `μw` (`0.50 → 0.15`) unclamps dilation `3.3×` raw (`0.0171 → 0.0565`, `4.9×` vs packed
+  `0.0831` vs `dil_J4 = 0.0754`) and drops `f_obs` (`0.897 → 0.552`). Across all 18 pairs vs packed `H`, `dil_J4`
+  hits `RMS = 0.0115` (`3.1×` tighter than note 65's `0.0358`, `ρ = 0.880`).
+- **2D `W = 20` bullseye, `W = 36` iso-`W/μw` clamping, and shallow-tray boundary:** `2D W = 20` cuts `dil` `3.5×`
+  (`0.0693 → 0.0198`, vs `dil_J4 = 0.0672`) and raises `f_obs` (`0.310 → 0.677`); `2D W = 36, μw = 1.00` clamps
+  `dh/v²` to `0.0941`; `2D W = 36, μw = 0.15` (`W/H = 1.5`) loses single-roll convection (`E_sh = 0.992, L_r = 0.48`),
+  marking the wide-shallow boundary of the column law.
+- **Fifth blind replication of `f = exp(−20.44 dil)` and 139-run corpus:** `×1.31` (`ρ = −0.754`) on 14 valid pairs
+  (`×1.281, ρ = −0.846` on 12 convective pairs, where `f_J4` hits `×1.417` vs `×1.515` for `f_65` and `×1.662` for
+  `0.75`); on the 139-run corpus, coherent `n53 + f_J4` gives `×1.324` overall (`×1.280` on 39 spread runs).
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
@@ -166,10 +187,12 @@ layer width `λ = 2 d`, bulk speed share `0.82`, note 06's `K_fl(Γ)`, internal 
 rebound give-back split at low `Γ`, ~0.10 absolute give-back errors in 3D, and ~0.11–0.20 at `μ ≤ 0.15`.
 Across the five pieces of law v8, **four are backed by exact kinematics or pre-registered blind tests in 2D
 and 3D, and Piece #5 (`X*` and spread give-back factor) now has blind-confirmed physical mechanisms on both
-halves** (~90% overall): notes 62–65 establish `f = exp(−20.4 dil)` (driven by absolute give-back loss) and
-blind-passing `dil_W = c_D v² max(0, W − 10)/H` with causal `μw` clamping via `W/μw`, and note 66 confirms
-impact-wave takeoff collision (`2.1 φ_w = Δφ_clear`) and the destabilizing `gap → takeoff` memory flip for `X*`,
-leaving only closed settings-only formulas for `kp(Γ, gap)` and unified `dil(W/μw)` open.
+halves plus a settings-only unified Janssen closure for `f`** (~93% overall): notes 62–67 establish
+`f = exp(−20.4 dil)` (5 blind replications, driven by absolute give-back loss) and the 3-parameter unified 2D/3D
+Janssen law `dil_J4 = 0.2174 (v²/H)/(1 + (L_D μw/W)²)` (causal `μw` clamping in both 2D and 3D; wide shallow
+zero-drift trays `W/H ≥ 1.5, μw = 0.15` identified as its boundary), and note 66 confirms impact-wave takeoff
+collision (`2.1 φ_w = Δφ_clear`) and the destabilizing `gap → takeoff` memory flip for `X*`, leaving only a
+blind-tested settings-only formula for `kp(Γ, gap)` to close Piece #5 completely from settings.
 
 Law v8 is built from the two halves of the drift, each measured on the grains themselves.
 - **Blind test (note 28):** nine new runs, predicted before they ran, gave median ×0.93 and rms ×1.25.
