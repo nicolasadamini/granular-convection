@@ -1,0 +1,75 @@
+{
+ "note": 64,
+ "title": "Blind test: energy-balance dilation law dil = 0.0627 v^2/(g H) -> settings-only f = exp(-1.282 v^2/(g H)) in 2D and 3D, side-wall width clamping, and the give-back-drop mechanism",
+ "written": "2026-12-01, before any run of runs/n64 or runs/n64_3d started",
+ "prior_output_disclosed": [
+  "Note 62 proved blind on 19 pairs: f = exp(-20.44 dil) (log RMS 0.105 vs 0.413 for 0.75, rho = -0.89). Note 63 replicated f(dil) blind on 16 pairs (log RMS 0.122).",
+  "Note 63 falsified the inertial-number graft M_I (dil = 49.1 v^2/H^3) in 2D; the frozen competitor M_v (dil = 0.0627 v^2/H, depth-free dh = 0.0627 v^2/g) beat every competitor (dil RMS 0.0063, settings-only f log RMS 0.177 vs 0.294 for constant), but was not the registered hypothesis.",
+  "Across all 62 standard pairs of notes 51-63, leave-one-setting-out CV puts dil = c v^2/H first among 1-parameter laws (c = 0.0686, CV RMS 0.0080: 0.0065 in 2D, 0.0109 in 3D). On the 139-run corpus, f_v = exp(-20.44 * 0.0627 v^2/H) inside the coherent note 53 model lowers RMS from x1.346 to x1.328 overall and from x1.353 to x1.298 on the 39 spread runs.",
+  "Existing drop tests (runs/drop38, runs/drop39) show bed rebound e_eff ~ 0.25-0.35 (e_eff^2/2 ~ 0.05-0.07) is depth-free in both 2D and 3D at W = 20, muw = 0.5, but collapses toward zero when Janssen side-wall clamping 2 muw K0 H / W exceeds 1 (lt_2d_muw1_H58, lt_3d_muw1_H36), offering a candidate explanation for note 63's steeper 3D drop at W = 16, H = 35 (H/W = 2.19).",
+  "Post-hoc decomposition on notes 51-63 (results/fdil_decomp_and_drift.json) shows f(dil) is driven by absolute give-back G_spread/G_sharp falling with dil (slope -15 to -24, rho = -0.74 to -0.86), not by lag growing with dil, and vertically the dilation and give-back loss concentrate in the upper half of the bed (z > 0.5 H)."
+ ],
+ "reasoning": "Raising a granular bed of height H by extra height dh costs gravitational potential energy dU = M g (dh/2) = U * dil. In a spread landing, elastic bed rebound converts a fraction ~ e_eff^2 of the impact kinetic energy (1/2) M v^2 into vertical dilation of the upper bed, giving dh ~ e_eff^2 v^2/(2g) ~ 0.063 v^2/g (depth-independent) and dil = 0.0627 v^2/(g H), with ZERO new fitted parameters beyond note 62 (20.44) and note 63's frozen M_v (0.0627). Side-wall friction in narrow boxes (large H/W) may clamp rebound dilation just as in drop38. Because the upper layer stays dilated and rains down slowly onto the plate instead of undergoing a coherent solid-block impact, absolute landing give-back G drops exponentially with dil while the bottom remains compacted.",
+ "laws_frozen": {
+  "f_of_dil": "f = exp(-20.44 dil), dil = h_spread/h_sharp - 1 (note 62, unchanged)",
+  "M_v_primary": "dil_v = 0.0627 v^2 / H (d = g = 1, note 63 frozen M_v, ZERO refitting), f_v = exp(-20.44 * dil_v) = exp(-1.2816 v^2 / H)",
+  "M_I_competitor": "dil_I = 49.1 v^2 / H^3 (note 63 inertial-number graft), f_I = exp(-20.44 * dil_I)",
+  "M_62_competitor": "dil_62 = max(0, 0.1296 - 0.1764 ln A - 0.2408 ln Gamma + 0.1907 ln gap) (note 62), f_62 = exp(-20.44 * dil_62)",
+  "M_const": "f = 0.75 (law v8 constant)",
+  "code": "analysis/dil_energy_blind.py -> results/dil_energy_blind.json"
+ },
+ "runs": {
+  "design": "10 fresh settings x 2 seeds (51, 52) = 20 sharp/spread pairs = 40 runs. Within each pair only kn differs (sharp at X/X*_47 = 0.52-0.55, spread at 1.60). mu = muw = 0.5, e = ew = 0.8. 2D: cycles = 280, avg_from = 40 (240 recorded). 3D: Ly = 5 (periodic y), cycles = 160, avg_from = 40 (120 recorded). Arms: A = 2D fresh (Gamma, v, H) sweep at W = 20; B = 3D fresh 3-depth sweep (H = 14, 22, 32) at W = 18, Gamma = 2.6, v = 3.0; C = side-wall width causal test (2D W = 10 vs 28 at H = 28, Gamma = 2.6, v = 3.2; 3D W = 10 vs Arm B's W = 18 at H = 32, Gamma = 2.6, v = 3.0).",
+  "settings": [
+   {"set": "n64/n64_2d_G23_H18", "arm": "A", "dim": 2, "Gamma": 2.3, "v": 2.4, "omega": 1.996, "W": 20, "H_target": 18, "N": 374,  "kn_sharp": 118150,  "kn_spread": 13960,  "dil_v": 0.0201, "f_v": 0.664},
+   {"set": "n64/n64_2d_G23_H40", "arm": "A", "dim": 2, "Gamma": 2.3, "v": 2.4, "omega": 1.996, "W": 20, "H_target": 40, "N": 832,  "kn_sharp": 583450,  "kn_spread": 68940,  "dil_v": 0.0090, "f_v": 0.831},
+   {"set": "n64/n64_2d_G32_H16", "arm": "A", "dim": 2, "Gamma": 3.2, "v": 3.2, "omega": 1.959, "W": 20, "H_target": 16, "N": 333,  "kn_sharp": 288100,  "kn_spread": 30430,  "dil_v": 0.0401, "f_v": 0.440},
+   {"set": "n64/n64_2d_G32_H36", "arm": "A", "dim": 2, "Gamma": 3.2, "v": 1.9, "omega": 3.299, "W": 20, "H_target": 36, "N": 749,  "kn_sharp": 4137080, "kn_spread": 436980, "dil_v": 0.0063, "f_v": 0.879},
+   {"set": "n64_3d/n64_3d_H14",  "arm": "B", "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 18, "H_target": 14, "N": 1443, "kn_sharp": 159330,  "kn_spread": 18830,  "dil_v": 0.0403, "f_v": 0.439},
+   {"set": "n64_3d/n64_3d_H22",  "arm": "B", "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 18, "H_target": 22, "N": 2267, "kn_sharp": 393440,  "kn_spread": 46490,  "dil_v": 0.0257, "f_v": 0.592},
+   {"set": "n64_3d/n64_3d_H32",  "arm": "B", "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 18, "H_target": 32, "N": 3298, "kn_sharp": 832410,  "kn_spread": 98360,  "dil_v": 0.0176, "f_v": 0.697},
+   {"set": "n64/n64_2d_W10_H28", "arm": "C", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 10, "H_target": 28, "N": 291,  "kn_sharp": 324500,  "kn_spread": 38340,  "dil_v": 0.0229, "f_v": 0.626},
+   {"set": "n64/n64_2d_W28_H28", "arm": "C", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 28, "H_target": 28, "N": 815,  "kn_sharp": 324500,  "kn_spread": 38340,  "dil_v": 0.0229, "f_v": 0.626},
+   {"set": "n64_3d/n64_3d_W10_H32", "arm": "C", "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 10, "H_target": 32, "N": 1832, "kn_sharp": 832410, "kn_spread": 98360, "dil_v": 0.0176, "f_v": 0.697}
+  ]
+ },
+ "measure": "analysis/dil_energy_blind.py, committed with this file. Uses note 59's per-flight booking (giveback_slow.flights) and measured sharp-run height H for all formulas. Valid pair: sharp run classed sharp/between and spread run classed spread/between by floor-load rise, both E > 0.",
+ "predictions": {
+  "V1": {
+   "claim": "Energy-balance dilation M_v (dil = 0.0627 v^2/H) predicts dil on fresh 2D+3D settings (Arms A+B) better than M_I and M_62, with tight precision and ranking.",
+   "test": "Arms A+B valid pairs: RMS(dil - dil_v) < RMS(dil - dil_I) AND < RMS(dil - dil_62) AND <= 0.010 AND Spearman(dil_v, dil) >= 0.70",
+   "my_bet": "pass, 70%"
+  },
+  "V2": {
+   "claim": "Settings-only f_v = exp(-1.2816 v^2/H) beats constant 0.75, M_62, and M_I on Arms A+B and reaches <= 0.22 log RMS.",
+   "test": "Arms A+B valid pairs: RMS(log(f_v/f_obs)) < RMS(log(0.75/f_obs)) AND < RMS(log(f_62/f_obs)) AND < RMS(log(f_I/f_obs)) AND <= 0.22",
+   "my_bet": "pass, 70%"
+  },
+  "V3": {
+   "claim": "In 3D at W = 18 (Arm B: H = 14, 22, 32), dil follows depth-free dh (1/H scaling, predicted ratio 2.29) rather than H^-3 inertial scaling (predicted 11.9).",
+   "test": "Arm B valid pairs: geometric-mean dil(H14) / geometric-mean dil(H32) in [1.4, 4.5]",
+   "my_bet": "pass, 60%"
+  },
+  "V4": {
+   "claim": "Narrowing the container width W at fixed (Gamma, v, H) suppresses rebound dilation via side-wall friction clamping.",
+   "test": "Arm C + n64_3d_H32 valid pairs: geometric-mean dil(wide)/dil(narrow) >= 1.35 in BOTH 2D (W28 vs W10) AND 3D (W18 vs W10)",
+   "my_bet": "pass, 50%"
+  },
+  "V5": {
+   "claim": "Third blind replication of note 62's f = exp(-20.44 dil) across all valid pairs (Arms A+B+C).",
+   "test": "All valid pairs: RMS(log(f_dil/f_obs)) <= 0.18 AND Spearman(dil, log f_obs) <= -0.70",
+   "my_bet": "pass, 85%"
+  },
+  "V6": {
+   "claim": "Blind verification of the corrected give-back-drop and upper-layer mechanism across all valid pairs (Arms A+B+C).",
+   "test": "All valid pairs: Spearman(dil, log G_cy_r) <= -0.50 AND |OLS slope(log G_cy_r vs dil)| > |OLS slope(log L_cy_r vs dil)| AND median(f_upper / f_lower) <= 0.70 (upper 0.7-0.9 H vs lower 0.1-0.3 H)",
+   "my_bet": "pass, 80%"
+  }
+ },
+ "noise_reference": "Note 62-63: 240-cycle 2D and 120-cycle 3D pairs have seed-to-seed log f scatter ~ 0.10-0.20 and dil scatter ~ 0.002-0.008; f(dil) residuals are ~ 0.11-0.12 in log.",
+ "consequence_rules": [
+  "If V1, V2, V3 and V5 pass: the give-back half of Piece #5 is closed in both 2D and 3D as the settings-only law f = exp(-1.28 v^2/(g H)) (to be adopted in the coherent model and law v8), leaving only X*(Gamma, D) open.",
+  "If V1, V2 and V5 pass while V3 fails (> 4.5): M_v closes 2D only, and 3D genuinely requires a steeper depth law even at W = 18.",
+  "If V4 passes: side-wall Janssen clamping (H/W) is a real causal control on spread dilation and explains note 63's H = 35, W = 16 dip; if V4 fails, width clamping is ruled out."
+ ]
+}
