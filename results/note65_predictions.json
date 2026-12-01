@@ -1,0 +1,67 @@
+{
+ "note": 65,
+ "title": "Blind test: why container width W controls spread dilation (wall friction muw x W causal test) and blind validation of dil_W = c_D v^2 max(0, W - 10) / H across fresh 2D/3D widths",
+ "written": "2026-12-01, before any run of runs/n65 or runs/n65_3d started",
+ "prior_output_disclosed": [
+  "Note 64 discovered that container width W is a massive first-order control on spread dilation dil and f: at fixed Gamma = 2.6, v = 3.2, H = 28 d in 2D, widening W from 10 -> 20 -> 28 d raised dil 6.0x (0.0082 -> 0.0232 -> 0.0496) and dropped f from 0.90 -> 0.55 -> 0.25; in 3D at H = 32 d, narrowing W from 18 to 10 d killed dil past zero (+0.0348 -> -0.0046) and sent f from 0.36 to 1.55.",
+  "Across all 83 valid standard pairs from notes 51-64 (using backward-from-peak rise_clean to fix the phase-0 wrap bug on sharp 3D runs), dh/v^2 grouped by (dim, W) shows a common cutoff near W_0 ~ 10 d in both 2D (9.7 d) and 3D (10.5 d): 2D W=10/20/28 gives dh/v^2 = 0.025/0.062/0.135; 3D W=10/16/18/20 gives -0.017/0.078/0.122/0.129.",
+  "Leave-one-setting-out CV on all 83 pairs puts dil_W = c_D * v^2 * max(0, W - 10) / H (c_2D = 0.0060, c_3D = 0.0145) at CV dil RMS 0.0068 (2D 0.0065, 3D 0.0072), against 0.0115 (2D 0.0095, 3D 0.0147) for W-free v^2/H.",
+  "Note 64 also found that gamma_threshold.rise searches forward from bin 0 and falsely returns rise = 43 on sharp 3D runs whose prior tail sits above 0.5 Mg at bin 0; this note uses rise_clean (walking backward circularly from the floor-load peak to flr < 0.5), verified on all historical false-43 runs (all read rise = 4)."
+ ],
+ "reasoning": "Two competing physical explanations for the sharp W_0 ~ 10 d cutoff and linear (W - 10) growth of spread dilation dh: (1) Side-wall friction clamping / Janssen arching (each frictional wall clamps a boundary zone of width ~ 5 d, so lowering wall friction muw toward 0 must unclamp W = 10 and raising muw to 1.0 must clamp W = 28, with dil controlled by W/muw); (2) Purely geometric / bulk-arching or free-core width effect independent of muw. Arm 1 crosses muw in {0.00, 0.15, 1.00} with W in {10, 28} in 2D to separate (1) and (2) causally. Arm 2 tests the frozen width law dil_W = c_D v^2 max(0, W - 10)/H (with c_2D = 0.0060, c_3D = 0.0145, f_W = exp(-20.44 dil_W)) blind on four fresh widths W = 14, 15, 22, 36 d in 2D and 3D at standard muw = 0.50.",
+ "laws_frozen": {
+  "f_of_dil": "f = exp(-20.44 dil) (note 62, unchanged)",
+  "M_W_primary": "dil_W = c_D * v^2 * max(0, W - 10) / H with c_2D = 0.0060, c_3D = 0.0145 (fitted on notes 51-64); f_W = exp(-20.44 * dil_W)",
+  "M_v_competitor": "dil_v = 0.0627 * v^2 / H (note 63 W-free law); f_v = exp(-20.44 * dil_v)",
+  "M_const": "f = 0.75 (law v8 constant)",
+  "rise_measure": "rise_clean: walk backward circularly from kp = argmax(flr) until flr < 0.5 (using flr normalized by its cycle mean, same 0.5 threshold and <=7 / >=11 classes as note 54, fixing the bin-0 wrap bug).",
+  "code": "analysis/dil_width_muw_blind.py -> results/dil_width_muw_blind.json"
+ },
+ "runs": {
+  "design": "9 fresh settings x 2 seeds (61, 62) = 18 sharp/spread pairs = 36 runs. Within each pair only kn differs (sharp at X/X*_47 = 0.55, spread at 1.60). mu = 0.5, e = ew = 0.8. 2D: cycles = 280, avg_from = 40 (240 recorded). 3D: Ly = 5 (periodic y), cycles = 160, avg_from = 40 (120 recorded). Note: n65_2d_W10_mw00 has muw = 0 (no convection rolls / near-zero lag), so it is scored on dil ONLY in W1 and excluded from f scoring in W5.",
+  "settings": [
+   {"set": "n65/n65_2d_W10_mw00", "arm": "1", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 10, "H_target": 28, "muw": 0.00, "N": 291,  "kn_sharp": 324500, "kn_spread": 38340,  "dil_W": 0.0000, "f_W": 1.000},
+   {"set": "n65/n65_2d_W10_mw15", "arm": "1", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 10, "H_target": 28, "muw": 0.15, "N": 291,  "kn_sharp": 324500, "kn_spread": 38340,  "dil_W": 0.0000, "f_W": 1.000},
+   {"set": "n65/n65_2d_W10_mw10", "arm": "1", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 10, "H_target": 28, "muw": 1.00, "N": 291,  "kn_sharp": 324500, "kn_spread": 38340,  "dil_W": 0.0000, "f_W": 1.000},
+   {"set": "n65/n65_2d_W28_mw15", "arm": "1", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 28, "H_target": 28, "muw": 0.15, "N": 815,  "kn_sharp": 324500, "kn_spread": 38340,  "dil_W": 0.0395, "f_W": 0.446},
+   {"set": "n65/n65_2d_W28_mw10", "arm": "1", "dim": 2, "Gamma": 2.6, "v": 3.2, "omega": 1.727, "W": 28, "H_target": 28, "muw": 1.00, "N": 815,  "kn_sharp": 324500, "kn_spread": 38340,  "dil_W": 0.0395, "f_W": 0.446},
+   {"set": "n65/n65_2d_W15_H22",  "arm": "2", "dim": 2, "Gamma": 2.4, "v": 2.8, "omega": 1.807, "W": 15, "H_target": 22, "muw": 0.50, "N": 343,  "kn_sharp": 167910, "kn_spread": 19840,  "dil_W": 0.0107, "f_W": 0.804},
+   {"set": "n65/n65_2d_W36_H28",  "arm": "2", "dim": 2, "Gamma": 2.6, "v": 2.4, "omega": 2.303, "W": 36, "H_target": 28, "muw": 0.50, "N": 1048, "kn_sharp": 576890, "kn_spread": 68170,  "dil_W": 0.0321, "f_W": 0.519},
+   {"set": "n65_3d/n65_3d_W14_H20", "arm": "2", "dim": 3, "Gamma": 2.6, "v": 3.0, "omega": 1.843, "W": 14, "H_target": 20, "muw": 0.50, "N": 1603, "kn_sharp": 325160, "kn_spread": 38420, "dil_W": 0.0261, "f_W": 0.587},
+   {"set": "n65_3d/n65_3d_W22_H24", "arm": "2", "dim": 3, "Gamma": 2.8, "v": 2.6, "omega": 2.265, "W": 22, "H_target": 24, "muw": 0.50, "N": 3023, "kn_sharp": 895500, "kn_spread": 105820, "dil_W": 0.0490, "f_W": 0.367}
+  ]
+ },
+ "measure": "analysis/dil_width_muw_blind.py, committed with this file. Uses note 59's per-flight booking (giveback_slow.flights) and rise_clean. Valid pair (dil): sharp classed sharp/between and spread classed spread/between; valid pair (f): valid dil pair with muw > 0 and both E > 0.",
+ "predictions": {
+  "W1": {
+   "claim": "Side-wall friction muw causally clamps spread dilation at both narrow W = 10 and wide W = 28.",
+   "test": "Arm 1 valid dil pairs: mean dil(W10, mw00) >= 0.025 AND mean dil(W10, mw00) - mean dil(W10, mw10) >= 0.020 AND mean dil(W28, mw15) / mean dil(W28, mw10) >= 1.50",
+   "my_bet": "pass, 60%"
+  },
+  "W2": {
+   "claim": "Janssen W/muw scaling dominates over pure geometry W (W=10, muw=0.15 has W/muw = 67 > W=28, muw=1.00 which has W/muw = 28).",
+   "test": "Arm 1 valid dil pairs: mean dil(W10, mw15) > mean dil(W28, mw10)",
+   "my_bet": "pass, 50%"
+  },
+  "W3": {
+   "claim": "The frozen width-aware law M_W (dil_W = c_D v^2 max(0, W - 10)/H) predicts dil on fresh 2D/3D widths (Arm 2) better than W-free M_v, with RMS <= 0.010 and Spearman >= 0.70.",
+   "test": "Arm 2 valid dil pairs: RMS(dil - dil_W) < RMS(dil - dil_v) AND <= 0.010 AND Spearman(dil_W, dil) >= 0.70",
+   "my_bet": "pass, 65%"
+  },
+  "W4": {
+   "claim": "Settings-only f_W = exp(-20.44 dil_W) beats both f_v and constant 0.75 on Arm 2 and reaches <= 0.25 log RMS.",
+   "test": "Arm 2 valid f pairs: RMS(log(f_W/f_obs)) < RMS(log(f_v/f_obs)) AND < RMS(log(0.75/f_obs)) AND <= 0.25",
+   "my_bet": "pass, 65%"
+  },
+  "W5": {
+   "claim": "Fourth blind replication of f = exp(-20.44 dil) across all valid muw > 0 pairs (Arms 1 + 2, including varying muw and W = 10-36).",
+   "test": "All valid f pairs (muw > 0): RMS(log(f_dil/f_obs)) <= 0.20 AND Spearman(dil, log f_obs) <= -0.70",
+   "my_bet": "pass, 75%"
+  }
+ },
+ "consequence_rules": [
+  "If W1 and W2 pass: side-wall friction clamping (W/muw) is causally established as the mechanism behind W_0 and the W scaling.",
+  "If W1 fails (muw barely moves dil at W = 10 or W = 28): side-wall friction clamping is ruled out, and the W dependence is a geometric or bulk-grain effect.",
+  "If W3, W4 and W5 pass: the give-back half of Piece #5 is closed across 2D, 3D, H and W at standard muw = 0.50 as f = exp(-20.44 c_D v^2 max(0, W - 10)/H)."
+ ]
+}
