@@ -1,0 +1,62 @@
+{
+ "note": 68,
+ "title": "Settings-only blind 2D/3D test of X*(Gamma, gap, D) from the pure-gravity delayed-takeoff ballistic fixed point: head-to-head vs Note 47 at low Gamma (1.4-1.5), high Gamma (3.4, where rigid-ball clearance is negative), and 3D null-shift control (Gamma = 2.0)",
+ "written": "2026-12-01, before any run of runs/n68 or runs/n68_3d started",
+ "prior_output_disclosed": [
+  "Note 66 confirmed blind in 2D and 3D that the sharp-to-spread crossover X*(Gamma, gap, D) occurs when the landing impact pulse (approx 2.1 * phi_w) collides with the next takeoff across the clearance window Delta_phi_clear = (phi_0 + 2*pi) - kp (C1 PASS: gap/d shrinks cl_kp by 11.25 deg in 2D and 15.0 deg in 3D at Gamma = 3.2, and 0.0 deg at Gamma = 2.1), flipping cycle-to-cycle gap(k) -> phi_T(k+1) memory from stabilizing (med r = -0.244, lam = +0.164) to destabilizing (med r = +0.443, 90% positive, lam = -0.361; C5 PASS). However, Note 66 used the measured sharp control kp, and its C2 classification tied Note 47 (27/30) because 0 clear runs fell in the disagreement band.",
+  "Inspecting the CM kinematics of Note 66 sharp controls revealed why real beds keep positive clearance even at Gamma >= 3.2 where a rigid ball's landing exceeds phi_0 + 2*pi: at high Gamma, the finite stopping pulse dstop spills past phi_0 = arcsin(1/Gamma), delaying actual detachment to phi_T = max(phi_0, phi_L + dstop - 2*pi). Because the floor is already decelerating at phi_T > phi_0, the bed launches later and slower (v = A*omega*cos(phi_T)), landing earlier at a self-consistent fixed point phi_L < 2*pi.",
+  "Across all 208 existing sharp controls (Notes 47-66, Gamma = 1.5-3.4, 2D and 3D), solving this pure-gravity (g = 1.0, zero early-landing fudge) fixed point with bounded grain-roughness stopping width dstop(gap_rb) = 57.0 + 55.0 / (1 + gap_rb / 2.0) deg predicts cl_kp to RMS = 5.98 deg (less than one 7.5 deg phase bin, 2.48x tighter than Note 47's 94.5/(Gamma - 1) at 14.86 deg) and classifies 891/970 (91.9%) clear repo runs from settings alone without using 1/(Gamma - 1) or pi/4."
+ ],
+ "reasoning": "This note closes the X* half of Piece #5 completely from settings alone by placing blind test runs squarely inside the three disagreement bands between the settings-only ballistic fixed point (phi_w*_FP = cl_FP(Gamma, gap) / 2.1) and Note 47's empirical pi / (4*(Gamma - 1)): (1) Low Gamma = 1.4 and 1.5 (visible flights gap = 1.0 d, 2D): Note 47 diverges as 1/(Gamma - 1) (pw*_47 = 1.963 and 1.571), whereas cl_FP stays finite (173.7 deg and 155.7 deg -> pw*_FP = 1.443 and 1.294), so runs at phi_w = 1.65 (Gamma = 1.4) and 1.43 (Gamma = 1.5) test FP=spread vs Note47=sharp; (2) High Gamma = 3.4 (where naive rigid-ball clearance is negative -6.2 deg) at gap = 0.8 d vs 6.4 d in BOTH 2D and 3D: FP predicts positive clearance shrinking from 45.3 deg (pw*_FP = 0.376) at g08 to 29.5 deg (pw*_FP = 0.245) at g64, splitting Note 47 (pw*_47 = 0.327) in BOTH directions (at g08 phi_w = 0.35 tests FP=sharp vs Note47=spread; at g64 phi_w = 0.285 tests FP=spread vs Note47=sharp); (3) 3D null-shift control at Gamma = 2.0 (gap = 1.0 vs 4.5 d): FP predicts 0.0 deg clearance shift (93.1 vs 93.1 deg) because stopping finishes before phi_0 + 2*pi.",
+ "laws_frozen": {
+  "ballistic_fp": "Pure gravity (g = 1.0) fixed point phi_T = max(phi_0, phi_L(Gamma, phi_T) + dstop(gap_rb) - 2*pi) with dstop(gap_rb) = 57.0 + 55.0 / (1 + gap_rb / 2.0) deg; cl_FP = (phi_0 + 2*pi) - phi_L; phi_w*_FP = radians(cl_FP) / 2.1.",
+  "competitor_n47": "phi_w*_47 = pi / (4 * (Gamma - 1)); implied clearance 2.1 * phi_w*_47 = 94.50 / (Gamma - 1) deg.",
+  "rise_measure": "rise_clean (backward walk from floor-load peak kp to flr <= 0.5 of cycle mean) and return_map.landing_class (<=7 sharp, 8-10 between, >=11 spread).",
+  "code": "analysis/xstar_ballistic_fp_blind.py -> results/xstar_ballistic_fp_blind.json"
+ },
+ "runs": {
+  "design": "52 fresh runs across 8 ladders (2 seeds 91, 92 each). mu = 0.5, muw = 0.5, e = ew = 0.8. 2D: W = 20, cycles = 120, avg_from = 40, pstrobe_every = 1. 3D: W = 16, Ly = 5 (periodic y), cycles = 100, avg_from = 40, pstrobe_every = 1.",
+  "ladders": [
+   {"ladder": "n68/n68_2d_G14_g10",    "arm": "lowG",   "dim": 2, "Gamma": 1.4, "gap_target": 1.00, "omega": 0.740, "W": 20, "H_target": 32, "N": 666,  "cl_FP": 173.7, "pw_FP": 1.443, "pw_47": 1.963, "levels": [{"tag": "p060", "pw": 0.60,  "kn": 15739,   "ctrl": true},  {"tag": "p120", "pw": 1.20,  "kn": 3935,   "ctrl": false}, {"tag": "p165", "pw": 1.65,  "kn": 2081,   "ctrl": false}, {"tag": "p220", "pw": 2.20,  "kn": 1171,   "ctrl": false}]},
+   {"ladder": "n68/n68_2d_G15_g10",    "arm": "lowG",   "dim": 2, "Gamma": 1.5, "gap_target": 1.00, "omega": 0.899, "W": 20, "H_target": 32, "N": 666,  "cl_FP": 155.7, "pw_FP": 1.294, "pw_47": 1.571, "levels": [{"tag": "p055", "pw": 0.55,  "kn": 27634,   "ctrl": true},  {"tag": "p110", "pw": 1.10,  "kn": 6909,   "ctrl": false}, {"tag": "p143", "pw": 1.43,  "kn": 4088,   "ctrl": false}, {"tag": "p185", "pw": 1.85,  "kn": 2442,   "ctrl": false}]},
+   {"ladder": "n68/n68_2d_G34_g08",    "arm": "highG",  "dim": 2, "Gamma": 3.4, "gap_target": 0.80, "omega": 3.383, "W": 20, "H_target": 18, "N": 374,  "cl_FP":  45.3, "pw_FP": 0.376, "pw_47": 0.327, "levels": [{"tag": "p015", "pw": 0.15,  "kn": 1666419, "ctrl": true},  {"tag": "p285", "pw": 0.285, "kn": 461612, "ctrl": false}, {"tag": "p035", "pw": 0.35,  "kn": 306077, "ctrl": false}, {"tag": "p045", "pw": 0.45,  "kn": 185158, "ctrl": false}]},
+   {"ladder": "n68/n68_2d_G34_g64",    "arm": "highG",  "dim": 2, "Gamma": 3.4, "gap_target": 6.40, "omega": 1.196, "W": 20, "H_target": 18, "N": 374,  "cl_FP":  29.5, "pw_FP": 0.245, "pw_47": 0.327, "levels": [{"tag": "p015", "pw": 0.15,  "kn": 208302,  "ctrl": true},  {"tag": "p021", "pw": 0.21,  "kn": 106277, "ctrl": false}, {"tag": "p285", "pw": 0.285, "kn": 57701,  "ctrl": false}, {"tag": "p035", "pw": 0.35,  "kn": 38260,  "ctrl": false}]},
+   {"ladder": "n68_3d/n68_3d_G34_g08", "arm": "highG",  "dim": 3, "Gamma": 3.4, "gap_target": 0.80, "omega": 3.383, "W": 16, "H_target": 16, "N": 1466, "cl_FP":  45.3, "pw_FP": 0.376, "pw_47": 0.327, "levels": [{"tag": "p015", "pw": 0.15,  "kn": 2271268, "ctrl": true},  {"tag": "p285", "pw": 0.285, "kn": 629160, "ctrl": false}, {"tag": "p035", "pw": 0.35,  "kn": 417172, "ctrl": false}, {"tag": "p045", "pw": 0.45,  "kn": 252363, "ctrl": false}]},
+   {"ladder": "n68_3d/n68_3d_G34_g64", "arm": "highG",  "dim": 3, "Gamma": 3.4, "gap_target": 6.40, "omega": 1.196, "W": 16, "H_target": 16, "N": 1466, "cl_FP":  29.5, "pw_FP": 0.245, "pw_47": 0.327, "levels": [{"tag": "p015", "pw": 0.15,  "kn": 283908,  "ctrl": true},  {"tag": "p021", "pw": 0.21,  "kn": 144851, "ctrl": false}, {"tag": "p285", "pw": 0.285, "kn": 78645,  "ctrl": false}, {"tag": "p035", "pw": 0.35,  "kn": 52146,  "ctrl": false}]},
+   {"ladder": "n68_3d/n68_3d_G20_g10", "arm": "null3d", "dim": 3, "Gamma": 2.0, "gap_target": 1.00, "omega": 1.591, "W": 16, "H_target": 16, "N": 1466, "cl_FP":  93.1, "pw_FP": 0.774, "pw_47": 0.785, "levels": [{"tag": "p028", "pw": 0.28,  "kn": 144163,  "ctrl": true}]},
+   {"ladder": "n68_3d/n68_3d_G20_g45", "arm": "null3d", "dim": 3, "Gamma": 2.0, "gap_target": 4.50, "omega": 0.750, "W": 16, "H_target": 16, "N": 1466, "cl_FP":  93.1, "pw_FP": 0.774, "pw_47": 0.785, "levels": [{"tag": "p028", "pw": 0.28,  "kn": 32036,   "ctrl": true}]}
+  ]
+ },
+ "measure": "analysis/xstar_ballistic_fp_blind.py, committed with this file. Uses rise_clean and return_map.landing_class for sharp/spread classification, plus Note 66's gap(k) -> phi_T(k+1) return-map correlation r_gT and composite slope lam_g.",
+ "predictions": {
+  "B1": {
+   "claim": "Settings-only cl_FP predicts sharp-control clearance cl_kp across Gamma = 1.4-3.4 in 2D and 3D to RMS <= 10.0 deg (beating Note 47), AND at Gamma = 3.4 (where rigid-ball clearance is -6.2 deg) real beds keep cl_kp >= 25 deg and shrink by >= 7.5 deg from g08 to g64 in both 2D and 3D.",
+   "test": "All 16 sharp control runs: RMS(cl_FP - cl_kp) <= 10.0 deg AND < RMS(cl_47 - cl_kp); AND mean cl_kp(2d G34 g08) >= 25, mean cl_kp(3d G34 g08) >= 25, cl(2d G34 g08) - cl(2d G34 g64) >= 7.5 deg, cl(3d G34 g08) - cl(3d G34 g64) >= 7.5 deg",
+   "my_bet": "pass, 75%"
+  },
+  "B2": {
+   "claim": "In 3D at Gamma = 2.0, raising gap 4.5x leaves sharp clearance unchanged (|Delta cl_kp| <= 7.5 deg and smaller than 3D Gamma = 3.4 shrinkage), confirming the gap shift turns ON only when stopping spills past takeoff.",
+   "test": "|mean cl_kp(3d G20 g10) - mean cl_kp(3d G20 g45)| <= 7.5 deg AND < (mean cl_kp(3d G34 g08) - mean cl_kp(3d G34 g64))",
+   "my_bet": "pass, 80%"
+  },
+  "B3": {
+   "claim": "Settings-only phi_w > phi_w*_FP(Gamma, gap) classifies all non-control clear runs across Gamma = 1.4-3.4 (2D & 3D) with >= 80% accuracy AND strictly beats Note 47 (pi/(4(Gamma - 1))).",
+   "test": "All non-control clear runs (cls in {sharp, spread}): acc_FP >= 0.80 AND acc_FP > acc_47",
+   "my_bet": "pass, 70%"
+  },
+  "B4": {
+   "claim": "On clear runs where FP and Note 47 strictly disagree (across low Gamma, high-Gamma g08, and high-Gamma g64), FP wins strictly more runs than Note 47 and reaches >= 65%.",
+   "test": "All clear runs with pred_FP != pred_47: n_dis >= 4 AND n_FP_wins > n_47_wins AND (n_FP_wins / n_dis) >= 0.65",
+   "my_bet": "pass, 65%"
+  },
+  "B5": {
+   "claim": "Second blind replication of the gap(k) -> phi_T(k+1) memory flip across Gamma = 1.4-3.4 (2D & 3D).",
+   "test": "All clear runs with n_flights >= 15: sharp median r_gT <= 0.15 AND median lam_g >= -0.10; spread median r_gT >= 0.25 AND frac(r_gT > 0) >= 0.70 AND median lam_g <= -0.15",
+   "my_bet": "pass, 70%"
+  }
+ },
+ "consequence_rules": [
+  "If B1-B4 pass: the X* half of Piece #5 is closed completely from settings alone by pure-gravity delayed-takeoff ballistics (zero 1/(Gamma - 1), zero pi/4), outperforming Note 47 in both the low-Gamma and high-Gamma gap regimes.",
+  "Together with Note 67's unified Janssen law for f, passing B1-B5 closes Piece #5 end to end from settings alone."
+ ]
+}
