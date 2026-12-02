@@ -40,7 +40,7 @@ static CList *cold, *cnew;
 /* parameters */
 static double W = 40, Gam = 3.0, om = 2.0, mu = 0.5, muw = 0.5, e_pp = 0.8, e_w = 0.8;
 static double kn = 2e4, ktr = 2.0 / 7.0, polyd = 0.1, g = 1.0;
-static int periodic = 0, has_intr = 0;
+static int periodic = 0, has_intr = 0, hertz = 0;
 static double D_intr = 0, rho_intr = 1.0, y_intr0 = -1;
 static double wall_tilt = 0.0; /* walls lean outward by angle (rad) if >0: x_left = -tan*y */
 static double Hbin = 1.0;      /* height bin size */
@@ -115,9 +115,47 @@ static void store_xi(int i, int j, double xi) {
 /* generic contact: particle i with body j (j>=0 particle, j<0 wall) */
 /* nx,ny: unit normal pointing from j to i; ov: overlap; rj: radius of j (0 for wall)
  * vjx,vjy,wj: velocity/spin of j. meff: reduced mass. returns force on i components & tangential */
+static void contact_hertz(int i, int jid, double nxn, double nyn, double ov, double rj, double vjx,
+                          double vjy, double wj, double meff, double muc, double ec, double *Fx,
+                          double *Fy, double *Ft_out, double *Fn_out, int *slid) {
+    double tx = -nyn, ty = nxn;
+    double dvx = vx[i] - vjx, dvy = vy[i] - vjy;
+    double vn = -(dvx * nxn + dvy * nyn); /* approach speed >0 */
+    double vt = dvx * tx + dvy * ty - (w[i] * r[i] + wj * rj);
+    double bfac;
+    if (ec == e_pp) bfac = bfac_pp; else if (ec == e_w) bfac = bfac_w; else {
+        double le = log(ec); bfac = -le / sqrt(M_PI * M_PI + le * le);
+    }
+    double Reff = (rj > 0.0) ? (r[i] * rj / (r[i] + rj)) : r[i];
+    double kn_h = kn * sqrt(Reff * ov);
+    double Sn = 1.5 * kn_h;
+    double gn = 2.0 * sqrt(5.0 / 6.0) * bfac * sqrt(Sn * meff);
+    double Fn = kn_h * ov + gn * vn;
+    if (Fn < 0) Fn = 0;
+    double kt = ktr * Sn;
+    double xi = find_xi(i, jid) + vt * dt;
+    double Ft = -kt * xi;
+    double Fmax = muc * Fn;
+    *slid = 0;
+    if (fabs(Ft) > Fmax) {
+        Ft = (Ft > 0 ? Fmax : -Fmax);
+        xi = (kt > 1e-12) ? (-Ft / kt) : 0.0;
+        *slid = 1;
+    }
+    store_xi(i, jid, xi);
+    *Fx = Fn * nxn + Ft * tx;
+    *Fy = Fn * nyn + Ft * ty;
+    *Ft_out = Ft;
+    *Fn_out = Fn;
+}
+
 static inline void contact(int i, int jid, double nxn, double nyn, double ov, double rj, double vjx,
                            double vjy, double wj, double meff, double muc, double ec, double *Fx,
                            double *Fy, double *Ft_out, double *Fn_out, int *slid) {
+    if (__builtin_expect(hertz, 0)) {
+        contact_hertz(i, jid, nxn, nyn, ov, rj, vjx, vjy, wj, meff, muc, ec, Fx, Fy, Ft_out, Fn_out, slid);
+        return;
+    }
     double tx = -nyn, ty = nxn;
     double dvx = vx[i] - vjx, dvy = vy[i] - vjy;
     double vn = -(dvx * nxn + dvy * nyn); /* approach speed >0 */
@@ -359,6 +397,7 @@ static void usage_set(const char *kv) {
     P("tilt", wall_tilt) P("Hbin", Hbin) P("wph1", wph1) P("wph2", wph2) P("muf", mu_floor) P("ef", e_floor) P("tcdiv", tcdiv) P("Ifac", Ifac) P("top_mult", top_mult) P("rwall", rwall) P("drop", drop_h)
 #undef P
     if (!strcmp(k, "periodic")) { periodic = (int)v; return; }
+    if (!strcmp(k, "hertz")) { hertz = (int)v; return; }
     if (!strcmp(k, "rough")) { rough_floor = v; return; }
 }
 
@@ -436,13 +475,21 @@ int main(int argc, char **argv) {
     A = Gam * g / (om * om);
     T = 2 * M_PI / om;
     /* time step from smallest pair */
-    double mmin = 1e9;
-    for (int i = 0; i < N; i++) if (m[i] < mmin) mmin = m[i];
+    double mmin = 1e9, rmin = 1e9;
+    for (int i = 0; i < N; i++) { if (m[i] < mmin) mmin = m[i]; if (r[i] < rmin) rmin = r[i]; }
     double meff = 0.5 * mmin;
     double le = log(e_pp < e_w ? e_pp : e_w);
-    double om0 = sqrt(kn / meff);
     double bf = -le / sqrt(M_PI * M_PI + le * le);
-    double tc = M_PI / (om0 * sqrt(1 - bf * bf));
+    double tc;
+    if (!hertz) {
+        double om0 = sqrt(kn / meff);
+        tc = M_PI / (om0 * sqrt(1 - bf * bf));
+    } else {
+        double v_char = 3.0 * (Gam > 0 ? Gam / om : 0.0) + (drop_h > 0 ? sqrt(2.0 * g * drop_h) : 0.0);
+        if (v_char < 5.0) v_char = 5.0;
+        double Reff_min = 0.5 * rmin;
+        tc = 2.943 * pow(5.0 * meff / (4.0 * kn * sqrt(Reff_min)), 0.4) * pow(v_char, -0.2);
+    }
     int spc = (int)ceil(T / (tc / tcdiv)); /* steps per cycle */
     if (spc % NPH) spc += NPH - spc % NPH;
     dt = T / spc;
@@ -467,6 +514,7 @@ int main(int argc, char **argv) {
             N, Nsmall, W, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, D_intr, rho_intr,
             periodic, wall_tilt, dt, spc, ncyc, avg_from, seed, Hbin, NPH, NYB, wph1, wph2, mu_floor, e_floor, rwall, Ifac);
     if (pnph != NPH) fprintf(fm, "pnph %d\n", pnph);                /* only when set: default meta unchanged */
+    if (hertz) fprintf(fm, "hertz %d\n", hertz);
     if (top_mult != 1.0) {
         fprintf(fm, "top_mult %g\n", top_mult);
         int ntop = (int)W; if (ntop > N / 2) ntop = N / 2;

@@ -45,6 +45,7 @@ static double kn = 5e5, ktr = 2.0 / 7.0, polyd = 0.1, g = 1.0, Hbin = 1.0, tcdiv
 static double e_floor = -1, mu_floor = -1;
 static double drop_h = 0;   /* > 0: after settling, lift every grain by drop_h (drop test; use with Gamma=0) */
 static double Rc = 0;   /* > 0: cylinder of radius Rc (axis at x = y = Rc) instead of the slab; no periodic depth */
+static int hertz = 0;   /* 1: Hertz-Mindlin nonlinear contact (default 0: linear spring-dashpot) */
 
 static int ncx, ncy, ncz, *head, *nxt;
 static double csz, cszy;
@@ -77,8 +78,52 @@ static void store_xi(int i, int j, const double *xi) {
 /* contact of particle i with body jid (>= 0 particle, < 0 wall). n: unit normal from j to i;
    ov: overlap; rj: radius of j (0 for a wall); vj, wj: velocity and spin of j.
    Returns the force on i in F, the normal force, and whether the contact slides. */
+static void contact_hertz(int i, int jid, const double *n, double ov, double rj, const double *vj, const double *wj,
+                          double meff, double muc, double ec, double *F, double *Fn_out, double *Ftz_out, int *slid) {
+    double wi[3] = {wx[i], wy[i], wz[i]};
+    double ci[3] = {wi[1] * n[2] - wi[2] * n[1], wi[2] * n[0] - wi[0] * n[2], wi[0] * n[1] - wi[1] * n[0]};
+    double cj[3] = {wj[1] * n[2] - wj[2] * n[1], wj[2] * n[0] - wj[0] * n[2], wj[0] * n[1] - wj[1] * n[0]};
+    double dv[3] = {vx[i] - vj[0] - r[i] * ci[0] - rj * cj[0], vy[i] - vj[1] - r[i] * ci[1] - rj * cj[1],
+                    vz[i] - vj[2] - r[i] * ci[2] - rj * cj[2]};
+    double vn = dv[0] * n[0] + dv[1] * n[1] + dv[2] * n[2];   /* < 0 approaching */
+    double vt[3] = {dv[0] - vn * n[0], dv[1] - vn * n[1], dv[2] - vn * n[2]};
+    double bfac = (ec == e_pp) ? bfac_pp : (ec == e_w) ? bfac_w : -log(ec) / sqrt(M_PI * M_PI + log(ec) * log(ec));
+    double Reff = (rj > 0.0) ? (r[i] * rj / (r[i] + rj)) : r[i];
+    double kn_h = kn * sqrt(Reff * ov);
+    double Sn = 1.5 * kn_h;
+    double gn = 2.0 * sqrt(5.0 / 6.0) * bfac * sqrt(Sn * meff);
+    double Fn = kn_h * ov - gn * vn;
+    if (Fn < 0) Fn = 0;
+    const double *x0 = find_xi(i, jid);
+    double xn = x0[0] * n[0] + x0[1] * n[1] + x0[2] * n[2];
+    double xi[3] = {x0[0] - xn * n[0] + vt[0] * dt, x0[1] - xn * n[1] + vt[1] * dt, x0[2] - xn * n[2] + vt[2] * dt};
+    double kt = ktr * Sn, Ft[3] = {-kt * xi[0], -kt * xi[1], -kt * xi[2]};
+    double ft = sqrt(Ft[0] * Ft[0] + Ft[1] * Ft[1] + Ft[2] * Ft[2]), Fmax = muc * Fn;
+    *slid = 0;
+    if (ft > Fmax) {
+        double s = ft > 0 ? Fmax / ft : 0;
+        for (int k = 0; k < 3; k++) { Ft[k] *= s; xi[k] = (kt > 1e-12) ? (-Ft[k] / kt) : 0.0; }
+        *slid = 1;
+    }
+    store_xi(i, jid, xi);
+    for (int k = 0; k < 3; k++) F[k] = Fn * n[k] + Ft[k];
+    *Fn_out = Fn; *Ftz_out = Ft[2];
+    tx[i] += -r[i] * (n[1] * Ft[2] - n[2] * Ft[1]);
+    ty[i] += -r[i] * (n[2] * Ft[0] - n[0] * Ft[2]);
+    tz[i] += -r[i] * (n[0] * Ft[1] - n[1] * Ft[0]);
+    if (jid >= 0) {
+        tx[jid] += -rj * (n[1] * Ft[2] - n[2] * Ft[1]);
+        ty[jid] += -rj * (n[2] * Ft[0] - n[0] * Ft[2]);
+        tz[jid] += -rj * (n[0] * Ft[1] - n[1] * Ft[0]);
+    }
+}
+
 static void contact(int i, int jid, const double *n, double ov, double rj, const double *vj, const double *wj,
                     double meff, double muc, double ec, double *F, double *Fn_out, double *Ftz_out, int *slid) {
+    if (__builtin_expect(hertz, 0)) {
+        contact_hertz(i, jid, n, ov, rj, vj, wj, meff, muc, ec, F, Fn_out, Ftz_out, slid);
+        return;
+    }
     double wi[3] = {wx[i], wy[i], wz[i]};
     /* velocity of i's surface at the contact minus j's: v_i - v_j - r_i (w_i x n) - r_j (w_j x n) */
     double ci[3] = {wi[1] * n[2] - wi[2] * n[1], wi[2] * n[0] - wi[0] * n[2], wi[0] * n[1] - wi[1] * n[0]};
@@ -266,6 +311,7 @@ static void set_param(const char *kv) {
     P("W", W) P("Ly", Ly) P("Gamma", Gam) P("omega", om) P("mu", mu) P("muw", muw) P("e", e_pp) P("ew", e_w)
     P("R", Rc) P("kn", kn) P("polyd", polyd) P("Hbin", Hbin) P("tcdiv", tcdiv) P("muf", mu_floor) P("ef", e_floor) P("drop", drop_h)
 #undef P
+    if (!strcmp(k, "hertz")) { hertz = (int)v; return; }
 }
 
 static void pframe(FILE *f, float *buf, float t) {      /* one .pstrobe frame, coordinates as in .strobe */
@@ -318,10 +364,19 @@ int main(int argc, char **argv) {
         i++;
     }
     A = Gam * g / (om * om); T = 2 * M_PI / om;
-    double mmin = 1e9;
-    for (int i = 0; i < N; i++) if (m[i] < mmin) mmin = m[i];
+    double mmin = 1e9, rmin = 1e9;
+    for (int i = 0; i < N; i++) { if (m[i] < mmin) mmin = m[i]; if (r[i] < rmin) rmin = r[i]; }
+    double meff = 0.5 * mmin;
     double le = log(e_pp < e_w ? e_pp : e_w), bf = -le / sqrt(M_PI * M_PI + le * le);
-    double tc = M_PI / (sqrt(kn / (0.5 * mmin)) * sqrt(1 - bf * bf));
+    double tc;
+    if (!hertz) {
+        tc = M_PI / (sqrt(kn / meff) * sqrt(1 - bf * bf));
+    } else {
+        double v_char = 3.0 * (Gam > 0 ? Gam / om : 0.0) + (drop_h > 0 ? sqrt(2.0 * g * drop_h) : 0.0);
+        if (v_char < 5.0) v_char = 5.0;
+        double Reff_min = 0.5 * rmin;
+        tc = 2.943 * pow(5.0 * meff / (4.0 * kn * sqrt(Reff_min)), 0.4) * pow(v_char, -0.2);
+    }
     int spc = (int)ceil(T / (tc / tcdiv));
     if (spc % NPH) spc += NPH - spc % NPH;
     dt = T / spc;
@@ -345,6 +400,7 @@ int main(int argc, char **argv) {
             N, N, W, Ly, Gam, om, A, T, mu, muw, e_pp, e_w, kn, ktr, polyd, dt, spc, ncyc, avg_from, seed, Hbin,
             NPH, NYB, mu_floor, e_floor, mass, Rc);
     if (drop_h > 0) fprintf(fm, "drop %g\n", drop_h);           /* only when set: default meta unchanged */
+    if (hertz) fprintf(fm, "hertz %d\n", hertz);
     fprintf(fm, "radii");
     for (int i = 0; i < N; i++) fprintf(fm, " %.6f", r[i]);
     fprintf(fm, "\n"); fclose(fm);
