@@ -15,17 +15,17 @@ Net downward wall drift per cycle splits into flight lag $L$ built during ascent
 
 | Benchmark | Metric | Law v8 (fitted) | Law v9 (frozen) | Law v9+ (refined) |
 |---|---|---:|---:|---:|
-| Full 139-run 2D/3D corpus | Drift RMS (median) | ×1.319 (1.00) | ×1.320 (1.00) | **×1.298 (0.98)** |
-| 3D cylinders (`n = 8`) | Drift RMS | ×1.377 | ×1.360 | **×1.252** |
-| Blind `blind6` (`n = 9`, Note 28) | Drift RMS | ×1.250 | **×1.121** | ×1.146 |
-| Blind soft linear beds (`n = 12`, Note 72) | Drift RMS | ×2.210 | ×1.711 | **×1.299** |
-| Blind Hertz–Mindlin at `k_ov` (`n = 16`, Note 73) | Drift / Lag RMS (`X*`) | ×1.656 | **×1.366 / ×1.191 (13/13)** | **×1.366 / ×1.191 (13/13)** |
-| Blind restitution sweep `e ∈ [0.50, 0.95]` (`n = 12`, Note 73) | Drift RMS | — | **×1.146** | **×1.146** |
-| Blind 3D spread beds (`n = 4`, Note 75) | `dil` / Drift RMS | — | 0.031 / ×2.575 | **0.016 / ×1.086** |
-| Blind low-`μ` grains (`μ ≤ 0.20`, `n = 6`, Note 75) | Give-back RMSE | — | 0.166 | **0.086** |
-| Yamada & Katsuragi (2014) (zero tuning) | Full-grid RMS | ×3.78 | **×2.12** | ×2.12 |
+| Retrospective 139-run 2D/3D archive | Drift RMS (median) | ×1.319 (1.00) | ×1.320 (1.00) | ×1.298 (0.98) |
+| Retrospective 3D cylinders (`n = 8`) | Drift RMS | ×1.377 | ×1.360 | ×1.252 |
+| Held-out `blind6` (`n = 9`, Note 28) | Drift RMS | ×1.250 | ×1.121 | ×1.146 |
+| Blind soft linear beds (`n = 12`, Note 72 Part B; suite `1/6` strict) | Drift RMS | ×2.210 | ×1.711 | ×1.299 |
+| Blind Hertz–Mindlin at `k_ov` (`n = 16`, Note 73; suite `3/6` strict) | Drift / Lag RMS (`X*`) | ×1.656 | ×1.366 / ×1.191 (13/13) | ×1.366 / ×1.191 (13/13) |
+| Blind restitution sweep `e ∈ [0.50, 0.95]` (`n = 12`, Note 73) | Drift RMS | — | ×1.146 | ×1.146 |
+| Blind 3D spread beds (`n = 4`, Note 75; suite `2/4` strict) | `dil` / Drift RMS | — | 0.031 / ×2.575 | 0.016 / ×1.086 |
+| Blind low-`μ` grains (`μ ≤ 0.20`, `n = 6`, Note 75) | Give-back RMSE | — | 0.166 | 0.086 |
+| Yamada & Katsuragi (2014) (zero tuning) | Full-grid RMS | ×3.78 | ×2.12 | ×2.12 |
 
-All pre-registered predictions (`results/*_predictions.json`) were committed in git before executing the corresponding simulations; strict pass/fail scores for every blind suite are reported in [paper/main.pdf](paper/main.pdf) (Table III) and [FINDINGS.md](FINDINGS.md).
+All pre-registered predictions (`results/*_predictions.json`) were committed in git before executing the corresponding simulations; strict pass/fail scores for every blind suite (including failed developmental tests such as Note 67 `0/5`) are reported in [paper/main.pdf](paper/main.pdf) (Table III) and [FINDINGS.md](FINDINGS.md).
 
 ## Quick start
 

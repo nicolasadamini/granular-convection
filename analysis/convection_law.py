@@ -26,9 +26,10 @@ grain mass m = 1, time sqrt(d / g)):
      f = exp(-20.44 * dil) and 2D/3D packing-fraction scaling (Notes 62-67, 74, 75).
 
 For Hertz-Mindlin nonlinear contact (hertz=True), the linear stiffness kn is
-replaced by the analytical mid-bed overburden tangent stiffness
+replaced by the effective mid-bed overburden tangent stiffness
     k_ov = 0.75 * kn^(2/3) * H^(1/3)
-with zero refitting (Note 73).
+(analytical kn^(2/3) * H^(1/3) scaling with its 0.75 prefactor calibrated on
+four diagnostic soft-Hertz runs in Note 72 before blind testing in Note 73).
 
 Usage:
   python3 analysis/convection_law.py --dim 3 --Gamma 3.0 --omega 2.0 --H 25 --W 15 --muw 0.5 --kn 5e5
@@ -255,7 +256,7 @@ def giveback_sharp(
 
 
 def k_overburden_hertz(kn_hertz: float, H: float) -> float:
-    """Analytical mid-bed overburden tangent stiffness k_ov = 0.75 * kn^(2/3) * H^(1/3) (Note 73)."""
+    """Effective mid-bed Hertz overburden tangent stiffness 0.75 * kn^(2/3) * H^(1/3) (Notes 72-73)."""
     return float(0.75 * (float(kn_hertz) ** (2.0 / 3.0)) * (float(H) ** (1.0 / 3.0)))
 
 

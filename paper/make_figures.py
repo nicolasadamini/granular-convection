@@ -306,23 +306,24 @@ def make_fig3() -> None:
     ax1.set_xlabel(r"Observed wall drift $D_{\mathrm{obs}}$ ($d$/cycle)")
     ax1.set_ylabel(r"Predicted wall drift $D_{\mathrm{pred}}$ ($d$/cycle)")
     ax1.legend(loc="upper left", bbox_to_anchor=(0.0, 0.89), frameon=True, framealpha=0.94, edgecolor="0.85", fontsize=6.6)
-    ax1.text(0.96, 0.05, "139 corpus: RMS $\\times 1.298$\n(Law v8: $\\times 1.319$)",
+    ax1.text(0.96, 0.05, "139 archive: RMS $\\times 1.298$\n(fitted v8: $\\times 1.319$)",
              transform=ax1.transAxes, ha="right", va="bottom", fontsize=7.1,
              bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.8"))
     ax1.text(0.03, 0.96, "(a)", transform=ax1.transAxes, fontweight="bold", va="top")
 
-    # Panel (b): Blind suite RMS comparison across all unseen tests (lower is better, 1.0 = exact)
+    # Panel (b): Strictly pre-registered out-of-sample blind RMS (ZERO post-hoc bars)
+    # Columns: (label, v8_rms_or_None, v9_rms, prereg_update_rms_or_None)
     suites = [
-        ("Note 28\nblind6 (9)", ps["corpus"]["law_v8_fitted"]["blind6"]["rms"],
-         ps["corpus"]["law_v9_frozen"]["blind6"]["rms"], ps["corpus"]["law_v9_refined"]["blind6"]["rms"]),
+        ("Note 28\nblind6 (9)*", ps["corpus"]["law_v8_fitted"]["blind6"]["rms"],
+         ps["corpus"]["law_v9_frozen"]["blind6"]["rms"], None),
         ("Note 70\nspread (12)", ps["suites"]["note70_v9_blind"]["spread_12_v8"]["rms"],
-         ps["suites"]["note70_v9_blind"]["spread_12_v9"]["rms"], ps["suites"]["note70_v9_blind"]["spread_12_refined_posthoc"]["rms"]),
+         ps["suites"]["note70_v9_blind"]["spread_12_v9"]["rms"], None),
         ("Note 72\nsoft lin (12)", ps["suites"]["note72_soft_lag_blind"]["lin_12_D_v8"]["rms"],
          ps["suites"]["note72_soft_lag_blind"]["lin_12_D_v9"]["rms"], ps["suites"]["note72_soft_lag_blind"]["lin_12_D_cand"]["rms"]),
         ("Note 73\nHertz (16)", ps["suites"]["note73_hertz_and_restitution_blind"]["hertz_all16_D_v8"]["rms"],
-         ps["suites"]["note73_hertz_and_restitution_blind"]["hertz_all16_D_v9"]["rms"], ps["suites"]["note73_hertz_and_restitution_blind"]["hertz_all16_D_v9"]["rms"]),
+         ps["suites"]["note73_hertz_and_restitution_blind"]["hertz_all16_D_v9"]["rms"], None),
         ("Note 73\nrestit. (12)", None,
-         ps["suites"]["note73_hertz_and_restitution_blind"]["restitution_12"]["D_v9"]["rms"], ps["suites"]["note73_hertz_and_restitution_blind"]["restitution_12"]["D_v9"]["rms"]),
+         ps["suites"]["note73_hertz_and_restitution_blind"]["restitution_12"]["D_v9"]["rms"], None),
         ("Note 75\n3D sp. (4)", None,
          ps["suites"]["note75_four_gaps_blind"]["G2_porosity_3d"]["D_v9"]["rms"], ps["suites"]["note75_four_gaps_blind"]["G2_porosity_3d"]["D_ref"]["rms"]),
     ]
@@ -330,20 +331,23 @@ def make_fig3() -> None:
     h = 0.25
     v8s = [s[1] if s[1] is not None else np.nan for s in suites]
     v9s = [s[2] for s in suites]
-    v9p = [s[3] for s in suites]
+    v9p = [s[3] if s[3] is not None else np.nan for s in suites]
 
     ax2.axvline(1.0, color="black", lw=0.8)
     ax2.barh(y + h, [v - 1.0 if np.isfinite(v) else 0 for v in v8s], left=1.0, height=h, color="0.72", label="Law v8 (fitted)")
     ax2.barh(y, [v - 1.0 for v in v9s], left=1.0, height=h, color=C_SKY, label="Law v9 (frozen)")
-    ax2.barh(y - h, [v - 1.0 for v in v9p], left=1.0, height=h, color=C_BLUE, label="Law v9+ (refined)")
-    for i, val in enumerate(v9p):
-        ax2.text(val + 0.04, y[i] - h, f"$\\times${val:.2f}", va="center", ha="left", fontsize=6.8, color=C_BLUE, fontweight="bold")
+    ax2.barh(y - h, [v - 1.0 if np.isfinite(v) else 0 for v in v9p], left=1.0, height=h, color=C_BLUE, label="Pre-reg. refinement")
+    for i, (val_v9, val_p) in enumerate(zip(v9s, v9p)):
+        if np.isfinite(val_p):
+            ax2.text(val_p + 0.04, y[i] - h, f"$\\times${val_p:.2f}", va="center", ha="left", fontsize=6.8, color=C_BLUE, fontweight="bold")
+        else:
+            ax2.text(val_v9 + 0.04, y[i], f"$\\times${val_v9:.2f}", va="center", ha="left", fontsize=6.8, color="#005a8c", fontweight="bold")
     ax2.set_yticks(y)
     ax2.set_yticklabels([s[0] for s in suites], fontsize=7.3)
     ax2.invert_yaxis()
     ax2.set_xlim(1.0, 2.95)
-    ax2.set_xlabel(r"Blind test drift RMS factor (1.0 = exact)")
-    ax2.legend(loc="center right", bbox_to_anchor=(0.99, 0.36), frameon=True, framealpha=0.95, edgecolor="0.85", fontsize=6.9)
+    ax2.set_xlabel(r"Out-of-sample drift RMS factor (1.0 = exact)")
+    ax2.legend(loc="center right", bbox_to_anchor=(0.99, 0.36), frameon=True, framealpha=0.95, edgecolor="0.85", fontsize=6.7)
     ax2.text(0.96, 0.96, "(b)", transform=ax2.transAxes, fontweight="bold", ha="right", va="top")
 
     save_fig(fig, "fig3_corpus_and_blind")
