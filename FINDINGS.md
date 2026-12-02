@@ -217,6 +217,21 @@ predictions committed before any run at `493b638`).** Strict pre-registered scor
   descriptive) confirm that once `k_ov` crosses `X*`, Hertz beds dilate, clamp with `μw` (`0.0885 → 0.0441` in 3D),
   and follow `f = exp(−20.44 dil)` (`0.46 vs 0.46` and `0.60 vs 0.57` in 2D), while `δ^(3/2)` hardening keeps
   3D `rise_clean = 5–6`.
+**Note 73 ran a 28-run pre-registered blind 2D/3D test (`analysis/hertz_kov_and_restitution.py`, predictions
+committed before any run at `6d6395a`) covering Hertz-Mindlin contact with overburden stiffness `k_ov` and a
+restitution sweep `e = 0.50, 0.80, 0.95`.** Strict pre-registered score is `3/6` PASS (`K1`, `R1`, `R2` PASS;
+`K2–K4` FAIL):
+- **Hertz-Mindlin with overburden stiffness `k_ov = 0.75 kn^(2/3) H^(1/3)` (`Part A`, 16 unseen 2D/3D runs, zero
+  refit):** `K1` passes strictly on sharp Hertz beds (`D_v9` RMS `×1.420` vs Law v8 `×1.714`, `L_v9` RMS `×1.162`,
+  `μw`-scaling `4.08×` in 2D and `4.16×` in 3D). Across all 16 Hertz runs (8 sharp + 8 spread), frozen Law v9 at
+  `k_ov` achieves **lag RMS `×1.191`**, **drift RMS `×1.366`** vs Law v8 `×1.656` (spread `×1.308` vs `×1.595`),
+  **`13/13` (100%)** `X*` classification on clear 2D+3D landings, and `dil_J4` RMS `0.0189`. `K2–K4` miss their
+  strict spread bars because Hertzian `δ^(3/2)` contact hardening damps soft-bed dilation (`dil` cut `×1.18` in 2D
+  and `×1.62` in 3D, `f` rises in both; clamped 3D `k3d_sp_mw80` stays at `f = 0.88–1.02`) and suppresses the linear
+  soft-spring `ΔL_sp` boost (so base Law v9 `×1.308` beats `v9 + ΔL_sp` `×1.946` on Hertz).
+- **Restitution invariance (`Part B`, 12 unseen 2D/3D runs at `e = ew = 0.50, 0.80, 0.95`):** both `R1` and `R2`
+  pass strictly; over a 7.7× change in binary energy loss `1 − e²`, mean drift varies by only `×1.24` (2D) and
+  `×1.14` (3D), and frozen Law v9 predicts all 12 runs to **`×1.146` drift RMS** and **`×1.212` lag RMS**.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
