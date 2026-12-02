@@ -14,7 +14,7 @@ from gamma_threshold import rise as gt_rise
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(ROOT, "runs")
 if not os.path.isdir(os.path.join(RUNS, "n62")):
-    RUNS = "/Users/nicolasadamini/Dev/granular-convection/runs"
+    RUNS = os.environ.get("GRANULAR_RUNS", "")
 
 GROUPS = [
     ("fit_51_61", ("xstar51", "xstar51_3d", "spread52", "spread52_3d", "n58", "n58_3d", "n61", "n61_3d")),

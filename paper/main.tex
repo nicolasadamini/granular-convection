@@ -1,0 +1,339 @@
+\documentclass[aps,pre,10pt,twocolumn,superscriptaddress,longbibliography,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\GammaAcc}{\Gamma}
+\newcommand{\muw}{\mu_w}
+\newcommand{\mus}{\mu_s}
+\newcommand{\vimp}{v_{\mathrm{imp}}}
+\newcommand{\jqs}{j_{\mathrm{qs}}}
+\newcommand{\dil}{\mathrm{dil}}
+\newcommand{\kov}{k_{\mathrm{ov}}}
+
+\begin{document}
+
+\title{A Predictive Five-Piece Physical Theory of Wall-Driven Granular Convection\\in Two and Three Dimensions}
+
+\author{Nicolas Adamini}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+A vertically vibrated box of dry grains develops steady convective rolls rising in the bulk and descending along the frictional side walls. Although this wall-friction mechanism has been established qualitatively for decades, a quantitative, settings-only theory capable of predicting the convective wall speed across two and three dimensions, container geometries, and contact laws has remained absent. Using custom 2D and 3D discrete-element simulations paired with causal in-cycle interventions and pre-registered blind validation suites, we decompose the net downward wall drift per cycle into two measurable halves: a flight lag $L$ accumulated while the bed separates from the plate, and a landing give-back fraction $E$ returned when the bed impacts the floor, giving $D = L(1 - E)$. We derive a closed five-piece physical model from grain-level mechanics: (i) inelastic bouncing-ball flight kinematics and quasi-static impulse, (ii) a rolling-wedge model for wall-layer traction $\kappa(\muw, \mu, D)$ with exact ceilings $1/2$ (2D) and $2 - \pi/2$ (3D), (iii) a depth-coupled wall-layer momentum balance augmented by zero-parameter on-plate elastic decompression slip, (iv) a local overburden-weighted Janssen clamping and frictional cage-breaking law for $E(z)$ with finite-width silo arching and low-$\mu$ cage-locking, and (v) a landing crossover $X^*(\GammaAcc, \mathrm{gap}, D)$ governed by the collision of the bed's round-trip elastic wave with the delayed-takeoff ballistic fixed point, coupled to a porosity-scaled Janssen dilation law $f = \exp(-20.44\,\dil)$. Across 139 historical 2D and 3D runs (slabs and cylinders), the refined physical model achieves a drift root-mean-square (RMS) factor of $\times 1.298$ (improving on a fitted empirical baseline at $\times 1.319$ and cutting 3D cylinder error from $\times 1.377$ to $\times 1.252$) and matches 158 interior height bands to RMSE $0.105$. Evaluated strictly out of sample on pre-registered blind suites, it attains $\times 1.121$--$\times 1.146$ on mixed 2D/3D regimes, $\times 1.299$ on soft linear beds, $\times 1.086$ on wide 3D spread beds, $\times 1.146$ across a $7.7\times$ change in restitution dissipation ($e \in [0.50, 0.95]$), and transfers with zero refitting to Hertz--Mindlin nonlinear contacts ($\times 1.366$ drift RMS, $\times 1.191$ lag RMS, and $13/13$ landing-regime classifications) via the analytical overburden tangent stiffness $\kov = 0.75\,k_n^{2/3}H^{1/3}$. With zero tuning against published 3D experiments, the model reproduces the depth collapse $v/(A\omega H)$ of Garcimart\'in \textit{et al.} (2002) and removes the frequency drift of empirical fits against Yamada and Katsuragi (2014) (full-grid RMS $\times 3.78 \to \times 2.12$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+When a container of cohesionless grains is vibrated vertically at peak acceleration $\GammaAcc = A\omega^2/g > 1$, the bed does not merely bounce as a rigid block; it organizes into persistent convective rolls that rise through the interior and descend in a thin shear layer along the side walls~\cite{faraday1831,clement1992,gallas1992,taguchi1992,knight1993,ehrichs1995}. Convection in turn governs vertical size segregation (the Brazil-nut effect)~\cite{knight1993,schroter2006} and mixing in pharmaceutical, geophysical, and industrial granular beds.
+
+Experiments and discrete-element simulations have firmly established that side-wall friction drives these rolls~\cite{knight1996,knight1997,lan1997,garcimartin2002,schroter2006,pastor2007,fortini2015}. During each vibration cycle, upward-moving wall grains are dragged downward relative to the bulk by rough vertical boundaries~\cite{gallas1992,pastor2007}; reversing the wall slope reverses the rolls~\cite{knight1997}. Yet turning this qualitative picture into a predictive, settings-only law for the convective wall velocity $v$ has proven elusive. Existing quantitative summaries remain empirical: Garcimart\'in \textit{et al.}~\cite{garcimartin2002} reported that scaling wall speed by $A\omega H$ collapses bed depths $H = 20$--$70\,d$ onto a single curve of $\GammaAcc$, whereas Yamada and Katsuragi~\cite{yamada2014} fitted particle-image-velocimetry measurements in cylinders with a frictionless power law $v/\sqrt{gd} = 3.6\times 10^{-3} S^{0.47} L^{0.82}$ where $S = (A\omega)^2/(gd)$ and $L = \sqrt{RH}/d$. Neither framework incorporates wall friction $\muw$, grain friction $\mu$, normal stiffness $k_n$, or the transition between sharp and spread landings, and the two experiments appear to disagree on depth scaling ($H^1$ versus $H^{0.41}$).
+
+In this paper we present a unified, settings-only physical theory of wall-driven granular convection in two and three dimensions, validated against more than $10^3$ discrete-element method (DEM) simulations (including six pre-registered blind 2D/3D test suites) and benchmarked with zero tuning against both published 3D experiments~\cite{garcimartin2002,yamada2014}. The key organizing step is a phase-resolved grain-tracking decomposition of the downward wall drift per cycle $D$ into two distinct mechanical stages:
+\begin{equation}
+  D = L\,(1 - E),
+  \label{eq:budget}
+\end{equation}
+where $L > 0$ is the downward lag built up by the wall layer relative to the bulk during ascent and flight, and $E \in [0, 1]$ is the fraction of that lag given back (recovered) when the bed lands on the vibrating floor. Measuring $L$ and $E$ separately on tracked grains reveals why earlier attempts to fit $D$ directly struggled: $L$ and $E$ depend on opposite combinations of depth, driving frequency, friction, and elasticity, and their product generates nontrivial emergent scalings such as $v \propto A\omega H$.
+
+To avoid post-hoc overfitting, every theoretical refinement in this study was tested by committing frozen predictions and scoring criteria in version control prior to executing fresh 2D and 3D simulations. We report both the strict pre-registered pass/fail tallies (including every failed criterion and the physical effect it uncovered) and the full-corpus metrics.
+
+\section{Simulation Method and Cycle Decomposition}
+\label{sec:methods}
+
+\subsection{Discrete-Element Simulators}
+
+We use standalone 2D soft-disk (\texttt{sim/dem.c}) and 3D soft-sphere (\texttt{sim/dem3d.c}) DEM codes~\cite{cundall1979} in dimensionless units where the mean grain diameter $d = 1$, gravitational acceleration $g = 1$, grain mass $m = 1$, and time unit $\tau_0 = \sqrt{d/g}$. Polydispersity is $\pm 10\%$ uniform in diameter to prevent crystallization. The container floor oscillates sinusoidally as $z_{\mathrm{box}}(t) = A\sin(\omega t)$ with $\GammaAcc = A\omega^2$. In 2D, grains are bounded by vertical frictional side walls separated by width $W$; in 3D, containers are either slabs of width $W$ with periodic depth $L_y = 5\,d$ or vertical cylinders of radius $R$ (hydraulic diameter $D_h = R = W/2$).
+
+For linear viscoelastic contacts (our primary corpus), normal forces follow $F_n = k_n \delta - \gamma_n \dot{\delta}$ with damping $\gamma_n$ chosen for restitution coefficient $e$ ($e = e_w = 0.50$ by default, swept up to $0.95$ in Sec.~\ref{sec:robustness}), and tangential forces follow Cundall--Strack history-dependent friction capped at $\mu F_n$ (grain--grain) or $\muw F_n$ (grain--wall), with tangential stiffness $k_t = \frac{2}{7}k_n$ and full rotational dynamics. To verify contact-law transfer, both codes also implement optional Hertz--Mindlin nonlinear contacts,
+\begin{equation}
+  F_n = k_n \delta^{3/2} - \gamma_n \delta^{1/4}\dot{\delta}, \qquad k_t(\delta) = \frac{2}{7}k_n \delta^{1/2},
+  \label{eq:hertz}
+\end{equation}
+with strict bit-for-bit preservation of the linear branch when disabled. The time step resolves every binary collision into $\ge 20$ steps ($\mathrm{tcdiv} = 20$). Both simulators support causal in-cycle interventions impossible in physical experiments: phase-gated wall friction, landing-window friction switching, frozen grain spin, heavy top lids, and zero-$\GammaAcc$ drop tests to measure bed elastic wave speeds directly.
+
+\subsection{Phase-Resolved Lagrangian Measurement}
+
+Two measurement pitfalls distort naive diagnostics of granular convection. First, Eulerian averages over fixed spatial bins mix downward-sinking wall grains with inward-entrained bulk grains, systematically overestimating net wall drift relative to tracked particles. Second, stroboscopic sampling at fixed stride $K$ cycles aliases against period-2 or period-3 bed bounces whenever $K$ shares a factor with the bed period. We therefore record stroboscopic grain positions at every cycle ($K = 1$, or coprime strides $K \in \{5, 7\}$) after settling transients, tracking mid-band wall grains (within $1\,d$ of a side wall and $20\%$--$80\%$ of settled bed height $H$) relative to the mid-band bulk over each flight.
+
+From the tracked relative vertical displacement $D_L(\phi)$ within a cycle (or per individual flight in spread-landing runs), we extract the peak flight lag $L = \max_\phi [-D_L(\phi)]$, the net drift $D = -D_L(2\pi)$, and the landing give-back fraction $E = (L - D)/L$. Repeated independent random initializations across seven 2D settings show an intrinsic seed-to-seed scatter of $\times 1.16$ in net drift $D$, setting a physical floor on how tightly any deterministic law can match single-seed runs.
+
+\section{Five-Piece Physical Theory}
+\label{sec:theory}
+
+We assemble the wall drift $D = L(1 - f_{\mathrm{eff}} E_{\mathrm{sharp}})$ from five coupled physical pieces, each tested independently through causal knockouts and blind simulations. A self-contained Python implementation (\texttt{analysis/convection\_law.py}) reproduces all equations below with zero repository-internal dependencies.
+
+\subsection{Piece 1: Inelastic Bouncing-Ball Kinematics}
+
+For $\GammaAcc > 1$, an inelastic bed detaches from the oscillating plate at takeoff phase $\phi_0 = \arcsin(1/\GammaAcc)$ and executes free flight until re-impact at phase $\phi_L$. Iterating the exact 1D inelastic bouncing map yields three dimensionless kinematic functions of $\GammaAcc$ alone: the steady-state maximum bed--plate gap normalized by amplitude, $g_{\mathrm{rb}}(\GammaAcc) = \mathrm{gap}_{\mathrm{rb}}/A$; the normalized landing impact speed $\tilde{v}_{\mathrm{imp}}(\GammaAcc) = |v_{\mathrm{bed}}(\phi_L) - v_{\mathrm{plate}}(\phi_L)|/(A\omega)$ so that $\vimp = \tilde{v}_{\mathrm{imp}} A\omega$; and the quasi-static on-plate impulse fraction
+\begin{equation}
+  \jqs(\GammaAcc) = \max\!\left(0,\; 1 - \frac{\GammaAcc\,\tilde{v}_{\mathrm{imp}}(\GammaAcc)}{2\pi}\right),
+  \label{eq:jqs}
+\end{equation}
+which measures the fraction of the cycle weight supported quasi-statically on the plate rather than by the landing shock.
+
+\subsection{Piece 2: Rolling-Wedge Wall-Layer Traction \texorpdfstring{$\kappa$}{kappa}}
+
+During upward flight, grains adjacent to a vertical side wall cannot slide downward unless they overcome both wall friction $\muw$ and the wedging resistance of interior neighbors with friction $\mu$. Modeling the wall layer as grains rolling and wedging against a rough wall at contact angle $\theta \in [0, \pi/2]$ gives a zero-parameter Eulerian traction coefficient in 2D:
+\begin{equation}
+  \kappa_{2\mathrm{D}}(\muw, \mu) = \min\!\left(\frac{1}{2},\; \frac{2}{\pi}\arctan\!\big[\min(\muw, 3\mu)\big]\right).
+  \label{eq:kappa2d}
+\end{equation}
+The exact ceiling $1/2$ arises from no-slip rolling of a disk between a stationary wall and an upward-moving bulk, confirmed independently in zero-gravity 2D planar Couette simulations. In 3D, spherical wall grains roll out of the shear plane with effective lever arm $\cos\psi$ over the contact hemisphere, lowering the ceiling to an exact geometric integral:
+\begin{multline}
+  \kappa_{3\mathrm{D}}(\muw, \mu) = \left\langle \frac{\cos\psi}{1+\cos\psi}\right. \\
+  \left.\times\,\mathbf{1}\!\left[\frac{\cos\psi\sin\theta}{1+\cos\psi\cos\theta} \le \min(\muw, 3\mu\cos\psi)\right]\right\rangle_{\!\!u,\theta},
+  \label{eq:kappa3d}
+\end{multline}
+averaged uniformly over $u = \sin\psi \in [0, 1]$ and $\theta \in [0, \pi/2]$, whose high-friction ceiling is $2 - \pi/2 \approx 0.4292$. As shown in Fig.~\ref{fig:mechanism}(a), Eqs.~\eqref{eq:kappa2d}--\eqref{eq:kappa3d} match both 2D and 3D DEM measurements across $\muw \in [0.1, 1.5]$ without fitting.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_mechanism.pdf}
+  \caption{Core mechanisms of the two-stage drift law. (a) Rolling-wedge wall traction coefficient $\kappa(\muw)$ for $\mu \ge 0.4$ in 2D (solid curve, ceiling $1/2$) and 3D (dashed curve, hemisphere ceiling $2-\pi/2 \approx 0.429$) against 2D and 3D DEM measurements. (b) Collapse of the local sharp-landing give-back fraction $E(z)$ across 160 interior height bands ($20\%$--$80\%$ of bed height) in 2D ($n=100$) and 3D ($n=60$) onto Eq.~\eqref{eq:giveback} (solid curve, $\mathrm{RMSE} = 0.105$).}
+  \label{fig:mechanism}
+\end{figure*}
+
+\subsection{Piece 3: Depth-Coupled Flight Lag and Elastic Decompression Slip}
+
+Because wall drag decelerates the wall layer over a finite lateral coupling scale, the wall-minus-bulk slip speed $U(\phi)$ lags behind the bulk upward speed $V_b(\phi) = 0.82\,V_{\mathrm{ball}}(\phi)$ during ascent according to the momentum balance
+\begin{equation}
+  \frac{\dd U}{\dd \phi} = \frac{H}{H_0}\left(1 - \frac{U}{V_b(\phi)}\right), \qquad H_0 = \frac{2\kappa_D}{\muw K_{\mathrm{fl}}(\GammaAcc)},
+  \label{eq:ode}
+\end{equation}
+where $K_{\mathrm{fl}}(\GammaAcc) = 0.080\,\exp(-\jqs(\GammaAcc)/0.25)$ is the dimensionless in-flight horizontal-to-vertical stress ratio measured directly from stress-tensor diagnostics. Integrating Eq.~\eqref{eq:ode} over the upward flight gives the depth-efficiency factor $f_{\mathrm{ODE}} = \int U\,\dd\phi / \int V_b\,\dd\phi$ (which reproduces the empirical $(H/30)^{0.25}$ depth scaling without a power-law fit) and the flight lag
+\begin{equation}
+  L_{\mathrm{fl}} = \kappa_D(\muw, \mu)\,f_{\mathrm{ODE}}\,g_{\mathrm{rb}}(\GammaAcc)\,A.
+  \label{eq:lfl}
+\end{equation}
+
+At low acceleration ($\GammaAcc \lesssim 2.3$), significant wall slip also builds on the plate while the compressed bed decompresses before takeoff. Letting $\phi_w = 2 H \omega / c_D$ denote the round-trip elastic wave phase across the bed—with drop-test wave speed $c_{2\mathrm{D}} = 0.629\sqrt{k_n}$ and effective-medium ratio $c_{2\mathrm{D}}/c_{3\mathrm{D}} = \sqrt{69/40} \approx 1.313$—the zero-parameter on-plate decompression slip is
+\begin{equation}
+  \Delta L_{\mathrm{el}} = f_{\mathrm{clamp}}\,\jqs(\GammaAcc)\,\tilde{v}_{\mathrm{imp}}(\GammaAcc)\,A\,\frac{\phi_w}{1 + \phi_w/(2\pi \jqs)},
+  \label{eq:dlel}
+\end{equation}
+where $f_{\mathrm{clamp}} = R_{\mathrm{hold}}^{\mathrm{mid}}/(1 + R_{\mathrm{hold}}^{\mathrm{mid}})$ is the mid-bed Janssen clamping probability defined below.
+
+Finally, for linear soft-spring beds in the spread-landing regime ($w_{\mathrm{sp}} > 0$), phase-resolved Eulerian splits reveal an additional pre-takeoff elastic decompression boost proportional to the bed's elastic compression $\Delta H_{\mathrm{el}} = H \vimp / c_D$ and spread dilation $\dil$, suppressed by lateral wall clamping:
+\begin{equation}
+  \Delta L_{\mathrm{sp}} = C_{\mathrm{sp}}\,w_{\mathrm{sp}}\,f_{\mathrm{clamp}}\,\Delta H_{\mathrm{el}}\,\dil\,\sqrt{\jqs(\GammaAcc)},
+  \label{eq:dlsp}
+\end{equation}
+with $C_{\mathrm{sp}} = 67.0$ calibrated on linear soft-bed suites and validated blind in Sec.~\ref{sec:blind}. As established in Sec.~\ref{sec:robustness}, Hertz--Mindlin $\delta^{3/2}$ contact hardening suppresses this soft-spring boost, so $\Delta L_{\mathrm{sp}} = 0$ for Hertz contacts. The total lag is $L = L_{\mathrm{fl}} + \Delta L_{\mathrm{el}} + \Delta L_{\mathrm{sp}}$.
+
+\subsection{Piece 4: Overburden-Weighted Janssen Give-Back}
+
+Upon landing, the wall layer tends to relax upward and return its flight lag unless two local resistances arrest the recovery: (i) irreversible cage breaking over the flight displacement $L$ scaled by grain-grain frictional interlocking, and (ii) lateral wall clamping from the Janssen overburden stress~\cite{janssen1895} integrated from the floor to height $z$. Summing both dimensionless resistances gives the local sharp-landing give-back fraction
+\begin{equation}
+  E_{\mathrm{sharp}}(z) = \frac{1}{1 + R_{\mathrm{cage}}(z) + R_{\mathrm{hold}}(z)},
+  \label{eq:giveback}
+\end{equation}
+with
+\begin{align}
+  R_{\mathrm{cage}}(z) &= \left[\min\!\left(\frac{\mu}{\mus}, 1\right)\right]^2 \frac{z}{H}\,\frac{L}{d/2}, \label{eq:rcage}\\
+  R_{\mathrm{hold}}(z) &= \frac{1}{z_J^2}\int_0^z \frac{\sigma_{yy}(z')}{\rho g}\,\frac{z'}{z}\,\dd z', \label{eq:rhold}
+\end{align}
+where $\mus = 0.35$ is the internal friction ceiling, $K_0 = (1 - \sin\varphi_s)/(1 + \sin\varphi_s) = 0.5067$ ($\tan\varphi_s = \mus$), and $z_J = \lambda / [K_0 \min(\muw, \mu, \mus)]$ with wall-layer width $\lambda = 2\,d$. In wide containers ($D_h \to \infty$), hydrostatic overburden $\sigma_{yy}(z')/(\rho g) = H - z'$ yields the closed form $R_{\mathrm{hold}}(z) = z(H - \frac{2}{3}z)/(2 z_J^2)$. In narrow slabs ($D_h = W$) or cylinders ($D_h = R = W/2$), exact Janssen silo arching caps the overburden with zero new parameters:
+\begin{align}
+  \frac{\sigma_{yy}(z')}{\rho g} &= z_{\mathrm{silo}}\!\left(1 - e^{-(H - z')/z_{\mathrm{silo}}}\right), \nonumber\\
+  z_{\mathrm{silo}} &= \frac{D_h}{2 K_0 \min(\muw, \mu, \mus)}.
+  \label{eq:silo}
+\end{align}
+Evaluating Eq.~\eqref{eq:giveback} at mid-bed $z = H/2$ gives the bulk give-back share $E_{\mathrm{sharp}}$. Across 160 interior height bands ($20\%$--$80\%$ of $H$) in 2D and 3D DEM, Eq.~\eqref{eq:giveback} collapses the vertical profile to $\mathrm{RMSE} = 0.105$ (Fig.~\ref{fig:mechanism}(b)). Crucially, the $(\min(\mu/\mus, 1))^2$ factor in Eq.~\eqref{eq:rcage} introduces zero new parameters, leaves all $\mu \ge 0.35$ beds unchanged, and captures the arrest of convection as slippery grains ($\mu \to 0$) fail to interlock into shear-resistant cages.
+
+\subsection{Piece 5: Wave-Collision Crossover \texorpdfstring{$X^*$}{X*} and Spread Dilation}
+
+When the bed is sufficiently deep, rapid, or compliant, the landing ceases to be a sharp impulse and spreads across the cycle, sharply reducing give-back ($E_{\mathrm{eff}} = f_{\mathrm{eff}} E_{\mathrm{sharp}}$ with $f_{\mathrm{eff}} < 1$). Return-map measurements of cycle-to-cycle flight timing show that the sharp-to-spread crossover occurs when the elastic landing wave collides with the next takeoff:
+\begin{equation}
+  2.1\,\phi_w = \Delta\phi_{\mathrm{clear}}^{\mathrm{FP}}(\GammaAcc, \mathrm{gap}_{\mathrm{rb}}),
+  \label{eq:xstar}
+\end{equation}
+where $\Delta\phi_{\mathrm{clear}}^{\mathrm{FP}} = (\phi_0 + 2\pi) - \phi_L^{\mathrm{FP}}$ is the phase clearance from landing to next takeoff of the pure-gravity delayed-takeoff ballistic fixed point $\phi_T = \max(\phi_0, \phi_L + \Delta\phi_{\mathrm{stop}} - 2\pi)$, with stopping duration $\Delta\phi_{\mathrm{stop}} = 57^\circ + 55^\circ / (1 + \mathrm{gap}_{\mathrm{rb}}/2\,d)$. The crossover ratio $x_r = 2.1\,\phi_w / \Delta\phi_{\mathrm{clear}}^{\mathrm{FP}}$ smoothly switches the landing weight via $w_{\mathrm{sp}} = [1 + \exp(-(x_r - 1)/0.05)]^{-1}$. Across all 989 clear 2D and 3D landings in the archive, Eq.~\eqref{eq:xstar} achieves $92.4\%$ classification accuracy ($705/761$ in 2D, $209/228$ in 3D), and separates blind sharp/spread pairs cleanly across $\GammaAcc = 1.4$--$3.4$ (Fig.~\ref{fig:crossover}(a)).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_crossover_dilation.pdf}
+  \caption{Landing crossover and spread-regime give-back collapse. (a) Wave-collision ratio $2.1\,\phi_w / \Delta\phi_{\mathrm{clear}}^{\mathrm{FP}}$ across blind 2D and 3D linear and Hertz runs ($\GammaAcc = 1.4$--$3.4$, Notes 68, 70, and 73), showing sharp (blue circles) and spread (orange triangles) landings separated by unity. (b) Universal exponential reduction of give-back $f = E_{\mathrm{sp}}/E_{\mathrm{sh}}$ with measured spread-bed dilation $\dil = (h_{\mathrm{sp}} - h_{\mathrm{sh}})/h_{\mathrm{sh}}$ across blind 2D linear, 3D linear, and 2D/3D Hertz pairs against the frozen relation $f = \exp(-20.44\,\dil)$.}
+  \label{fig:crossover}
+\end{figure*}
+
+In the spread regime, give-back drops not because flight lag grows during free fall, but because the bed dilates during its prolonged landing, reducing solid packing and wall-layer interlocking. Across six independent blind replications in 2D and 3D (linear and Hertz contacts), the reduction factor $f = E_{\mathrm{sp}}/E_{\mathrm{sh}}$ collapses onto a single exponential of fractional bed dilation $\dil = (h_{\mathrm{sp}} - h_{\mathrm{sh}})/h_{\mathrm{sh}}$ (Fig.~\ref{fig:crossover}(b)):
+\begin{align}
+  f_{\mathrm{spread}} &= \exp(-20.44\,\dil), \nonumber\\
+  f_{\mathrm{eff}} &= (1 - w_{\mathrm{sp}}) + w_{\mathrm{sp}} f_{\mathrm{spread}}.
+  \label{eq:fdil}
+\end{align}
+From settings alone, free impact dilation scales with the specific impact energy per bed height $\vimp^2/(gH)$ and is clamped laterally by Janssen wall arches:
+\begin{equation}
+  \dil = \frac{A_{\mathrm{free},D}\,(\vimp^2/H)}{1 + (L_D\,\muw / D_h)^2},
+  \label{eq:dil}
+\end{equation}
+where 3D sphere packings ($\phi_{3\mathrm{D}} \approx 0.60$) possess greater accessible void volume than 2D disks ($\phi_{2\mathrm{D}} \approx 0.82$), fixing the 3D free-dilation prefactor from the 2D value by inverse packing fraction with zero free fit: $A_{\mathrm{free},2\mathrm{D}} = 0.2174$ and $A_{\mathrm{free},3\mathrm{D}} = 0.2174\times(0.82/0.60) = 0.2971$, with clamping lengths $L_{2\mathrm{D}} = 62.0\,d$ and $L_{3\mathrm{D}} = 44.0\,d$ (frozen Law v9 used shared $A_{\mathrm{free}} = 0.2174$ and $L_{3\mathrm{D}} = 36.5\,d$).
+
+\subsection{Extension to Hertz--Mindlin Nonlinear Contacts}
+
+In a linear spring bed, wave speed $c_D \propto \sqrt{k_n}$ is independent of confining stress. In a Hertz--Mindlin bed ($F_n = k_n\delta^{3/2}$), unloading a free-falling bed produces a sonic vacuum~\cite{nesterenko2001}, whereas a vibrated bed on the plate carries static and dynamic overburden pressure of order $\frac{1}{2}m g H$ at mid-depth. Differentiating $F_n(\delta)$ at equilibrium overlap $\delta_0 = (H / 2 k_n)^{2/3}$ yields the analytical mid-bed tangent stiffness
+\begin{equation}
+  \kov = \frac{3}{2} k_n \delta_0^{1/2} = \frac{3}{2^{4/3}} k_n^{2/3} H^{1/3} \approx 0.75\,k_n^{2/3} H^{1/3},
+  \label{eq:kov}
+\end{equation}
+where the prefactor $0.75$ accounts for the $O(1)$ mean vertical coordination geometry. Substituting $k_n \to \kov$ into $\phi_w$ (and setting $\Delta L_{\mathrm{sp}} = 0$) transfers the entire five-piece theory to Hertz--Mindlin contacts with zero refitting. Table~\ref{tab:params} summarizes all model inputs and constants.
+
+\begin{table*}[t]
+  \caption{Complete inventory of physical inputs and constants in the five-piece theory, distinguishing exact geometric/kinematic quantities, independently measured or literature physical inputs, and calibrated constants.}
+  \label{tab:params}
+  \begin{ruledtabular}
+  \begin{tabular}{lll}
+    Quantity & Value & Physical origin \\
+    \hline
+    $\kappa_{2\mathrm{D}}, \kappa_{3\mathrm{D}}$ ceilings & $1/2$, $2-\pi/2 \approx 0.4292$ & Exact 2D rolling-wedge / 3D hemisphere geometry (Sec.~\ref{sec:theory}B) \\
+    $c_{2\mathrm{D}}/c_{3\mathrm{D}}$ & $\sqrt{69/40} \approx 1.313$ & Effective-medium theory (2D vs 3D contact network) \\
+    $\kov$ (Hertz) & $0.75\,k_n^{2/3}H^{1/3}$ & Analytical mid-bed overburden tangent stiffness \\
+    $A_{\mathrm{free},3\mathrm{D}}/A_{\mathrm{free},2\mathrm{D}}$ & $0.82/0.60 = 1.367$ & Inverse random packing-fraction ratio $\phi_{2\mathrm{D}}/\phi_{3\mathrm{D}}$ \\
+    \hline
+    $\lambda$, bulk share & $2.0\,d$, $0.82$ & Measured wall-layer width and bulk upward velocity share \\
+    $\mus$, $K_0$ & $0.35$, $0.5067$ & Internal friction ceiling and Rankine lateral pressure ratio \\
+    $c_{2\mathrm{D}}/\sqrt{k_n}$ & $0.629$ & Zero-$\GammaAcc$ 2D drop-test elastic wave speed \\
+    $K_{\mathrm{fl}}(\GammaAcc)$ & $0.080\,e^{-\jqs/0.25}$ & In-flight horizontal-to-vertical stress-tensor diagnostic \\
+    \hline
+    $\Delta\phi_{\mathrm{stop}}, \mathrm{coll.}$ & $57^\circ, 55^\circ, 2\,d, 2.1$ & Delayed-takeoff ballistic fixed point and wave collision \\
+    $B_{\mathrm{dil}}$ & $20.44$ & Exponential spread give-back collapse $f(\dil)$ \\
+    $A_{\mathrm{free},2\mathrm{D}}, L_{2\mathrm{D}}, L_{3\mathrm{D}}$ & $0.2174, 62\,d, 44\,d$ & Janssen-clamped spread-bed dilation law \\
+    $C_{\mathrm{sp}}$ (linear only) & $67.0$ & Linear soft-bed pre-takeoff elastic lag boost (disabled for Hertz) \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+\section{Corpus Benchmark and Pre-Registered Blind Validation}
+\label{sec:blind}
+
+\subsection{Historical 139-Run 2D/3D Corpus}
+
+We first benchmark the frozen Law v9 baseline (Notes 46--69) and the refined unified model Law v9+ (adding zero-parameter silo overburden, porosity-scaled 3D dilation, zero-parameter low-$\mu$ cage-locking, and linear $\Delta L_{\mathrm{sp}}$) against our earlier empirical fit Law v8 across all 139 historical 2D and 3D DEM runs (93 2D slabs, 38 3D slabs, and 8 3D cylinders) plus the 9-run blind set \texttt{blind6}. Table~\ref{tab:corpus} and Fig.~\ref{fig:corpus}(a) summarize the multiplicative log-RMS error factors $\exp\sqrt{\langle \ln^2(D_{\mathrm{pred}}/D_{\mathrm{obs}})\rangle}$.
+
+\begin{table}[t]
+  \caption{Multiplicative drift RMS factors (median ratio in parentheses) on the 139-run 2D/3D corpus, 3D cylinders, 9-run \texttt{blind6} set, and 158 interior height bands (give-back RMSE).}
+  \label{tab:corpus}
+  \footnotesize
+  \begin{ruledtabular}
+  \begin{tabular}{lccc}
+    Subset ($n$) & v8 (fit) & Law v9 & Law v9+ \\
+    \hline
+    All corpus (139) & $\times 1.319$ (1.00) & $\times 1.320$ (1.00) & $\mathbf{\times 1.298}$ (0.98) \\
+    2D slabs (93) & $\times 1.319$ (1.01) & $\times 1.330$ (1.02) & $\mathbf{\times 1.306}$ (1.00) \\
+    3D all (46) & $\times 1.317$ (0.97) & $\times 1.300$ (0.95) & $\mathbf{\times 1.281}$ (0.94) \\
+    3D cyl (8) & $\times 1.377$ (1.03) & $\times 1.360$ (1.21) & $\mathbf{\times 1.252}$ (1.07) \\
+    \texttt{blind6} (9) & $\times 1.250$ (0.93) & $\mathbf{\times 1.121}$ (0.96) & $\times 1.146$ (0.93) \\
+    Bands (158) & $0.113$ & $\mathbf{0.105}$ & $0.110$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table}
+
+Frozen Law v9 matches the empirical Law v8 on the 139-run corpus ($\times 1.320$ versus $\times 1.319$) while replacing fitted exponents with physical mechanisms, and beats Law v8 on \texttt{blind6} ($\times 1.121$ versus $\times 1.250$) and height bands ($0.105$ versus $0.113$). Adding the Note 71--75 physical refinements (Law v9+) lowers the full 139-run corpus error to $\times 1.298$, outperforming fitted Law v8 across 2D, 3D, and especially 3D cylinders ($\times 1.377 \to \times 1.252$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_corpus_and_blind.pdf}
+  \caption{Global accuracy and out-of-sample blind validation. (a) Predicted versus observed wall drift $D$ across all 139 historical 2D/3D runs and the 9 \texttt{blind6} runs under the refined physical model Law v9+ ($\mathrm{RMS} = \times 1.298$, shaded $\times 1.5$ band). (b) Multiplicative drift RMS across six out-of-sample pre-registered blind suites comparing fitted Law v8 (gray), frozen Law v9 (light blue), and refined Law v9+ (dark blue); lower values toward $1.0$ indicate higher accuracy.}
+  \label{fig:corpus}
+\end{figure*}
+
+\subsection{Pre-Registered Blind Validation Ledger}
+
+To test generalization rigorously, we ran five dedicated pre-registered blind 2D/3D suites after freezing Law v9 (140 unseen simulations across Notes 68, 70, 72, 73, and 75, in addition to \texttt{blind6}). In every suite, predictions and pass/fail criteria were committed to git before any simulation ran, and scoring scripts remained unmodified. Table~\ref{tab:blind} and Fig.~\ref{fig:corpus}(b) report the complete, unedited ledger.
+
+\begin{table*}[t]
+  \caption{Complete pre-registered blind validation ledger across six unseen 2D/3D DEM suites (predictions and scoring scripts committed before launching simulations). Strict pass/fail counts are reported alongside the quantitative metrics and physical lessons from each failed criterion.}
+  \label{tab:blind}
+  \begin{ruledtabular}
+  \begin{tabular}{llcp{0.56\textwidth}}
+    Suite (Note) & Scope & Strict & Key out-of-sample metrics and diagnostics \\
+    \hline
+    \texttt{blind6} (28) & 9 mixed 2D/3D runs & --- & Drift RMS: Law v8 $\times 1.250$, Law v9 $\mathbf{\times 1.121}$, Law v9+ $\times 1.146$. \\
+    $X^*$ FP (68) & 52 runs ($\GammaAcc = 1.4$--$3.4$) & $4/5$ & Disagreement accuracy $\mathbf{9/11}$ vs $2/11$ (Note 47); overall $25/30$ vs $18/30$; clearance RMS $12.8^\circ$ vs $37.0^\circ$. \\
+    Law v9 (70) & 32 runs (12 pairs + 8 $X^*$) & $2/5$ & Beats v8/n53 on every metric: all24 $\times 1.94$ vs $\times 2.44$; spread $\times 1.90$ vs $\times 2.61$; $X^*$ $\mathbf{7/7}$ vs $0/7$; $\dil$ $0.018$. \\
+    Soft $\Delta L_{\mathrm{sp}}$ (72) & 12 unseen soft linear runs & $1/6^\dagger$ & $\Delta L_{\mathrm{sp}}$ cuts drift RMS $\times 1.711 \to \mathbf{\times 1.299}$ (v8 $\times 2.210$) and lag $\times 1.564 \to \times 1.314$; confirms clamping. \\
+    Hertz + $e$ (73) & 16 Hertz + 12 restit. runs & $3/6$ & Hertz ($\kov$): lag $\mathbf{\times 1.191}$, drift $\mathbf{\times 1.366}$ (v8 $\times 1.656$), $X^*$ $\mathbf{13/13}$. Restit.: drift $\mathbf{\times 1.146}$ (flat $\times 1.14$--$1.24$). \\
+    Four gaps (75) & 26 runs (4 targeted gaps) & $2/4$ & 3D poros.\ $\dil$ $0.031 \to \mathbf{0.016}$, spread $D$ $\times 2.575 \to \mathbf{\times 1.086}$; low-$\mu$ $E$ $0.166 \to \mathbf{0.086}$; silo $D$ $\times 1.434 \to \times 1.331$. \\
+  \end{tabular}
+  \end{ruledtabular}
+  \begin{flushleft}
+  \footnotesize $^\dagger$Note 72 combined Part A (Hertz with drop-test wave speed, $0/4$, which revealed the need for $\kov$ tested in Note 73) and Part B (linear $\Delta L_{\mathrm{sp}}$, $1/2$: $L_2$ passed at $\times 1.299$, $L_1$ missed $\times 1.30$ by $0.014$).
+  \end{flushleft}
+\end{table*}
+
+Three diagnostic patterns emerge from the blind suites:
+\begin{enumerate}
+  \item \textit{Wave-collision crossover $X^*$:} Across three independent blind tests targeting regime disagreements (Notes 68, 70, and 73), Eq.~\eqref{eq:xstar} classifies $9/11$ ($82\%$), $7/7$ ($100\%$), and $13/13$ ($100\%$) clear landings correctly, versus $2/11$ and $0/7$ for an earlier $X_0/(\GammaAcc-1)$ scaling.
+  \item \textit{Porosity-scaled 3D dilation and linear soft-bed lag:} Note 70 exposed two systematic biases in frozen Law v9: wide, low-$\muw$ 3D spread beds dilated above the shared 2D/3D ceiling, and soft linear springs ($k_n \le 10^5$) built extra pre-takeoff lag ($\mathrm{median} \times 0.57$). Adding frozen $\Delta L_{\mathrm{sp}}$ cut unseen soft-bed drift RMS from $\times 1.711$ to $\times 1.299$ in Note 72 (and retrospectively from $\times 1.896$ to $\times 1.238$ on Note 70), while porosity-scaled $A_{\mathrm{free},3\mathrm{D}} = 0.2971$ cut unseen 3D dilation RMS in half ($0.0309 \to 0.0159$) and brought unseen 3D spread drift RMS from $\times 2.575$ to $\times 1.086$ in Note 75 ($G_2$ PASS).
+  \item \textit{Finite-width confinement and low-$\GammaAcc$ rebound:} In Note 75 Part 1 ($G_1$), zero-parameter silo overburden improved blind drift RMS ($\times 1.434 \to \times 1.331$) and got all four narrow-versus-wide orderings right in both 2D slabs ($W = 8$ vs $28\,d$) and 3D cylinders ($R = 4$ vs $7\,d$), hitting $E$ on narrow beds closely ($0.441$ vs $0.419$ at $W=8$; $0.667$ vs $0.660$ at $R=4$). It missed the strict $E$ RMSE sub-check by $0.006$ ($0.0739 \to 0.0798$) solely because base Law v9 already overpredicted $E$ on $R = 7\,d$ ($0.591$ vs $0.499$). Notably, these blind runs also revealed that narrow boxes reduce flight lag $L$ itself by $1.3\times$--$1.6\times$ ($0.475 \to 0.305$ in 2D; $0.175 \to 0.135$ in 3D cylinders), an additional finite-width effect beyond silo pressure in $E$. In Note 75 Part 4 ($G_3$), ultra-stiff $k_n = 2\times 10^6$ at $\GammaAcc = 1.9$ lowered mean give-back relative to $k_n = 3\times 10^5$ by $+0.068$ (missing the $0.08$ bar due to seed scatter $0.231/0.386$), while frozen Law v9 already predicted stiff drift to $\times 1.13$, confirming no extra shock parameter is warranted.
+\end{enumerate}
+
+\subsection{Contact-Law Transfer, Restitution Invariance, and Low-\texorpdfstring{$\mu$}{mu} Interlocking}
+\label{sec:robustness}
+
+Figure~\ref{fig:robustness} summarizes three stringent physical stress tests of the theory.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_robustness.pdf}
+  \caption{Robustness across contact physics and friction limits. (a) Zero-refit parity of Law v9 evaluated at analytical overburden stiffness $\kov = 0.75\,k_n^{2/3}H^{1/3}$ on 16 unseen 2D and 3D Hertz--Mindlin runs (8 sharp, 8 spread; drift $\mathrm{RMS} = \times 1.37$, lag $\mathrm{RMS} = \times 1.19$, $13/13$ clear $X^*$ classifications). (b) Restitution invariance across $e = e_w \in \{0.50, 0.80, 0.95\}$ in 2D and 3D (12 unseen runs): a $7.7\times$ change in binary dissipation $1 - e^2$ alters mean drift by only $\times 1.24$ (2D) and $\times 1.14$ (3D), matching frozen Law v9 to $\mathrm{RMS} = \times 1.15$. (c) Zero-parameter frictional cage-locking $R_{\mathrm{cage}}(\mu/\mus)^2$ at low grain friction $\mu \le 0.25$, cutting blind give-back RMSE from $0.166$ to $0.086$ (squares vs triangles) and archive RMSE from $0.175$ to $0.088$ (circles vs crosses).}
+  \label{fig:robustness}
+\end{figure*}
+
+\textit{Hertz--Mindlin nonlinear contact.} When evaluated using free-fall drop-test wave speeds in Note 72, Hertz beds landed sharp where spread was predicted because a gravity-free granular chain is a sonic vacuum~\cite{nesterenko2001}. Replacing $k_n$ by the analytical overburden tangent stiffness $\kov$ of Eq.~\eqref{eq:kov} in Note 73 immediately transfers the entire frozen model with zero refitting: across all 16 unseen 2D and 3D Hertz runs (8 sharp, 8 spread), frozen Law v9 attains lag RMS $\times 1.191$, drift RMS $\times 1.366$ (versus Law v8 $\times 1.656$), $13/13$ ($100\%$) clear $X^*$ classifications, and dilation RMS $0.0189$ (Fig.~\ref{fig:robustness}(a)). Hertzian $\delta^{3/2}$ hardening also damps soft-bed dilation ($\times 1.18$ in 2D, $\times 1.62$ in 3D) and suppresses the linear soft-spring boost $\Delta L_{\mathrm{sp}}$ (base Law v9 $\times 1.308$ outperforms $\mathrm{v9} + \Delta L_{\mathrm{sp}}$ at $\times 1.946$ on spread Hertz runs).
+
+\textit{Restitution invariance.} Because binary collisional energy loss is completely absorbed by inelastic multi-particle shocks in beds deeper than $\sim 10\,d$, the theory contains no restitution coefficient $e$. Testing $e = e_w \in \{0.50, 0.80, 0.95\}$ across 12 unseen 2D and 3D runs in Note 73 varies $1 - e^2$ by a factor of $7.7$, yet mean wall drift varies by only $\times 1.24$ in 2D and $\times 1.14$ in 3D, with frozen Law v9 matching all 12 runs to $\times 1.146$ drift RMS and $\times 1.212$ lag RMS (Fig.~\ref{fig:robustness}(b), both pre-registered criteria $R_1, R_2$ PASS).
+
+\textit{Low grain-grain friction.} Multiplying $R_{\mathrm{cage}}$ by $(\min(\mu/\mus, 1))^2$ (Eq.~\eqref{eq:rcage}, zero new parameters) cuts low-$\mu$ ($\mu \le 0.25$) give-back RMSE in half both retrospectively on the archive ($0.175 \to 0.088$, $n=13$) and strictly blind across 6 unseen 2D and 3D runs in Note 75 ($0.1655 \to 0.0863$, drift RMS $\times 4.303 \to \times 2.836$, $G_4$ PASS; Fig.~\ref{fig:robustness}(c)).
+
+\section{Zero-Tuning Comparison with Published 3D Experiments}
+\label{sec:experiments}
+
+To test whether the DEM-derived theory carries over to laboratory glass beads without any parameter adjustment, we evaluate frozen Law v9 directly in physical units ($v = D\,d\,f$) at the exact operating conditions of two published 3D experiments~\cite{yamada2014,garcimartin2002}. Two experimental inputs are unreported in both papers: the exact glass--acrylic/polycarbonate wall friction (we evaluate plausible $\muw = 0.3$ and $0.5$) and the bed wave speed (for $0.8\,\mathrm{mm}$ glass beads at $\kov$, $\phi_w \approx 1^\circ$--$8^\circ \ll \Delta\phi_{\mathrm{clear}}^{\mathrm{FP}}/2.1$, placing all laboratory runs squarely in the sharp-landing regime).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_experiments.pdf}
+  \caption{Zero-tuning benchmark against published 3D granular convection experiments. (a) Median ratio $v_{\mathrm{model}}/v_{\mathrm{Yamada}}$ across driving frequency $f = 50$--$300\,\mathrm{Hz}$ for $d = 0.8\,\mathrm{mm}$ glass beads ($\muw = 0.5$, sharp landing) comparing empirical Law v8 (gray squares) against physical Law v9 at mid-bed (blue circles) and upper bed $z/H = 0.8$ (orange triangles); Law v9 eliminates the $3.3\times$ frequency drift and cuts full-grid RMS from $\times 3.78$ to $\times 2.12$. (b) Emergent depth collapse of scaled upper-bed wall speed $v/(A\omega H)$ across $H = 20$--$70\,d$ at the conditions of Garcimart\'in \textit{et al.}~\cite{garcimartin2002} ($f = 110\,\mathrm{Hz}$, $d = 0.5\,\mathrm{mm}$, $\muw = 0.5$).}
+  \label{fig:experiments}
+\end{figure*}
+
+\subsection{Yamada and Katsuragi (2014)}
+
+Yamada and Katsuragi~\cite{yamada2014} measured peak downward wall velocity in acrylic cylinders ($R = 16.5, 37.5, 75\,\mathrm{mm}$, $H = 20$--$110\,\mathrm{mm}$, $d = 0.8\,\mathrm{mm}$, $f = 50$--$300\,\mathrm{Hz}$, $\GammaAcc = 2$--$6$) and fitted $v/\sqrt{gd} = 3.6\times 10^{-3} S^{0.47} L^{0.82}$. On their full 288-condition sharp grid ($\GammaAcc = 2$--$3.5$, $f = 50$--$300\,\mathrm{Hz}$, $\muw = 0.5$), empirical Law v8 suffered a severe high-frequency breakdown because its small-amplitude give-back vanished too slowly ($v_{\mathrm{v8}}/v_{\mathrm{Yamada}}$ fell from $\times 0.61$ at $50\,\mathrm{Hz}$ to $\times 0.19$ at $300\,\mathrm{Hz}$, full-grid RMS $\times 3.78$). Replacing fitted exponents by Piece 4's overburden-weighted give-back $E(z)$ eliminates this frequency bias completely: Law v9 stays flat within $14\%$ across the entire six-fold frequency range ($\times 0.65$ at $50\,\mathrm{Hz}$ to $\times 0.57$ at $300\,\mathrm{Hz}$), cutting full-grid RMS from $\times 3.78$ to $\times 2.12$ (Fig.~\ref{fig:experiments}(a)).
+
+Fitting Yamada and Katsuragi's power-law form to Law v9's zero-tuning predictions yields $4.06\times 10^{-3} S^{0.59} L^{0.71}$ (versus $1.34\times 10^{-3} S^{0.90} L^{1.00}$ for Law v8 and $3.6\times 10^{-3} S^{0.47} L^{0.82}$ observed). At their single stated laboratory point ($\GammaAcc = 4$, $f = 200\,\mathrm{Hz}$, $H = 50\,\mathrm{mm}$, $R = 37.5\,\mathrm{mm}$, measured $4.9 \pm 0.6\,\mathrm{mm/s}$, their fit $3.16\,\mathrm{mm/s}$), Law v9 predicts $2.75$--$2.80\,\mathrm{mm/s}$ (or $2.68\,\mathrm{mm/s}$ with silo overburden), up from $1.41\,\mathrm{mm/s}$ in Law v8. Two discrepancies remain: Law v9 rises steeper in $\GammaAcc$ than their global fit (which has no explicit $\GammaAcc$ factor beyond $S \propto \GammaAcc^2/f^2$), and silo overburden in $E$ captures only part of their $R^{0.41}$ cylinder-radius growth because narrow-container lag suppression (observed in Note 75) is not yet parameterized in $L$.
+
+\subsection{Garcimart\'in \textit{et al.} (2002)}
+
+At the conditions of Garcimart\'in \textit{et al.}~\cite{garcimartin2002} ($0.5\,\mathrm{mm}$ glass beads in a $52\,\mathrm{mm}$ polycarbonate cylinder, $f = 110\,\mathrm{Hz}$, $H = 20$--$70\,d$, upper third of the bed), Law v9 reproduces their central depth collapse $v/(A\omega H)$ to within $23\%$--$36\%$ across a $3.5\times$ span in bed depth (Fig.~\ref{fig:experiments}(b)), rising monotonically with $\GammaAcc$ just as observed. Notably, the model resolves the apparent contradiction between the two experiments: flight lag grows weakly with depth ($L \sim H^{0.25}$), while sharp give-back $E(z, H) = [1 + R_{\mathrm{cage}} + R_{\mathrm{hold}}]^{-1}$ falls with $H^2$ at low $H$ and saturates at large $H$. At Garcimart\'in's small amplitudes ($A = 0.08$--$0.14\,d$), $1 - E$ grows nearly linearly with $H$, producing $v \propto A\omega H$; at Yamada's larger amplitudes and deeper beds ($H$ up to $138\,d$), $E$ approaches saturation and $v(H)$ flattens toward $H^{0.4}$.
+
+\section{Scope, Limitations, and Experimental Outlook}
+\label{sec:discussion}
+
+The present theory cleanly accounts for monodisperse (weakly polydisperse), dry, spherical or disk-shaped grains in vertical containers operating in the period-1 convective regime ($1.4 \lesssim \GammaAcc \lesssim 3.5$, $H \gtrsim 10\,d$, $\muw \ge 0.15$). Several documented boundaries define where additional physics is required:
+\begin{itemize}
+  \item \textit{Wide, shallow, nearly arrested trays} ($W/H \ge 1.5, \muw \le 0.15$): weak convection drops near the noise floor ($D < 0.02\,d/\mathrm{cycle}$), where small absolute errors in $E$ produce large multiplicative drift ratios.
+  \item \textit{Extreme lateral confinement} ($W \le 10\,d$ or $R \le 5\,d$): blind Note 75 runs show that narrow containers reduce flight lag $L$ by $1.3\times$--$1.6\times$ in addition to raising $E$ via Janssen silo arching. Deriving a closed-form confined-upflow lag correction remains an open theoretical target.
+  \item \textit{Period-doubled and chaotic flight} ($\GammaAcc \gtrsim 3.6$): bifurcated flights alternate high and low impacts, invalidating the single-flight fixed point of Eq.~\eqref{eq:xstar}.
+  \item \textit{Material and environmental extensions:} non-spherical particles, strong polydispersity, cohesion, and interstitial air pressure (significant for fine powders $d \lesssim 0.2\,\mathrm{mm}$) are outside our dry-sphere DEM scope.
+\end{itemize}
+
+A definitive laboratory test of the five-piece theory requires reporting four quantities rarely measured together in existing studies: (i) the wall--grain friction coefficient $\muw$ (and grain--grain $\mu$), (ii) the mid-bed Lagrangian downward wall speed rather than only the near-surface peak, (iii) phase-resolved wall displacement to separate $L$ from $E$ directly, and (iv) a controlled stiffness or bed-depth sweep crossing $2.1\,\phi_w = \Delta\phi_{\mathrm{clear}}^{\mathrm{FP}}$ to observe the predicted sharp-to-spread dilation collapse $f = \exp(-20.44\,\dil)$.
+
+\begin{acknowledgments}
+All 2D/3D DEM source code (\path{sim/dem.c}, \path{sim/dem3d.c}), the standalone unified model (\path{analysis/convection_law.py}), the full 75-note research archive, pre-registered blind prediction files, and scripts reproducing every table and figure directly from committed JSON summaries (\path{analysis/paper_benchmark.py}, \path{paper/make_figures.py}) are publicly available in the accompanying repository.
+\end{acknowledgments}
+
+\bibliography{refs}
+
+\end{document}

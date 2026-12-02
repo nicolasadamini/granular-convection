@@ -34,7 +34,7 @@ def runs_root():
     r = os.path.join(ROOT, "runs")
     if os.path.isdir(os.path.join(r, "gb50")):
         return r
-    alt = "/Users/nicolasadamini/Dev/granular-convection/runs"
+    alt = os.environ.get("GRANULAR_RUNS", "")
     return alt if os.path.isdir(alt) else r
 
 

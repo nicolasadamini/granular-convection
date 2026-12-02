@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this model, DEM code, or dataset in your research, please cite it as below."
+type: software
+title: "A Predictive Five-Piece Physical Theory of Wall-Driven Granular Convection in Two and Three Dimensions"
+authors:
+  - family-names: "Adamini"
+    given-names: "Nicolas"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/nicolasadamini/granular-convection"
+keywords:
+  - granular convection
+  - discrete element method
+  - vibrated granular matter
+  - Janssen effect
+  - Hertz-Mindlin contact
+  - Brazil-nut effect

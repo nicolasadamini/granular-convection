@@ -30,7 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(ROOT, "runs")
 if not os.path.exists(os.path.join(RUNS, "rw46")):
     # Fallback when executed inside a git worktree whose runs/ stays in the main clone
-    alt = "/Users/nicolasadamini/Dev/granular-convection/runs"
+    alt = os.environ.get("GRANULAR_RUNS", "")
     if os.path.exists(alt):
         RUNS = alt
 

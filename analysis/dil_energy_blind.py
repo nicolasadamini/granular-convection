@@ -27,7 +27,7 @@ from gamma_threshold import rise as gt_rise
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(ROOT, "runs")
 if not os.path.isdir(os.path.join(RUNS, "n64")):
-    alt = "/Users/nicolasadamini/Dev/granular-convection/runs"
+    alt = os.environ.get("GRANULAR_RUNS", "")
     if os.path.isdir(alt):
         RUNS = alt
 

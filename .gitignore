@@ -1,13 +1,15 @@
 .venv/
 __pycache__/
 .DS_Store
-# raw simulation outputs (220 MB, regenerate with sim/batch.py); batch logs are kept
+.enola/
+# raw simulation outputs (regenerate with sim/batch.py); batch logs are kept
 runs/*/
-# compiled simulator and local backups
+# compiled simulator binaries and local backups
 sim/dem
 sim/dem3d
 sim/dem3d_c
 sim/dem_v1
+sim/chain
 sim/column
 sim/couette_kappa
 sim/couette3d
@@ -15,3 +17,13 @@ sim/slab1d
 sim/dem_v2_backup.c
 results/stress_tmp.png
 lit/
+# LaTeX intermediate build artifacts (keep paper/main.pdf and paper/figures/)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*Notes.bib

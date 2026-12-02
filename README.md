@@ -1,16 +1,62 @@
 # granular-convection
 
-An attempt (23 November 2026) to explain granular convection quantitatively: why a shaken box
-of grains circulates (up in the middle, down at the walls), what sets the speed, and what
-happens to a big intruder (Brazil-nut effect). Method: an independent 2D grain simulator,
-causal experiments that are impossible in a lab (switching wall friction on and off within the
-cycle, changing grain stiffness, freezing rotation), then a reduced model tested against it.
+**A predictive five-piece physical theory of wall-driven granular convection in two and three dimensions**, developed with custom 2D/3D discrete-element simulations, causal in-cycle interventions, pre-registered blind validation suites, and zero-tuning benchmarks against published 3D laboratory experiments.
 
-**Start with [FINDINGS.md](FINDINGS.md).**
+- **Manuscript (PDF):** [paper/main.pdf](paper/main.pdf) (source in [paper/main.tex](paper/main.tex), APS Physical Review E `revtex4-2`)
+- **Standalone model:** [analysis/convection_law.py](analysis/convection_law.py) (zero repo-internal dependencies; dimensionless and SI-unit API)
+- **Full research summary:** [FINDINGS.md](FINDINGS.md) and 75 chronological lab notes in [notes/](notes/)
+- **Citation & license:** [CITATION.cff](CITATION.cff) · [LICENSE](LICENSE) (MIT)
+
+![Global drift parity and out-of-sample blind validation](paper/figures/fig3_corpus_and_blind.png)
+
+## Key results
+
+Net downward wall drift per cycle splits into flight lag $L$ built during ascent/flight and landing give-back share $E$ returned at floor impact: $D = L(1 - E)$. Five coupled physical pieces predict $D$ from settings alone ($\Gamma, \omega, \mu_w, \mu, H, W\text{ or }R, k_n$, 2D/3D, linear or Hertz–Mindlin contact):
+
+| Benchmark | Metric | Law v8 (fitted) | Law v9 (frozen) | Law v9+ (refined) |
+|---|---|---:|---:|---:|
+| Full 139-run 2D/3D corpus | Drift RMS (median) | ×1.319 (1.00) | ×1.320 (1.00) | **×1.298 (0.98)** |
+| 3D cylinders (`n = 8`) | Drift RMS | ×1.377 | ×1.360 | **×1.252** |
+| Blind `blind6` (`n = 9`, Note 28) | Drift RMS | ×1.250 | **×1.121** | ×1.146 |
+| Blind soft linear beds (`n = 12`, Note 72) | Drift RMS | ×2.210 | ×1.711 | **×1.299** |
+| Blind Hertz–Mindlin at `k_ov` (`n = 16`, Note 73) | Drift / Lag RMS (`X*`) | ×1.656 | **×1.366 / ×1.191 (13/13)** | **×1.366 / ×1.191 (13/13)** |
+| Blind restitution sweep `e ∈ [0.50, 0.95]` (`n = 12`, Note 73) | Drift RMS | — | **×1.146** | **×1.146** |
+| Blind 3D spread beds (`n = 4`, Note 75) | `dil` / Drift RMS | — | 0.031 / ×2.575 | **0.016 / ×1.086** |
+| Blind low-`μ` grains (`μ ≤ 0.20`, `n = 6`, Note 75) | Give-back RMSE | — | 0.166 | **0.086** |
+| Yamada & Katsuragi (2014) (zero tuning) | Full-grid RMS | ×3.78 | **×2.12** | ×2.12 |
+
+All pre-registered predictions (`results/*_predictions.json`) were committed in git before executing the corresponding simulations; strict pass/fail scores for every blind suite are reported in [paper/main.pdf](paper/main.pdf) (Table III) and [FINDINGS.md](FINDINGS.md).
+
+## Quick start
+
+### 1. Predict convective wall drift for any 2D/3D bed
+```bash
+pip install -r requirements.txt
+python3 analysis/convection_law.py --dim 3 --Gamma 3.0 --omega 2.0 --H 25 --W 15 --muw 0.5 --kn 5e5
+python3 analysis/convection_law.py --verify
+```
+
+### 2. Reproduce all paper tables and figures (no raw simulations needed, < 5 s)
+```bash
+python3 analysis/paper_benchmark.py      # regenerates results/paper_summary.json
+python3 paper/make_figures.py            # regenerates paper/figures/fig1..fig5 (.pdf and .png)
+make -C paper pdf                        # compiles paper/main.pdf (requires TeX Live + revtex4-2)
+```
+
+### 3. Compile and run the 2D/3D DEM simulators
+```bash
+cc -O3 -march=native -ffast-math -o sim/dem sim/dem.c -lm
+cc -O3 -march=native -ffast-math -o sim/dem3d sim/dem3d.c -lm
+python3 sim/batch.py runs/demo --common "N=600 W=20 cycles=200 avg_from=40 kn=5e5 tcdiv=20 muw=0.5 muf=0.5" "s_ref" "s_G2 Gamma=2"
+```
 
 ## Layout
 | path | what |
 |---|---|
+| `paper/` | Physical Review E manuscript (`main.tex`, `refs.bib`, `main.pdf`, `Makefile`), figure generator (`make_figures.py`), and publication figures (`figures/fig1..fig5.{pdf,png}`) |
+| `analysis/convection_law.py` | standalone self-contained implementation of the unified 5-piece physical model (frozen Law v9 and refined Law v9+, dimensionless and SI-unit APIs, `--verify` parity self-test) |
+| `analysis/paper_benchmark.py` | reproduces every quantitative table in the paper directly from committed `results/*.json` → `results/paper_summary.json` |
+| `LICENSE`, `CITATION.cff`, `requirements.txt` | MIT license, GitHub citation metadata, and minimal Python dependencies |
 | `sim/dem.c` | 2D soft-disk DEM: spring–dashpot (or optional Hertz–Mindlin `hertz=1`, note 72) + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), landing-window friction (`mu_land/muw_land`), heavy top lid (`top_mult`), snapshot drop (`snap`, `vimp_drop`, `g_drop`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder, drop test (`drop=h`); phase × height accumulators; `.wallc` stuck/sliding wall contacts |
 | `sim/dem3d.c` | 3D soft-sphere DEM: same contact law (incl. optional `hertz=1`, note 72), side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17); `drop=h` drop test (note 38) |
 | `sim/couette_kappa.c` | 2D zero-gravity planar Couette cell at fixed φ used to check the 1/2 rolling ceiling of κ and rough-wall break (note 46) |
