@@ -11,8 +11,8 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 ## Layout
 | path | what |
 |---|---|
-| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), landing-window friction (`mu_land/muw_land`), heavy top lid (`top_mult`), snapshot drop (`snap`, `vimp_drop`, `g_drop`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder, drop test (`drop=h`); phase × height accumulators; `.wallc` stuck/sliding wall contacts |
-| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law, side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17); `drop=h` drop test (note 38) |
+| `sim/dem.c` | 2D soft-disk DEM: spring–dashpot (or optional Hertz–Mindlin `hertz=1`, note 72) + Cundall–Strack friction, rotation, shaken box, phase-gated wall friction (`wph1/wph2`), landing-window friction (`mu_land/muw_land`), heavy top lid (`top_mult`), snapshot drop (`snap`, `vimp_drop`, `g_drop`), frozen spin (`Ifac`), rough walls (`rwall`), tilted walls, intruder, drop test (`drop=h`); phase × height accumulators; `.wallc` stuck/sliding wall contacts |
+| `sim/dem3d.c` | 3D soft-sphere DEM: same contact law (incl. optional `hertz=1`, note 72), side walls in x, periodic depth y, Verlet lists; same output formats (note 16); `R=` for a vertical cylinder of radius R instead (note 17); `drop=h` drop test (note 38) |
 | `sim/couette_kappa.c` | 2D zero-gravity planar Couette cell at fixed φ used to check the 1/2 rolling ceiling of κ and rough-wall break (note 46) |
 | `sim/couette3d.c` | 3D zero-gravity planar Couette cell (same contact law as `sim/dem3d.c`) used to check the lower 3D rolling ceiling of κ (note 49) |
 | `sim/slab1d.c` | 1-DOF unilateral elastic slab on a vibrating plate, negative test for the 1/4 prefactor of X* (note 47) |
@@ -96,6 +96,7 @@ cycle, changing grain stiffness, freezing rotation), then a reduced model tested
 | `analysis/law_v9_blind.py` | end-to-end pre-registered blind test of Law v9 vs Law v8 and Note 53 on 32 fresh 2D/3D runs (`runs/n70`, `runs/n70_3d`, predictions `results/note70_predictions.json` → `results/law_v9_blind.json`), note 70 |
 | `analysis/experiments_v9.py` | zero-tuning comparison of frozen Law v9 vs Law v8 against Yamada & Katsuragi (2014), Garcimartín et al. (2002), and the 8 `runs/cyl/*` 3D DEM runs → `results/experiments_v9.json`, note 71 |
 | `analysis/soft_lag_diag.py` | phase-resolved Eulerian diagnosis of the soft-bed spread lag boost (stiff 139-corpus vs soft Notes 64–70) and calibration of the 1-parameter candidate closure `ΔL_sp` on Notes 64–65 → `results/soft_lag_diag.json`, note 71 |
+| `analysis/hertz_v9_blind.py` | pre-registered blind 2D/3D test of frozen Law v9 under Hertz–Mindlin nonlinear contact (`hertz=1`, `runs/n72_hertz*`) and Note 71's 1-parameter soft-bed lag closure `ΔL_sp` (`hertz=0`, `runs/n72_lag*`, predictions `results/note72_predictions.json` → `results/hertz_v9_blind.json`), note 72 |
 | `analysis/knockouts_46_48.py` | reproducible check of every causal knockout cited in notes 46–48 (`runs/ko46_pre`, `runs/ko47_h10`, `runs/ko47_lid`, `runs/ko47_g25`, `runs/ko48_land`, `sim/couette_kappa.c`, `sim/slab1d.c`) → `results/knockouts_46_48.json` |
 | `analysis/blind2.py` | blind test of law v5: predictions committed before the runs (`results/blind2_predictions.json`) against runs/blind2 (note 21) |
 | `analysis/giveback_height.py` | the same split by height above the floor; decay length ℓ; two-length rule (note 15) |

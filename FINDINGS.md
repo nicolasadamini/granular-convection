@@ -200,6 +200,23 @@ the soft-bed lag bias (`analysis/experiments_v9.py`, `analysis/soft_lag_diag.py`
   candidate `ΔL_sp = 67.0 · w_spread · f_clamp · ΔH_el · dil_J4 · √j_qs` calibrated strictly on Notes 64–65 (`n = 34`)
   retrospectively cuts Note 70 spread drift RMS from `×1.896` to `×1.223` (`med ×0.95`) with zero regression on the
   139-run corpus (`×1.320`) or `blind6` (`×1.113`); it remains descriptive until pre-registered blind testing in Note 72.
+**Note 72 added optional Hertz-Mindlin nonlinear contact (`hertz=1`, preserving `hertz=0` bit-for-bit under IEEE `-O2`)
+to `sim/dem.c` and `sim/dem3d.c` and ran a 32-run pre-registered blind 2D/3D test (`analysis/hertz_v9_blind.py`,
+predictions committed before any run at `493b638`).** Strict pre-registered score is `1/6` PASS (`L2` PASS;
+`H1–H4`, `L1` FAIL):
+- **Linear soft-bed lag closure validated blind (`Part B`, 12 unseen 2D/3D runs):** frozen `Law v9 + ΔL_sp`
+  (`C_sp = 67.0`) cuts tracked drift RMS from `×1.711` (base Law v9) and `×2.210` (Law v8) to `×1.299` (`med ×1.08`,
+  `L2` PASS), cuts Eulerian lag RMS from `×1.564` to `×1.314` (`med ×1.24`, `L1` missed the `×1.30` bar by `0.014`),
+  and confirms lateral clamping suppression (`L_obs/L_v9 = 1.15` on clamped `W = 12` controls vs `1.67` unclamped).
+- **Hertz-Mindlin contact (`Part A`, 20 runs + 4 post-hoc diagnostic runs):** Pieces 1–4 transfer quantitatively on
+  convective sharp Hertz beds (`μw ≥ 0.50`, `n = 8`, descriptive: lag RMS `×1.165`, drift RMS `×1.271`, zero refit),
+  while `H1` failed because shallow 3D `H = 12.9, μw = 0.30, kn = 1.5e8` froze to `D_obs = 0.003–0.008` (`×2.99` vs
+  Law v8 `×4.25`). `H2–H4` failed because mapping Hertz wave speed from free-fall drop tests (sonic vacuum
+  `c_2D = 1.409 kn^0.236 v^0.299`) underestimated shaken overburden stiffness `k_ov = 0.75 kn^(2/3) H^(1/3)` by ~4×,
+  so all 8 intended spread runs landed sharp (`rise = 3–5`). Four post-hoc soft-Hertz runs (`kn = 3e5` 2D, `1.5e5` 3D,
+  descriptive) confirm that once `k_ov` crosses `X*`, Hertz beds dilate, clamp with `μw` (`0.0885 → 0.0441` in 3D),
+  and follow `f = exp(−20.44 dil)` (`0.46 vs 0.46` and `0.60 vs 0.57` in 2D), while `δ^(3/2)` hardening keeps
+  3D `rise_clean = 5–6`.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
