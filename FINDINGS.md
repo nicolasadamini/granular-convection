@@ -182,6 +182,24 @@ Note 53 on 32 fresh 2D and 3D runs (10 new settings, zero excluded pairs in Part
   errors in `E` (`sharp RMS = ×1.99`); spread runs keep the unmodeled soft-`kn` lag boost (`median ×0.57`); 3D at
   `W = 15, μw = 0.30` dilated to `0.107` above `dil_J4`'s `0.067` (shared `A_free = 0.2174` is slightly low for 3D);
   and low-`Γ` `3D G = 2.1` showed Note 53's stiff-rebound split (`f_obs = 1.09`).
+**Note 71 benchmarked frozen Law v9 (zero tuning) against the two published 3D experiments of Note 32 and diagnosed
+the soft-bed lag bias (`analysis/experiments_v9.py`, `analysis/soft_lag_diag.py`):**
+- **Yamada & Katsuragi (2014):** on `d = 0.8 mm, μw = 0.5` sharp, Law v9 cuts full-grid RMS from `×3.78` (Law v8)
+  to `×2.12` (`median ×0.60`, `spread ×1.66`), keeps the ratio flat within 14% across `f = 50–300 Hz` (`×0.65` to
+  `×0.57` vs Law v8's `×0.61` to `×0.19`), moves the fitted power law from `1.34×10⁻³ · S^0.90 · L^1.00` (Law v8) to
+  `4.06×10⁻³ · S^0.59 · L^0.71` (vs their `3.6×10⁻³ · S^0.47 · L^0.82`), and raises the stated `Γ = 4, 200 Hz` point
+  from `1.41` to `2.75–2.80 mm/s` (fit `3.16 mm/s`, measured `4.9 ± 0.6 mm/s`). It remains steeper in `Γ` than their
+  fit and still has no sharp-bed `R` term.
+- **Garcimartín et al. (2002) and 3D cylinders:** Law v9 preserves the `v/(Aω·H)` depth collapse across `H = 20–70 d`
+  to `23–36%` in the upper third (looser than Law v8's `9–16%` because `E(z)` saturates faster at `H = 70 d`) and
+  gives RMS `×1.360` vs Law v8's `×1.377` on the 8 `runs/cyl/*` DEM runs.
+- **Soft-bed lag diagnosis:** all 39 spread runs in the 139-run corpus have stiff `kn = 500k–1M` (`L_v9/L_obs` median
+  `×1.037`, RMS `×1.195`), whereas Notes 64–70 used soft `kn = 8.5k–106k` (`×0.72`). Phase-resolved Eulerian splits
+  show the excess occurs on the plate during pre-takeoff/landing elastic decompression (`pre +0.118 d`, `pUp +0.022 d`,
+  in-flight `aPos + aNeg = −0.059 d`) and is suppressed by lateral Janssen clamping (`W, μw`). A 1-parameter physical
+  candidate `ΔL_sp = 67.0 · w_spread · f_clamp · ΔH_el · dil_J4 · √j_qs` calibrated strictly on Notes 64–65 (`n = 34`)
+  retrospectively cuts Note 70 spread drift RMS from `×1.896` to `×1.223` (`med ×0.95`) with zero regression on the
+  139-run corpus (`×1.320`) or `blind6` (`×1.113`); it remains descriptive until pre-registered blind testing in Note 72.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
