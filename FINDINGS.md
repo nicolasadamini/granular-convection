@@ -245,6 +245,23 @@ and formulated three zero-new-parameter / porosity-scaled refinements for blind 
   leaves all `μ ≥ 0.35` unchanged while cutting `μ ≤ 0.25` give-back RMSE nearly in half (`0.1753 → 0.0909`).
 - **Low-`Γ` ultra-stiff rebound (`kn ≥ 1.5e6, Γ ≤ 2.1`):** confirmed as a high-overload (`15–18 Mg`) impact pulse
   plus post-landing secondary drop; left unparameterized because a smooth shock term degraded `kn = 5e5`.
+**Note 75 ran a unified 26-run pre-registered blind 2D/3D test of Note 74's refinements (`analysis/four_gaps_blind.py`,
+predictions committed before any run at `a463f5e`).** Strict pre-registered score is `2/4` PASS (`G2`, `G4` PASS;
+`G1`, `G3` FAIL):
+- **3D porosity-scaled dilation + soft-bed drift (`G2` PASS):** `A_free,3D = 0.2971, L_3D = 44.0` cuts blind 3D
+  `dil` RMS in half (`0.0309 → 0.0159`), and refined Law v9 (`+silo + poros + ΔL_sp`) cuts blind 3D spread drift
+  RMS on four wide low-`μw` pairs from `×2.575` to **`×1.086`** (`med ×0.97`).
+- **Low-`μ` frictional cage-locking (`G4` PASS):** zero-parameter `R_cage · (min(μ, 0.35)/0.35)²` cuts blind
+  2D/3D low-`μ` give-back RMSE in half (`0.1655 → 0.0863`) and cuts drift RMS from `×4.303` to `×2.836` (`×1.367`
+  on convective `μ = 0.18–0.20`).
+- **Finite-width Janssen silo overburden (`G1` FAIL on `E` RMSE by `0.006`, PASS on `D` RMS and all 4 orderings):**
+  cuts blind drift RMS from `×1.434` to `×1.331` and reproduces narrow-vs-wide ordering in both 2D slabs (`W = 8`
+  vs `28`) and 3D cylinders (`R = 4` vs `7`), matching `s2d_W8` (`0.441` vs `0.419`) and `cyl_R4` (`0.667` vs
+  `0.660`), while `E` RMSE rises `0.0739 → 0.0798` due to base Law v9 already overpredicting `cyl_R7` (`0.591` vs
+  `0.499`). Narrow containers also reduce flight lag `L` itself by `1.3×–1.6×` (descriptive).
+- **Low-`Γ` ultra-stiff rebound probe (`G3` FAIL by `0.012`):** at `Γ = 1.9, ω = 2.0`, `E(3e5) − E(2e6) = +0.068`
+  (threshold `0.08`, noisy across `kn = 2e6` seeds `0.231 / 0.386`), `L_v9` RMS `×1.243`, and base Law v9 already
+  hits drift to `×1.13` on `kn = 2e6` (`×1.23` overall), confirming no extra shock parameter is needed.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
