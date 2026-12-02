@@ -232,6 +232,19 @@ restitution sweep `e = 0.50, 0.80, 0.95`.** Strict pre-registered score is `3/6`
 - **Restitution invariance (`Part B`, 12 unseen 2D/3D runs at `e = ew = 0.50, 0.80, 0.95`):** both `R1` and `R2`
   pass strictly; over a 7.7× change in binary energy loss `1 − e²`, mean drift varies by only `×1.24` (2D) and
   `×1.14` (3D), and frozen Law v9 predicts all 12 runs to **`×1.146` drift RMS** and **`×1.212` lag RMS**.
+**Note 74 diagnosed four remaining localized physics gaps on the existing archive (`analysis/four_gaps_diag.py`)
+and formulated three zero-new-parameter / porosity-scaled refinements for blind testing in Note 75:**
+- **Finite-width Janssen silo overburden in Piece 4 (zero new parameters):** replacing hydrostatic `H − z'` with
+  exact silo stress `z_silo (1 − exp(−(H − z')/z_silo))` (`D_h = W` in slabs, `D_h = R` in cylinders) cuts
+  139-corpus RMS from `×1.320` to `×1.306` (beating Law v8 `×1.319`), 3D `cyl` RMS from `×1.360` to `×1.276`,
+  and combined with porosity scaling and `ΔL_sp` brings the full 139-run corpus to `×1.298` and `cyl` to `×1.252`.
+- **2D vs 3D packing-fraction scaling of `A_free`:** scaling `A_free,3D = 0.2174 × (0.82/0.60) = 0.2971` (with
+  `L_3D = 44.0` from in-sample `n64+n65`) cuts 3D `dil` RMS both in-sample (`0.0111 → 0.0098`) and retrospectively
+  on `n67+n70` (`0.0175 → 0.0134`).
+- **Frictional cage-locking at `μ ≤ 0.25` (zero new parameters):** multiplying `R_cage` by `(min(μ, 0.35)/0.35)²`
+  leaves all `μ ≥ 0.35` unchanged while cutting `μ ≤ 0.25` give-back RMSE nearly in half (`0.1753 → 0.0909`).
+- **Low-`Γ` ultra-stiff rebound (`kn ≥ 1.5e6, Γ ≤ 2.1`):** confirmed as a high-overload (`15–18 Mg`) impact pulse
+  plus post-landing secondary drop; left unparameterized because a smooth shock term degraded `kn = 5e5`.
 **Low-`Γ` elastic decompression slip (note 53):** adding the zero-parameter on-plate elastic decompression
 term `ΔL_el = f_clamp(H, μw, μ) · j_qs(Γ) · (v_imp(Γ)/ω) · φ_eff` (reusing note 47's EMT `c_D`, note 06's
 `j_qs(Γ)`, and note 50's overburden clamping `f_clamp`) passes `1/4` strict pre-registered blind criteria on
